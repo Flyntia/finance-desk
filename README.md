@@ -3,8 +3,8 @@
 Workspace professionale per team di consulenti finanziari: catalogo prodotti con fonti verificabili,
 documenti e KID, CRM, simulazioni, consulenza guidata e report.
 
-**Stato: v1.5.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
-1.3-1.5 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
+**Stato: v1.6.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
+1.3-1.6 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
 computer del titolare con database locale. Niente dati reali dei clienti finché la [checklist di go-live](docs/GO_LIVE_CHECKLIST.md)
 non è superata.
 
@@ -19,7 +19,7 @@ non è superata.
 | Clienti, attività, compleanni, WhatsApp precompilato, consensi | Funzionante (solo dati sintetici) |
 | Consulenza guidata e PDF, portafogli da CSV/Excel, calendario, backup cifrato | Funzionante |
 | Pianificazione con AI (Claude, con strumenti su catalogo e simulatori) | Implementato e testato con client finto; serve una chiave API per usarlo |
-| Aggiornamento automatico delle fonti | Controllo programmato delle pagine ufficiali pubbliche e segnalazione delle novità; l'aggiornamento delle schede resta manuale |
+| Radar prodotti: controllo automatico delle fonti pubbliche ogni 6 ore, storico delle versioni, confronto con cifre cambiate | Funzionante; l'aggiornamento dei dati verificati delle schede resta manuale |
 | Gestione del catalogo dall'app | Disattivata di proposito: lo aggiorna solo il titolare (D-26) |
 | Produzione, multiutente reale, voce, PWA, test end-to-end automatici nel browser | Non ancora |
 
@@ -32,7 +32,7 @@ non è superata.
 | `packages/assistant` | Integrazione AI (Claude): assistente e pianificatore con strumenti. |
 | `packages/reports` | Generazione dei PDF. |
 | `packages/db` | Runner delle migrazioni, seed e test di isolamento dei dati. |
-| `db/migrations` | Migrazioni SQL versionate (0001-0019). |
+| `db/migrations` | Migrazioni SQL versionate (0001-0020). |
 | `db/seed/demo_seed.sql` | Dati demo **sintetici** (2 studi, 9 utenti, 4 clienti). |
 | `scripts/check.sh` | Controllo unico di qualità. |
 | `docs/` | Piano, decisioni, sicurezza, report dei test; `docs/brief/` contiene il brief originale. |

@@ -83,3 +83,6 @@ input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])
 .chat{display:grid;gap:12px;max-width:900px}.bubble{padding:12px 16px;border-radius:16px;max-width:92%}.bubble.user{background:#1f3a8a;color:#fff;justify-self:end}.bubble.assistant{background:#fff;border:1px solid #e3e8f3}.bubble.err{background:#fff4f2;border-color:#f3c2b8}
 .btext{white-space:pre-wrap;line-height:1.5}.chatbox{position:sticky;bottom:0;background:#f4f6fb;padding:10px 0;display:grid;gap:8px}.chatbox textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid #cfd7e8}
 .examples{display:grid;gap:8px}.examples button{text-align:left;white-space:normal}
+.diff{padding-left:20px;display:grid;gap:12px;line-height:1.7}.diff li{background:#f7f9fc;border-radius:10px;padding:10px 12px}.diff .ctx{color:#68728c}
+del{background:#fde4e8;color:#a3122a;text-decoration:line-through;padding:0 3px;border-radius:4px}ins{background:#dff5e6;color:#11632f;text-decoration:none;padding:0 3px;border-radius:4px;font-weight:600}
+.hero a{color:#fff;text-decoration:underline}

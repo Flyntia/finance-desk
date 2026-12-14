@@ -259,3 +259,14 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
   catalogo non modificabile dall'app.
 - Non verificato: accesso con passkey (richiede WebAuthn attivo in Supabase); pianificatore AI con una chiave reale;
   `npm run check` completo (ricrea il database locale, non eseguito con l'archivio caricato).
+
+## 1.6.0 — 14/12/2026 · Radar prodotti
+
+- Test automatici: db 151 (nuovo `radar.test.ts`: confronto parola per parola, cifre cambiate, testo lungo accorciato,
+  storico delle versioni, nessuna nuova versione se il contenuto non cambia, isolamento tra studi, solo titolare/amministratore
+  segnano come visto e solo a proprio nome, nessuna modifica o cancellazione delle versioni), engine 69; typecheck e lint puliti.
+- Migrazione 0020 applicata al database locale (copia di sicurezza prima): 13 fonti con una versione di base.
+- Prova nel browser con una versione di prova inserita e poi cancellata: elenco "Da guardare", pagina del confronto con
+  cifre cambiate, pulsante "Segna come visto", sezione nella scheda prodotto.
+- Non verificato: un cambiamento reale di una fonte (comparirà dai prossimi controlli automatici).
+

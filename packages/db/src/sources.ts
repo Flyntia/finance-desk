@@ -103,6 +103,13 @@ export async function recordCheck(db: SqlClient, s: DueSource, r: CheckResult): 
     `UPDATE source_watch SET last_checked_at = now(), last_status = $2, last_hash = coalesce($3, last_hash), last_text = coalesce($4, last_text),
             last_changed_at = CASE WHEN $5 THEN now() ELSE last_changed_at END, changes = changes + CASE WHEN $5 THEN 1 ELSE 0 END WHERE id = $1`,
     [s.id, r.status, r.hash, r.text, isChange]);
+  // Product Radar: every new version is kept, never overwritten.
+  if (r.hash !== null && r.hash !== s.last_hash) {
+    await db.query(
+      `INSERT INTO source_versions (organization_id, watch_id, hash, text, is_first, reviewed_at)
+       SELECT organization_id, id, $2, $3, $4, CASE WHEN $4 THEN now() END FROM source_watch WHERE id = $1`,
+      [s.id, r.hash, r.text, s.last_hash === null]);
+  }
   return isChange;
 }
 

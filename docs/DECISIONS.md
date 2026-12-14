@@ -157,3 +157,12 @@ Il titolare chiede un assistente con cui ragionare sul piano di un cliente. Conf
 propone ipotesi di lavoro usando solo il catalogo (strumenti di ricerca) e fa i numeri solo con il motore deterministico
 (strumenti di simulazione); non dichiara un prodotto "adatto/adeguato" (la valutazione di adeguatezza resta al consulente);
 blocca nomi e dati personali (guardia esistente); rispetta interruttore e budget mensile; ogni scambio va nel registro AI.
+
+## D-29 Radar prodotti — DECISA dal titolare il 14/12/2026
+Ogni versione di una fonte controllata è conservata in `source_versions` (migrazione 0020): niente sovrascritture
+silenziose. Il confronto è testuale (frase, poi parola) e mette in evidenza percentuali e importi cambiati; non
+interpreta il significato e non aggiorna da solo i dati verificati delle schede. Solo titolare o amministratore segnano
+un cambiamento come visto (regola nel database). La prima versione di ogni fonte è la base e non conta come cambiamento.
+Cambiare il modo in cui si estrae il testo dalle pagine farebbe risultare "cambiate" tutte le fonti: va evitato o
+accompagnato da una nuova base.
+

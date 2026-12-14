@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { docKind, legacyForProduct, parseUuid, productSheet, withTenant } from "@finance-desk/db";
+import { docKind, legacyForProduct, parseUuid, productSheet, withTenant, listRadar } from "@finance-desk/db";
 import { LegacyContent } from "@/components/LegacyContent";
 import { productPdfAction } from "../../consulenze/actions";
 import { requireIdentity } from "@/lib/auth";
@@ -16,7 +16,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   if (!pid) notFound();
   const { r } = await searchParams;
   const msg = r ? MESSAGES[r] : undefined;
-  const [s, legacy] = await withDb((db) => withTenant(db, id, async (d) => [await productSheet(d, pid), await legacyForProduct(d, pid)] as const, { readOnly: true }));
+  const [s, legacy, radar] = await withDb((db) => withTenant(db, id, async (d) => [await productSheet(d, pid), await legacyForProduct(d, pid), await listRadar(d, { productId: pid, days: 365, limit: 5 })] as const, { readOnly: true }));
   if (!s) notFound();
   return (
     <main>
@@ -60,6 +60,13 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
         {s.disputedCount > 0 ? <p className="muted">{s.disputedCount} dati segnati come non corretti non sono mostrati.</p> : null}
         <p className="fine">Informazioni tratte dal documento ufficiale del prodotto. Non costituiscono una raccomandazione né una valutazione di adeguatezza.</p>
       </section>
+
+      {radar.length ? (
+        <section className="card" aria-labelledby="radar-title">
+          <h2 id="radar-title">Cambiamenti recenti nelle fonti</h2>
+          <ul className="list">{radar.map((c) => <li key={c.id}><span>{c.title}{c.numbersChanged ? " · cifre cambiate" : ""}<br /><small className="muted">{new Date(c.fetchedAt).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}</small></span><Link href={`/novita/${c.id}`}>Vedi →</Link></li>)}</ul>
+        </section>
+      ) : null}
 
       <section aria-labelledby="docs-title">
         <div className="sectionHead"><h2 id="docs-title">Documenti: a cosa servono</h2><span>{s.documents.length}</span></div>

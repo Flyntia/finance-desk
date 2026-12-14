@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.6.0 — 14/12/2026
+
+- **Radar prodotti** (pagina Novità): ogni versione delle fonti controllate viene conservata, mai sovrascritta. Per ogni
+  cambiamento si vedono data, prodotti collegati, testo tolto (barrato rosso) e aggiunto (verde), e le **cifre cambiate**
+  (percentuali e importi) in evidenza. Contatori: fonti controllate, cambiamenti degli ultimi 30 giorni, da guardare,
+  non raggiungibili. Il titolare segna i cambiamenti come visti (D-29).
+- La scheda prodotto mostra i cambiamenti recenti delle sue fonti.
+- Documenti allineati allo stato reale dell'app (README con tabella "Cosa funziona oggi e cosa no", roadmap 2.0).
+
 ## 1.5.0 — 14/12/2026
 
 - **Accesso con impronta o Face ID** (passkey) al posto dell'app Authenticator; passaggio automatico per chi l'aveva già.

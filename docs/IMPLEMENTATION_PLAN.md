@@ -148,7 +148,7 @@ Ordine scelto: prima ciò che rende il sistema **affidabile** (M0-M3), poi ciò 
 ## 8. Roadmap 2.0 (dopo la revisione esterna del 14/12/2026)
 In ordine di valore per il consulente, una fase alla volta:
 1. **Stabilizzazione**: passkey provata, AI provata con chiave reale, test end-to-end nel browser (Playwright), documenti allineati.
-2. **Radar prodotti**: per ogni fonte ufficiale pubblica, rilevare documenti nuovi o cambiati (hash), mostrare cosa è cambiato
+2. **Radar prodotti** (fatto in 1.6.0): per ogni fonte ufficiale pubblica, rilevare documenti nuovi o cambiati (hash), mostrare cosa è cambiato
    e tenere lo storico; nessuna sovrascrittura silenziosa, dati nuovi "da verificare".
 3. **Scheda prodotto completa**: ISIN, costi, rischio, orizzonte, minimi con fonte e pagina; confronto tra prodotti.
 4. **AI con citazioni**: risposte che distinguono dati ufficiali, calcoli, ipotesi e testo dell'AI, sempre con fonte.
