@@ -15,14 +15,15 @@ export default async function DocumentPage({ params, searchParams }: { params: P
   const doc = await withDb((db) => withTenant(db, id, (d) => getDocument(d, did), { readOnly: true }));
   if (!doc) notFound();
   const writer = isWriter(id.role);
+  const kind = docKind(doc.original_filename, doc.pages[0]?.text);
   const pending = doc.facts.filter((f) => f.status === "machine_extracted" || f.status === "unverified").length;
   return (
     <main>
       <p><Link href={`/prodotti/${doc.product_id}`}>← {doc.product_name}</Link></p>
       <section className="hero compact">
         <p className="eyebrow">{doc.product_name}</p>
-        <h1>{docKind(doc.original_filename).kind}</h1>
-        <p><b>A cosa serve:</b> {docKind(doc.original_filename).purpose}</p>
+        <h1>{kind.kind}</h1>
+        <p><b>A cosa serve:</b> {kind.purpose}</p>
         <p><small>{doc.original_filename} · {doc.page_count} pagine</small></p>
         <p>
           <a href={`/documenti/${doc.id}/file`} target="_blank" rel="noopener">Apri il PDF originale</a>

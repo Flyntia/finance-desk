@@ -87,8 +87,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
         <div className="sectionHead"><h2 id="docs-title">Documenti: a cosa servono</h2><span>{s.documents.length}</span></div>
         {s.documents.length === 0 ? <p className="muted">Nessun documento caricato.</p> : (
           <ul className="docList">
-            {[...s.documents].sort((a, b) => docKind(a.original_filename).order - docKind(b.original_filename).order).map((doc) => {
-              const k = docKind(doc.original_filename);
+            {[...s.documents].sort((a, b) => docKind(a.original_filename, a.first_page).order - docKind(b.original_filename, b.first_page).order).map((doc) => {
+              const k = docKind(doc.original_filename, doc.first_page);
               return (
                 <li key={doc.id} className={k.official ? "" : "personal"}>
                   <Link href={`/documenti/${doc.id}`}><b>{k.kind}</b></Link>

@@ -280,3 +280,15 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
   con link; "Confronta" dalla scheda → BG Più contro BG Top.
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
+
+## 1.8.0 — 15/12/2026 · Lettura dei KID
+
+- Worker Python: 14 test (nuovi: KID assicurativo multiopzione con etichette su più righe e intervalli di costo; file
+  chiamato KID ma non KID → nessun dato). db 154 (nuovo: la rilettura sostituisce solo i dati automatici, lascia quelli
+  verificati, resta nello studio, registra l'audit; tipo di documento dalla prima pagina). Typecheck e lint puliti.
+- Controllo a mano sul KID reale di BG Oltre (03/06/2026): nome, compagnia, data, SRI 3 su 7, 5 anni, ingresso 0,21%,
+  uscita 0, costi correnti 2,26-2,29%, transazione 0,71-0,95%, performance 0 — tutti corrispondenti al documento.
+- Rilettura dei 39 PDF caricati (copia di sicurezza del database prima): 1 KID vero, 10 dati letti, 12 dati errati rimossi.
+- Prova nel browser: scheda BG Oltre con i 10 dati "da verificare", documento e pagina; "BG OLTRE KID.pdf" mostrato come
+  "Specifiche di prodotto".
+- Non risolto: gli altri prodotti non hanno un KID vero tra i PDF caricati; la verifica dei dati dall'app è disattivata (D-26).

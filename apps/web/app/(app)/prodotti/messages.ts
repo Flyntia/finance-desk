@@ -23,6 +23,7 @@ export const fmtValue = (v: unknown, unit: string) =>
   v === null || v === undefined ? "—"
   : typeof v === "number" ? `${v.toLocaleString("it-IT", { maximumFractionDigits: 3 })}${unit === "%" ? "%" : unit === "anni" ? " anni" : unit === "1-7" ? " su 7" : ""}`
   : unit === "data" && typeof v === "string" ? new Date(v + "T00:00:00Z").toLocaleDateString("it-IT", { timeZone: "UTC" })
+  : unit === "%" && typeof v === "string" && /^[\d.,]+ – [\d.,]+$/.test(v) ? `${v}% (secondo l'opzione scelta)`
   : String(v);
 export const STATUS_LABEL: Record<string, string> = {
   machine_extracted: "Da verificare", unverified: "Da verificare", human_verified: "Verificato", disputed: "Non corretto", superseded: "Sostituito",

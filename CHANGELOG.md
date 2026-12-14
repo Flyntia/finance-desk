@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.0 — 15/12/2026
+
+- **Lettura dei KID migliorata** (lettore v2): riconosce le etichette spezzate su più righe, "livello N su 7", "Data del
+  documento", "Compagnia", e legge i costi dalla tabella "Composizione dei costi" prendendo il valore della colonna (non le
+  cifre della spiegazione). Per le polizze multiopzione registra l'intervallo (es. 2,26–2,29%, "secondo l'opzione scelta")
+  invece di inventare un numero unico.
+- **Niente dati da documenti che non sono KID**: un file conta come KID solo se lo dichiara in prima pagina. Tolti 12 dati
+  letti per errore da presentazioni e listini (es. un codice di edizione scambiato per nome del prodotto).
+- **Tipo di documento dal contenuto**: 7 file chiamati "KID" sono in realtà presentazioni "Specifiche di prodotto"; ora
+  sono mostrati come tali, con l'avviso che al cliente va consegnato il KID ufficiale.
+- Nuovo comando `npm run reextract:kid` (app ferma, lettore avviato): rilegge i PDF già caricati e sostituisce solo i dati
+  letti in automatico, mai quelli già esaminati da una persona.
+
 ## 1.7.0 — 15/12/2026
 
 - **Scheda in breve** in cima a ogni prodotto, con gli stessi campi per tutti: cos'è, a cosa serve, a chi si rivolge,

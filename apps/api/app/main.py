@@ -16,7 +16,7 @@ from fastapi import FastAPI, HTTPException, Request
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
 
-from .kid import METHOD, extract_facts
+from .kid import METHOD, extract_facts, is_kid
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PAGES = 80
@@ -74,4 +74,5 @@ async def extract(request: Request) -> dict:
         "facts": [f.as_dict() for f in facts],
         "method": METHOD,
         "text_found": any(t.strip() for t in pages),
+        "is_kid": is_kid(pages),
     }

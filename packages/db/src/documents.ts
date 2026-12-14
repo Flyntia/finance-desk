@@ -207,8 +207,10 @@ export async function productSheet(d: SqlClient, productId: string) {
   const p = (await d.query<{ id: string; name: string; issuer: string | null; category: string }>(
     "SELECT id, name, issuer, category FROM products WHERE id = $1", [productId])).rows[0];
   if (!p) return null;
-  const docs = (await d.query<{ id: string; original_filename: string; document_date: string | null; created_at: string; supersedes_document_id: string | null }>(
-    `SELECT id, original_filename, document_date::text, created_at::text, supersedes_document_id FROM documents
+  const docs = (await d.query<{ id: string; original_filename: string; document_date: string | null; created_at: string; supersedes_document_id: string | null; first_page: string | null }>(
+    `SELECT id, original_filename, document_date::text, created_at::text, supersedes_document_id,
+            (SELECT left(e.extracted_content, 1500) FROM document_extractions e WHERE e.document_id = documents.id ORDER BY e.page_number LIMIT 1) AS first_page
+       FROM documents
       WHERE product_id = $1 AND client_id IS NULL ORDER BY created_at DESC, id DESC`, [productId])).rows;
   const currentId = await currentDocumentId(d, productId);
   const all = currentId ? (await d.query<RawFact>(`${FACT_SELECT} WHERE f.source_document_id = $1`, [currentId])).rows.map(mapFact).sort(byKey) : [];
@@ -255,4 +257,39 @@ export function parseFactValue(key: string, raw: string): number | string | null
   }
   if (key === "isin") return /^[A-Z]{2}[A-Z0-9]{9}\d$/.test(s.toUpperCase()) ? s.toUpperCase() : null;
   return s;
+}
+
+/**
+ * Replaces the machine-extracted facts of one document with a new reading (e.g. after the KID reader improves).
+ * Facts already reviewed by a person (verified, corrected or disputed) are never touched. Runs as the database owner
+ * (maintenance script, app stopped); org and actor are explicit. Returns how many facts were removed and added.
+ */
+export async function refreshMachineFacts(
+  db: SqlClient, orgId: string, actorId: string, documentId: string, facts: ExtractedFact[],
+): Promise<{ removed: number; added: number }> {
+  const doc = (await db.query<{ product_id: string; document_date: string | null }>(
+    "SELECT product_id, document_date::text FROM documents WHERE id = $1 AND organization_id = $2 AND client_id IS NULL", [documentId, orgId])).rows[0];
+  if (!doc) throw new RangeError("documento non trovato in questo studio");
+  const reviewed = new Set((await db.query<{ fact_key: string }>(
+    "SELECT fact_key FROM product_facts WHERE source_document_id = $1 AND verified_status NOT IN ('machine_extracted', 'unverified')", [documentId])).rows.map((r) => r.fact_key));
+  const removed = (await db.query(
+    "DELETE FROM product_facts WHERE source_document_id = $1 AND verified_status = 'machine_extracted' RETURNING id", [documentId])).rows.length;
+  const date = facts.find((f) => f.key === "document_date")?.value;
+  let added = 0;
+  for (const f of facts) {
+    if (reviewed.has(f.key)) continue; // a person already decided on this field
+    await db.query(
+      `INSERT INTO product_facts (organization_id, product_id, fact_key, fact_value, source_document_id, source_page,
+                                  verified_status, source_snippet, extraction_method, valid_from)
+       VALUES ($1, $2, $3, $4::jsonb, $5, $6, 'machine_extracted', $7, $8, $9)`,
+      [orgId, doc.product_id, f.key, JSON.stringify({ value: f.value, unit: f.unit }), documentId, f.page, f.snippet.slice(0, 300), f.method,
+       typeof date === "string" ? date : null]);
+    added++;
+  }
+  if (!doc.document_date && typeof date === "string") await db.query("UPDATE documents SET document_date = $2 WHERE id = $1", [documentId, date]);
+  await db.query(
+    `INSERT INTO audit_events (organization_id, actor_user_id, action, object_type, object_id, details)
+     VALUES ($1, $2, 'document.reextracted', 'document', $3, jsonb_build_object('removed', $4::int, 'added', $5::int))`,
+    [orgId, actorId, documentId, removed, added]);
+  return { removed, added };
 }

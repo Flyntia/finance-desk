@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { withTenant, type SqlClient, type TenantIdentity } from "../src/index.ts";
+import { refreshMachineFacts, withTenant, type SqlClient, type TenantIdentity } from "../src/index.ts";
+import { buildCatalog } from "./catalog-fixture.ts";
 import { ORG_A, ORG_B, U, freshDb } from "./fixtures.ts";
 
 const P_A = "0d000000-0000-4000-8000-000000000001";
@@ -122,5 +123,29 @@ describe("version comparison", () => {
   it("another firm gets nothing from the comparison", async () => {
     const rows = await withTenant(db, ownerB, async (d) => (await d.query("SELECT * FROM app_compare_document_facts($1, $2)", [docV1, docV2])).rows);
     expect(rows).toEqual([]);
+  });
+});
+
+describe("re-reading a document", () => {
+  it("replaces only machine facts, keeps reviewed ones, stays inside the firm", async () => {
+    const db2 = await freshDb();
+    const ids = await buildCatalog(db2);
+    const doc = (await db2.query<{ id: string }>("SELECT id FROM documents WHERE product_id = $1", [ids.bond])).rows[0]!.id;
+    const facts = async () => (await db2.query<{ fact_key: string; status: string; v: string }>(
+      "SELECT fact_key, verified_status AS status, fact_value->>'value' AS v FROM product_facts WHERE source_document_id = $1 ORDER BY fact_key", [doc])).rows;
+    expect((await facts()).find((f) => f.fact_key === "entry_costs_pct")).toMatchObject({ status: "machine_extracted", v: "1" });
+    const r = await refreshMachineFacts(db2, ORG_A, U.ownerA, doc, [
+      { key: "entry_costs_pct", value: 1.5, unit: "%", page: 3, snippet: "Costi di ingresso 1,5%", method: "kid-regex-v2" },
+      { key: "sri", value: 6, unit: "1-7", page: 2, snippet: "livello 6 su 7", method: "kid-regex-v2" },
+      { key: "exit_costs_pct", value: 0, unit: "%", page: 3, snippet: "Costi di uscita N/A", method: "kid-regex-v2" },
+    ]);
+    expect(r).toEqual({ removed: 1, added: 2 }); // sri was verified by a person: not replaced
+    const after = await facts();
+    expect(after.find((f) => f.fact_key === "sri")).toMatchObject({ status: "human_verified", v: "2" });
+    expect(after.filter((f) => f.fact_key === "sri")).toHaveLength(1);
+    expect(after.find((f) => f.fact_key === "entry_costs_pct")).toMatchObject({ status: "machine_extracted", v: "1.5" });
+    await expect(refreshMachineFacts(db2, ORG_B, U.ownerB, doc, [])).rejects.toThrow(RangeError);
+    expect((await db2.query("SELECT 1 FROM audit_events WHERE action = 'document.reextracted'")).rows).toHaveLength(1);
+    await db2.close();
   });
 });

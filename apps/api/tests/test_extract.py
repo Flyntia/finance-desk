@@ -49,7 +49,8 @@ def test_extracts_kid_facts_with_pages():
     assert facts["transaction_costs_pct"]["value"] == 0.12
     assert "performance_fees_pct" not in facts  # absent in the document: no invented value
     assert "1,85%" in facts["ongoing_costs_pct"]["snippet"]
-    assert all(f["method"] == "kid-regex-v1" for f in body["facts"])
+    assert all(f["method"] == "kid-regex-v2" for f in body["facts"])
+    assert body["is_kid"] is True
 
 
 def test_second_version_differs():
@@ -58,7 +59,7 @@ def test_second_version_differs():
 
 
 def test_no_fact_from_invalid_values():
-    pages = ["Codice ISIN: XS0000000008\nData di produzione: 31/02/2026\nclasse 9 su 7"]
+    pages = ["Documento contenente le informazioni chiave\nCodice ISIN: XS0000000008\nData di produzione: 31/02/2026\nclasse 9 su 7"]
     assert extract_facts(pages) == []
 
 
@@ -91,3 +92,41 @@ def test_token_required(monkeypatch):
 def test_scanned_pdf_reports_no_text():
     body = post(make_pdf([[]])).json()
     assert body["text_found"] is False and body["facts"] == []
+
+
+# Synthetic text with the layout of a multi-option insurance KID (labels and values split over lines, ranges).
+MULTI_OPTION_KID = [
+    "Pagina 1 di 3\nDocumento contenente le informazioni chiave\nProdotto\nNome del prodotto: Polizza Demo Multiopzione\n"
+    "Compagnia: Compagnia Inventata S.p.A.\nData del documento: 03/06/2026\nIndicatore di rischio\n"
+    "Abbiamo classificato questo prodotto al livello 3 su 7, che corrisponde alla classe di rischio medio-bassa.",
+    "Quali sono i costi?\nIncidenza annuale dei costi (*) 3,92% - 4,15% 3,18% - 3,43% ogni anno\nComposizione dei costi\n"
+    "Costi una tantum di ingresso o di uscita Incidenza annuale dei costi in caso di uscita dopo 5 anni\n"
+    "Costi di ingresso Costi percentuali per l'acquisizione del contratto, inclusi nel premio. 0,21%\n"
+    "Costi di uscita Non addebitiamo una commissione di uscita per questo prodotto. N/A\nCosti correnti registrati ogni anno\n"
+    "Commissioni di gestione e altri \ncosti amministrativi o di \nesercizio\nCosto percentuale sul valore di ciascun fondo interno.\n2,26% - 2,29%\n"
+    "Costi di transazione\ndal 0,85% al 1,33% del valore dell'investimento all'anno, stima.\n0,71% - 0,95%\n"
+    "Oneri accessori sostenuti in determinate condizioni\nCommissioni di performance Per questo prodotto non si applicano le commissioni di performance. 0,00%\n"
+    "Per quanto tempo devo detenerlo?\nPeriodo di detenzione raccomandato: 5 anni",
+]
+
+
+def test_multi_option_insurance_kid():
+    facts = {f.key: f for f in extract_facts(MULTI_OPTION_KID)}
+    assert facts["product_name"].value == "Polizza Demo Multiopzione"
+    assert facts["manufacturer"].value == "Compagnia Inventata S.p.A."
+    assert facts["document_date"].value == "2026-06-03"
+    assert facts["sri"].value == 3 and facts["sri"].page == 1
+    assert facts["recommended_holding_years"].value == 5
+    assert facts["entry_costs_pct"].value == 0.21 and facts["entry_costs_pct"].page == 2
+    assert facts["exit_costs_pct"].value == 0.0
+    assert facts["ongoing_costs_pct"].value == "2,26 – 2,29"  # range across options, not a single invented number
+    assert facts["transaction_costs_pct"].value == "0,71 – 0,95"  # the column value, not the explanation's 0,85%-1,33%
+    assert facts["performance_fees_pct"].value == 0.0
+
+
+def test_brochure_named_kid_gives_no_facts():
+    deck = ["Specifiche di prodotto\nProdotto: DEMO1 - ed. 07/2026\nCodice ISIN: XS0000000009",
+            "Costi di ingresso 1,00%\nclasse 3 su 7"]
+    assert extract_facts(deck) == []
+    body = post(make_pdf([deck[0].split("\n"), deck[1].split("\n")])).json()
+    assert body["is_kid"] is False and body["facts"] == []

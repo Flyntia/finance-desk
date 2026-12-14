@@ -3,8 +3,8 @@
 Workspace professionale per team di consulenti finanziari: catalogo prodotti con fonti verificabili,
 documenti e KID, CRM, simulazioni, consulenza guidata e report.
 
-**Stato: v1.7.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
-1.3-1.7 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
+**Stato: v1.8.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
+1.3-1.8 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
 computer del titolare con database locale. Niente dati reali dei clienti finché la [checklist di go-live](docs/GO_LIVE_CHECKLIST.md)
 non è superata.
 
@@ -12,7 +12,7 @@ non è superata.
 | Funzione | Stato |
 |---|---|
 | Accesso email + password + impronta/Face ID (passkey), sessioni revocabili | Implementato; passkey da provare dopo l'attivazione WebAuthn in Supabase |
-| Catalogo prodotti BG (archivio interno + gamma ufficiale), scheda in breve con provenienza di ogni dato, confronto, documenti con "a cosa serve" | Funzionante; pochi dati KID letti in automatico, nessuno ancora verificato |
+| Catalogo prodotti BG (archivio interno + gamma ufficiale), scheda in breve con provenienza di ogni dato, confronto, documenti con "a cosa serve" | Funzionante; dei PDF caricati solo 1 è un KID vero (BG Oltre): servono i KID ufficiali degli altri prodotti |
 | Ricerca unica su prodotti, documenti e domande | Funzionante |
 | Domande dei clienti con risposta, Academy | Funzionante |
 | Simulatori PAC, versamento unico, confronto, decumulo, previdenza (motore deterministico con golden test) | Funzionante |
@@ -135,6 +135,7 @@ npm run import:bg -- <percorso di kb.js>
 WORKER_TOKEN=... npm run import:pdfs -- <cartelle PDF>
 npm run organize:bg
 npm run range:bg          # prodotti della gamma ufficiale mancanti nell'archivio
+WORKER_TOKEN=... npm run reextract:kid   # rilegge i PDF già caricati con il lettore KID aggiornato
 ```
 
 Gli script si rifiutano di partire se l'app è accesa (file `.data/server.pid`): due processi sullo stesso database PGlite lo danneggiano.

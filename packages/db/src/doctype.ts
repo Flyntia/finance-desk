@@ -17,8 +17,21 @@ const RULES: [RegExp, DocKind][] = [
 ];
 const DEFAULT: DocKind = { kind: "Documento di prodotto", purpose: "Materiale ufficiale sul prodotto: aprilo per leggere condizioni e caratteristiche.", official: true, order: 8 };
 
-export function docKind(filename: string): DocKind {
+const KID = RULES[1]![1];
+const SPECS: DocKind = { kind: "Specifiche di prodotto", purpose: "Presentazione tecnica per il consulente (caratteristiche, opzioni, costi, target market). Non è il KID: al cliente va consegnato il KID ufficiale.", official: true, order: 4 };
+
+/**
+ * What a document is. The first page, when known, wins over the file name: many files called "KID" are in fact
+ * product presentations, and a real KID always declares itself on its first page.
+ */
+export function docKind(filename: string, firstPage?: string | null): DocKind {
   const n = filename.replace(/\.pdf$/i, "").replace(/\+/g, " ");
-  for (const [re, k] of RULES) if (re.test(n)) return k;
+  const head = firstPage ? firstPage.split(/\s+/).join(" ").slice(0, 1500).toLowerCase() : "";
+  if (head.includes("documento contenente le informazioni chiave")) return KID;
+  if (head.includes("specifiche di prodotto")) return SPECS;
+  for (const [re, k] of RULES) {
+    if (k === KID && head) continue; // named "KID" but the text says otherwise
+    if (re.test(n)) return k;
+  }
   return DEFAULT;
 }
