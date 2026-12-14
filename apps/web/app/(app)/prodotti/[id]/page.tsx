@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { docKind, legacyForProduct, parseUuid, productSheet, withTenant, listRadar } from "@finance-desk/db";
+import { docKind, legacyForProduct, parseUuid, productSheet, withTenant, listRadar, productSummary, compareOptions } from "@finance-desk/db";
 import { LegacyContent } from "@/components/LegacyContent";
+import { ProductSummaryCard } from "@/components/ProductSummary";
 import { productPdfAction } from "../../consulenze/actions";
 import { requireIdentity } from "@/lib/auth";
 import { withDb } from "@/lib/db";
@@ -16,7 +17,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   if (!pid) notFound();
   const { r } = await searchParams;
   const msg = r ? MESSAGES[r] : undefined;
-  const [s, legacy, radar] = await withDb((db) => withTenant(db, id, async (d) => [await productSheet(d, pid), await legacyForProduct(d, pid), await listRadar(d, { productId: pid, days: 365, limit: 5 })] as const, { readOnly: true }));
+  const [s, legacy, radar, summary, options] = await withDb((db) => withTenant(db, id, async (d) => [await productSheet(d, pid), await legacyForProduct(d, pid), await listRadar(d, { productId: pid, days: 365, limit: 5 }), await productSummary(d, pid), await compareOptions(d, pid)] as const, { readOnly: true }));
   if (!s) notFound();
   return (
     <main>
@@ -27,12 +28,26 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
         <p>{s.product.issuer ?? "Emittente non indicato"}</p>
       </section>
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
+      {summary ? <ProductSummaryCard s={summary} /> : null}
+      {options.length ? (
+        <form method="get" action="/prodotti/confronta" className="card compareWith">
+          <input type="hidden" name="id" value={pid} />
+          <label htmlFor="cmp"><b>Confronta con un altro prodotto</b></label>
+          <div className="row">
+            <select id="cmp" name="id" required defaultValue="">
+              <option value="" disabled>Scegli un prodotto…</option>
+              <optgroup label="Stessa categoria">{options.filter((o) => o.sameCategory).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>
+              <optgroup label="Altri prodotti">{options.filter((o) => !o.sameCategory).map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}</optgroup>
+            </select>
+            <button className="primary" type="submit">Confronta</button>
+          </div>
+        </form>) : null}
       {legacy ? (
-        <section className="card">
-          <h2>In sintesi</h2>
+        <details className="card">
+          <summary><b>Approfondimenti: come si colloca, esempi, domande</b></summary>
           <p className="muted small">Dall’archivio BG PRODOTTI · uso interno · da confrontare con il documento ufficiale in vigore.</p>
-          <LegacyContent content={legacy.content} hide={["categoria", "cas"]} />
-        </section>) : null}
+          <LegacyContent content={legacy.content} hide={["categoria", "cas", "tag", "serve", "chi", "costi", "rischi"]} />
+        </details>) : null}
 
       <section aria-labelledby="facts-title">
         <div className="sectionHead"><h2 id="facts-title">Dati verificati</h2>

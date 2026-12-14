@@ -166,3 +166,8 @@ un cambiamento come visto (regola nel database). La prima versione di ogni fonte
 Cambiare il modo in cui si estrae il testo dalle pagine farebbe risultare "cambiate" tutte le fonti: va evitato o
 accompagnato da una nuova base.
 
+## D-30 Scheda in breve e confronto — DECISA dal titolare il 15/12/2026
+La scheda e il confronto a schermo uniscono archivio interno e documenti ufficiali, ma ogni valore dichiara la sua
+provenienza: verificato, da verificare (lettura automatica, con documento e pagina) o archivio interno (non verificato,
+con il titolo della fonte quando c'è). I dati da verificare non sono presentati come certi. I PDF per il cliente
+continuano a usare solo dati verificati sui documenti ufficiali: l'archivio interno non compare mai nei documenti per i clienti.

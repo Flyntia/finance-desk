@@ -270,3 +270,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
   cifre cambiate, pulsante "Segna come visto", sezione nella scheda prodotto.
 - Non verificato: un cambiamento reale di una fonte (comparirà dai prossimi controlli automatici).
 
+## 1.7.0 — 15/12/2026 · Scheda in breve e confronto
+
+- Test automatici: db 153 (nuovo `summary.test.ts`: dati da archivio e documenti con provenienza, verificato contro
+  da verificare con documento e pagina, fonti senza titolo o righe malformate scartate, elenco di cosa manca, confronto
+  2-4 prodotti, isolamento tra studi, prodotti della stessa categoria proposti per primi), assistant 10, reports 10;
+  typecheck e lint puliti.
+- Prova nel browser (schermo telefono): scheda di BG Più con 20 costi (6 visibili, gli altri in "Mostra tutti"), fonti
+  con link; "Confronta" dalla scheda → BG Più contro BG Top.
+- Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
+  ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.

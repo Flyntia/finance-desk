@@ -123,5 +123,6 @@ export * from "./search.ts";
 export * from "./sources.ts";
 export * from "./textdiff.ts";
 export * from "./radar.ts";
+export * from "./summary.ts";
 export * from "./doctype.ts";
 export * from "./range-bg.ts";

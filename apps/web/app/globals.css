@@ -86,3 +86,8 @@ input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file])
 .diff{padding-left:20px;display:grid;gap:12px;line-height:1.7}.diff li{background:#f7f9fc;border-radius:10px;padding:10px 12px}.diff .ctx{color:#68728c}
 del{background:#fde4e8;color:#a3122a;text-decoration:line-through;padding:0 3px;border-radius:4px}ins{background:#dff5e6;color:#11632f;text-decoration:none;padding:0 3px;border-radius:4px;font-weight:600}
 .hero a{color:#fff;text-decoration:underline}
+.summary dl{display:grid;gap:0;margin:0}.sumRow{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;padding:10px 0;border-bottom:1px solid #eef1f6}.sumRow dt{color:#5b6785;font-weight:600}.sumRow dd{margin:0}.sumRow ul{margin:0;padding-left:18px}
+.costList{list-style:none;margin:0;padding:0;display:grid;gap:6px}@media(max-width:600px){.sumRow{grid-template-columns:1fr;gap:4px}}
+.compare td{vertical-align:top;min-width:180px}.compare ul{margin:0;padding-left:16px}
+.more summary{cursor:pointer;color:#1f3a8a;font-weight:600;margin-top:8px}
+@media(max-width:600px){.compare td,.compare th{min-width:160px}.compare td:first-child,.compare th:first-child{min-width:96px;max-width:110px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:2px 0 4px #17265310}}

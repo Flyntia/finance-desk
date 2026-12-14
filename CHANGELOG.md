@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.7.0 — 15/12/2026
+
+- **Scheda in breve** in cima a ogni prodotto, con gli stessi campi per tutti: cos'è, a cosa serve, a chi si rivolge,
+  cassetto, costi (ognuno con la sua fonte e il link), ISIN, rischio SRI, orizzonte, costi di ingresso/uscita/correnti/
+  transazione/performance quando ci sono, rischi principali, documenti. Ogni dato dice da dove viene: **verificato**,
+  **da verificare** (letto in automatico dal documento, con nome e pagina) o archivio interno. Elenco di cosa manca.
+- **Confronto prodotti** su tutti i campi della scheda (prima mostrava solo i dati KID verificati, quasi sempre vuoti);
+  righe vuote per tutti nascoste; colonna dei nomi fissa sul telefono.
+- **"Confronta con un altro prodotto"** direttamente dalla scheda, con i prodotti della stessa categoria in cima.
+- I PDF per il cliente restano solo con dati verificati sui documenti ufficiali (D-30).
+
 ## 1.6.0 — 14/12/2026
 
 - **Radar prodotti** (pagina Novità): ogni versione delle fonti controllate viene conservata, mai sovrascritta. Per ogni
