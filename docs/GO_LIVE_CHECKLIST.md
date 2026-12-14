@@ -6,7 +6,7 @@ Oggi Finance Desk funziona **solo in locale con dati sintetici**. Non è pronto 
 ## Accesso e sicurezza
 | Voce | Stato | Note |
 |---|---|---|
-| Accesso solo per l'utente autorizzato, senza registrazioni | ⚠️ | Email + password + codice dell'app di autenticazione obbligatorio; account creati solo da un amministratore, nessuna registrazione. Da verificare sul progetto Supabase che le registrazioni pubbliche restino disattivate e che esista solo l'account autorizzato 👤. |
+| Accesso solo per l'utente autorizzato, senza registrazioni | ⚠️ | Email + password + passkey (impronta o Face ID) obbligatoria; account creati solo da un amministratore, nessuna registrazione. Da verificare sul progetto Supabase che le registrazioni pubbliche restino disattivate e che esista solo l'account autorizzato 👤. |
 | Isolamento tra studi e tra consulenti (RLS) | ✅ | Test su ogni tabella dello studio (`packages/db/test`). |
 | Registro attività in sola aggiunta | ✅ | Test. |
 | HTTPS, intestazioni di sicurezza, cookie sicuri | ⚠️ | Intestazioni e cookie impostati; HTTPS dipende dall'hosting, non ancora scelto. |

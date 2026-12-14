@@ -1,6 +1,6 @@
 # Finance Desk — Piano di implementazione
 
-Versione 1.1 · 11/12/2026 · stato: **M0-M8 completate** (vedi `docs/TEST_REPORT.md`); M1-M8 da revisionare
+Versione 1.5 · 14/12/2026 · stato: **M0-M8 completate più versioni 1.3-1.5** (vedi `docs/TEST_REPORT.md` e `CHANGELOG.md`). Prossima fase: roadmap 2.0 (sezione 8).
 
 Questo documento unisce tre fonti:
 1. lo starter **Finance Desk v0.3** (schema DB, migrazioni, brief);
@@ -144,3 +144,13 @@ Ordine scelto: prima ciò che rende il sistema **affidabile** (M0-M3), poi ciò 
 2. **Cartella permanente** per il progetto (oggi è in una cartella temporanea di sessione).
 3. **Via libera a usare come campioni i KID pubblici** presenti in `Desktop/BANCA GENERALI/PRODOTTI BG`.
 4. Decisioni aperte in `DECISIONS.md` (D-01 nome/brand, D-05 catalogo condiviso o per organizzazione).
+
+## 8. Roadmap 2.0 (dopo la revisione esterna del 14/12/2026)
+In ordine di valore per il consulente, una fase alla volta:
+1. **Stabilizzazione**: passkey provata, AI provata con chiave reale, test end-to-end nel browser (Playwright), documenti allineati.
+2. **Radar prodotti**: per ogni fonte ufficiale pubblica, rilevare documenti nuovi o cambiati (hash), mostrare cosa è cambiato
+   e tenere lo storico; nessuna sovrascrittura silenziosa, dati nuovi "da verificare".
+3. **Scheda prodotto completa**: ISIN, costi, rischio, orizzonte, minimi con fonte e pagina; confronto tra prodotti.
+4. **AI con citazioni**: risposte che distinguono dati ufficiali, calcoli, ipotesi e testo dell'AI, sempre con fonte.
+5. **Facilità d'uso**: PWA installabile sul telefono, dettatura vocale nella chat, tour iniziale di 2 minuti.
+Limiti che restano: solo fonti pubbliche o autorizzate, nessuna valutazione di adeguatezza (resta nei sistemi della banca).

@@ -248,3 +248,14 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Prova manuale nel browser, profilo "consulente over 50" (Semplice, schermo telefono): home, ricerca "quanto costa il conto bg più" (primo risultato BG Più con i costi), catalogo a schede, scheda BG Più. Corretti: intestazione troppo alta, filtri su più righe, campi in ordine casuale, codici interni visibili.
 - Profilo "trentenne esperto" (Pro, schermo largo): cambio modalità, ricerca in alto, tabella prodotti con area e sintesi, Novità (53 fonti controllate), Conoscenze.
 - Non verificato: build di produzione con l'app accesa (non eseguita per non toccare la cartella .next in uso).
+
+## 1.5.0 — 14/12/2026
+
+- Test automatici: assistant 10, db 149, engine 69, reports 10 — tutti superati; typecheck e lint puliti.
+  Nuovi: tipi di documento (`doctype.test.ts`), simulatori con valori calcolati a mano (`simulators.test.ts`),
+  pianificatore AI con client finto (`planner.test.ts`).
+- Prove nel browser: domande dei clienti con risposta (BG Più); simulatore PAC 200 €/mese, 15 anni, 4% → versato 36.000,
+  valore 49.218; ricerca "bitcoin" → BG Conio primo; /pianifica senza chiave mostra "AI non ancora collegata";
+  catalogo non modificabile dall'app.
+- Non verificato: accesso con passkey (richiede WebAuthn attivo in Supabase); pianificatore AI con una chiave reale;
+  `npm run check` completo (ricrea il database locale, non eseguito con l'archivio caricato).
