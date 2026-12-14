@@ -1,0 +1,36 @@
+{
+  "name": "@finance-desk/db",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "migrate": "node --experimental-strip-types src/cli.ts migrate",
+    "reset": "node --experimental-strip-types src/cli.ts reset",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run",
+    "backup": "node --experimental-strip-types src/backup-cli.ts backup",
+    "backup:verify": "node --experimental-strip-types src/backup-cli.ts verify",
+    "restore": "node --experimental-strip-types src/backup-cli.ts restore",
+    "import:bg": "node --experimental-strip-types src/import-bg.ts",
+    "import:pdfs": "node --experimental-strip-types src/import-pdfs.ts",
+    "organize:bg": "node --experimental-strip-types src/organize-bg.ts",
+    "link:owner": "node --experimental-strip-types src/link-owner.ts",
+    "range:bg": "node --experimental-strip-types src/add-range.ts"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "pg": "^8.23.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@finance-desk/engine": "^0.6.0"
+  }
+}

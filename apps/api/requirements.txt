@@ -1,0 +1,5 @@
+# Document worker (from M3: KID text/table extraction). Pinned versions, tested on Python 3.15.
+fastapi==0.167.0
+uvicorn[standard]==0.56.0
+pydantic==2.14.4
+pypdf==7.3.1

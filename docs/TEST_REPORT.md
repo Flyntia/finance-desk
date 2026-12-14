@@ -1,0 +1,250 @@
+# Finance Desk — Test report
+
+## M0 · 11/12/2026 · ambiente: macOS 15.7 (Intel), Node 26.15.0, Python 3.15.3
+
+Comando: `npm run check` → **tutti i controlli superati**.
+
+| Area | Strumento | Risultato |
+|---|---|---|
+| Protezione segreti e contenuti riservati | `scripts/check.sh` | ✅ (verificato che blocchi un `kb.js` e una chiave finta) |
+| Lint | ESLint 10 + typescript-eslint | ✅ |
+| Typecheck | TypeScript (strict, `noUncheckedIndexedAccess`) | ✅ |
+| Database: isolamento e ruoli | Vitest + PGlite (PostgreSQL 17 embedded) | ✅ 25/25 |
+| Motore di calcolo | Vitest, golden test | ✅ 15/15 |
+| Worker Python | pytest | ✅ 3/3 (1 avviso di deprecazione di Starlette su `httpx`, non bloccante) |
+| Build di produzione | Next.js 16.5.1 | ✅ |
+| Pagina servita | `next start` + curl | ✅ 200, header di sicurezza presenti, nessun pulsante finto |
+
+### Test di isolamento (packages/db/test/rls.test.ts)
+- Il ruolo applicativo non è superuser né BYPASSRLS; senza identità non vede nulla.
+- Lo studio B vede solo i propri dati; dichiarando l'id dello studio A ottiene zero righe ovunque.
+- Non si possono inserire righe in un altro studio; non si leggono utenti di altri studi.
+- Un utente disattivato non vede nulla anche con appartenenza valida.
+- Owner e admin vedono tutti i clienti dello studio; un advisor solo quelli assegnati, con attività e preferenze.
+- Un advisor non crea attività per clienti altrui, non riassegna clienti, non modifica il catalogo.
+- Un analyst non vede dati dei clienti ma gestisce il catalogo.
+- Un viewer legge il cliente assegnato; non inserisce; modifiche e cancellazioni non hanno effetto.
+- Un admin non può nominare owner; un owner sì; un advisor non modifica i ruoli.
+- Audit: inserimento consentito; UPDATE/DELETE rifiutati anche al proprietario delle tabelle.
+- Compleanni impossibili (31/2, 31/4) rifiutati; 29/2 accettato.
+
+**Controprova**: rimuovendo la policy di assegnazione un advisor vede 3 clienti invece di 1; rimuovendo
+l'isolamento per studio i dati dello studio B diventano visibili. I test dipendono quindi davvero dalle policy.
+
+### Golden test del motore
+I valori attesi sono calcolati in modo indipendente con aritmetica a 40 cifre (Perl `Math::BigFloat`),
+non copiati dal codice. Durante lo sviluppo un valore atteso calcolato a mano era sbagliato (29.137,03):
+il test l'ha segnalato e il valore corretto (29.136,84) è stato verificato con il metodo indipendente.
+
+### Non coperto in M0
+- Login, MFA, sessioni (M1). Nei test l'identità è impostata direttamente, come farà il backend dopo l'autenticazione.
+- ~~Comportamento su Supabase reale~~ → verificato, vedi sezione seguente.
+- Test end-to-end nel browser e accessibilità automatica (arrivano con le prime schermate funzionali).
+
+## M0 · verifica su Supabase · 11/12/2026
+Progetto `finance-desk` (ref `<ref del progetto>`), eu-central-1, PostgreSQL 17, piano gratuito.
+Migrazioni applicate: 0001-0007. Nessun dato presente (database vuoto dopo le prove).
+
+| Verifica | Risultato |
+|---|---|
+| Impronta (hash) di policy, flag RLS, funzioni e permessi: Supabase vs locale | ✅ identiche (122 policy) |
+| Ruolo applicativo non superuser / non BYPASSRLS | ✅ |
+| `anon` e `authenticated` (API REST di Supabase): permessi sulle tabelle | ✅ 0; chiamare le funzioni → "permission denied" |
+| Prova dal vivo in transazione annullata: advisor vede 1 cliente su 2, owner 2, owner di un altro studio 0 | ✅ |
+| Audit append-only su Supabase | ✅ UPDATE rifiutato |
+| Security advisor di Supabase | ✅ nessun avviso (dopo 0007) |
+
+**Problemi trovati e corretti grazie alla verifica su Supabase**
+1. Il ruolo amministrativo di Supabase non poteva assumere il ruolo applicativo (PostgreSQL ≥ 16 non concede
+   più il SET al creatore del ruolo) → migrazione `0006`. In locale non emergeva perché PGlite gira come superuser.
+2. Cinque funzioni senza `search_path` fissato (linter Supabase 0011) → migrazione `0007` + test.
+
+## M1 · 11/12/2026 · Identità e accesso
+`npm run check` verde: 64 test database, 15 motore, 3 worker, build di produzione.
+
+| Area | Verificato da test |
+|---|---|
+| Identità | soggetto sconosciuto o disattivato rifiutato; più studi → scelta obbligatoria; studio non proprio rifiutato |
+| Transazione tenant | ruolo dichiarato dal chiamante ignorato; appartenenza revocata → rifiuto; rollback su errore; modalità sola lettura |
+| Accesso | senza login → login; solo password (`aal1`) → MFA; sessione non registrata o revocata → login; account non abilitato → negato |
+| Sessioni | logout revoca solo la sessione corrente; sessione revocata non riattivabile; nessuno registra sessioni per altri |
+| Team | admin non tocca i titolari; l'ultimo titolare resta; assegnazioni solo dentro lo stesso studio; tutto registrato nell'audit |
+
+**Prove dal vivo (server di produzione locale):** pagine protette → redirect al login; `/auth/session` e `/logout`
+da un'altra origine → 403; cookie Supabase falsificato → login; testo nell'indirizzo del login mostrato come testo.
+
+**Supabase:** migrazioni 0008-0010 applicate; impronta delle policy identica al locale (125 policy,
+md5 `35588adf…`); security advisor senza avvisi; `anon`/`authenticated` senza permessi.
+
+**Difetti trovati e corretti in M1**
+1. Un amministratore poteva declassare un titolare (la policy controllava solo il nuovo ruolo) → `0010` + test.
+2. Assegnazioni tra studi diversi non bloccate → `0010` + test.
+3. `db:reset` rotto da una sintassi TypeScript non eseguibile da Node → corretto, ora parte di `npm run check`.
+
+### Non coperto in M1 (onesto)
+- Il percorso completo nel browser (password → QR → codice → Team) non è stato provato con un account reale:
+  richiede di creare il tuo utente in Supabase Auth. I singoli passi sono coperti da test e prove HTTP.
+- L'app web usa il database locale; per usare quello di Supabase serve un ruolo di login dedicato con password
+  scelta da te (mai scritta nel codice o in chat).
+- Scelta dello studio per utenti con più studi: il sistema la richiede, la schermata arriva più avanti.
+
+## M2 · 14/12/2026 · Motore di calcolo
+Golden test: valori attesi calcolati con un'implementazione **indipendente** in Perl (Math::BigFloat, 40 cifre),
+salvata in `packages/engine/test/reference/golden_m2.pl` (`perl golden_m2.pl` la riesegue).
+
+| Caso | Input | Atteso (riferimento) | Motore |
+|---|---|---|---|
+| Scenari | rendimenti 10, −10, 5, 20, −5 | peggiore 1,2997%, medio 3,4537%, migliore 6,1772% | ✅ |
+| P2 PAC | 100 €/mese, 2 anni, comm. 3% lineare, TER 1,5%, +6% / −2% | valore 2.285,40; costi gestione 36,75; bollo 6,96; imposta 0 (perdita) | ✅ |
+| P3 PAC | 12 rate anticipate, 5 anni, comm. 4% (1/3 iniziale), TER 2%, 5% | prima rata 80,00 di commissione; valore 6.177,23; imposta 46,08 | ✅ |
+| P4 previdenza | 200 €/mese, 20 anni, 4%, TER 1%, IRPEF 35% | valore 61.820,73; ritenuta 6.480 (13,5%); risparmio 16.800 | ✅ |
+| L5 Pianificatore | 10.000 €, 60/40, 3 anni, costo 1,5% + bollo | valore 11.151,58; imposta 299,41; costi 529,10 | ✅ |
+| Versamenti mensili | 100 €/mese, 1 anno, 5%, senza costi | 1.230,00 (l'app precedente dava 1.291,50: errore corretto) | ✅ |
+
+Altri test: 6 modelli di commissione con i loro tetti, sconto, diritti fissi, rata iniziale aggiuntiva,
+input non validi rifiutati, ipotesi mancante → errore, ipotesi modificata → segnalata come "impostata dall'utente",
+ripartizione nei cassetti con soglie e totale conservato.
+
+### Non coperto in M2
+- Confronto automatico con l'app precedente sugli stessi input: il suo simulatore dipende dai dati delle case prodotto
+  in `kb.js` (riservato, non utilizzabile). Il confronto è stato fatto sulla logica, riga per riga.
+- Le aliquote e il limite di deducibilità sono **da verificare** (vedi D-12).
+- Nessuna schermata ancora: il motore verrà collegato all'interfaccia insieme ai dati di prodotto con fonte.
+
+## M3 · 14/12/2026 · KID end-to-end
+`npm run check` verde: 89 test database, 38 motore, 12 worker, prova end-to-end, build.
+
+| Area | Verificato |
+|---|---|
+| Regole di accesso | advisor e viewer non caricano né verificano; un altro studio non vede documenti, pagine, dati né confronti |
+| Integrità dei dati | nessun dato nasce verificato; prodotto, documento e pagina non modificabili; verifica solo con chi e quando |
+| Verifica | conferma, correzione (valore letto conservato), contestazione con nota obbligatoria; tutto nel registro attività |
+| Worker | solo PDF veri, max 10 MB, cifrati e danneggiati rifiutati, token obbligatorio; ISIN con cifra di controllo; date impossibili scartate |
+| Lettura KID sintetico | 10 dati letti con la pagina giusta; dato assente (performance) non inventato |
+| Versioni | v2 sostituisce v1; la scheda torna "da verificare"; il confronto trova SRI, costi di ingresso e data cambiati |
+| End-to-end | PDF generato → worker reale via HTTP → database con regole di accesso → scheda e confronto (9 controlli) |
+| Pagine web | tutte protette dal login (redirect verificato dal vivo) |
+
+**Documenti usati nei test:** solo KID sintetici generati dal codice (prodotto e ISIN inventati). Nessun KID reale scaricato.
+
+### Non coperto in M3 (onesto)
+- **KID reali**: le regole sono scritte sulla struttura standard, ma ogni emittente impagina a modo suo. Con i primi KID
+  veri alcune frasi potrebbero non essere riconosciute (nessun dato sbagliato: semplicemente dato mancante). Servono
+  alcuni KID pubblici per tarare le regole: chiederò a te quali usare.
+- **PDF scansionati** (immagini senza testo): rifiutati; la lettura ottica non c'è.
+- **Clic nel browser** su caricamento e verifica: richiede l'account Supabase con MFA (non ancora creato). Coperto da test
+  sul livello dati e dalla prova end-to-end.
+- **Archivio file in produzione**: oggi su disco locale; Supabase Storage privato da attivare prima del go-live.
+- **Supabase**: migrazione `0011` **non ancora applicata**. Il progetto si era sospeso per inattività (piano gratuito);
+  al risveglio il database rifiutava la connessione degli strumenti Supabase ("password authentication failed").
+  Da riapplicare e riverificare (impronta delle policy e security advisor) appena torna disponibile.
+
+## M4 · 14/12/2026 · Catalogo e Academy
+`npm run check` verde: 99 test database, 47 motore, 12 worker, prova end-to-end (12 controlli), build.
+
+| Area | Verificato |
+|---|---|
+| Catalogo | solo dati verificati del documento in vigore, con documento e pagina; valori letti ma non verificati mai mostrati |
+| Filtri | SRI e costi escludono chi non ha il dato verificato; emittente, categoria, testo e ISIN; un altro studio non vede nulla |
+| Confronto | 2-4 prodotti dello stesso studio, celle vuote dove manca il dato verificato |
+| Domande | risposta giusta = dato verificato; 4 opzioni distinte; mai valori negativi; nessuna domanda senza fonte o senza alternative reali |
+| Ripasso | 1-3-7-14-30 giorni, risposta sbagliata → di nuovo oggi; progressi personali; niente progressi su dati non verificati o di altri studi |
+| End-to-end | KID → verifica → domanda con fonte → risposta → ripasso programmato |
+| Pagine | tutte protette dal login (verificato dal vivo) |
+
+### Non coperto in M4
+- Quiz nel browser con un account reale (serve l'account con MFA).
+- Statistiche dell'Academy per titolari (chi studia cosa): non previste ora, per non trasformarla in controllo del personale senza una tua decisione.
+- Supabase: migrazioni `0011` e `0012` ancora da applicare (stesso problema di connessione di M3).
+
+## M5 · 14/12/2026 · Clienti, attività, compleanni, WhatsApp, import
+`npm run check` verde: 116 test database (17 nuovi), 47 motore, 12 worker, prova end-to-end KID, build.
+
+| Area | Verificato |
+|---|---|
+| Clienti | il consulente che crea un cliente ne diventa titolare; colleghi e altri studi non lo vedono; sola lettura e analisti non creano; telefono duplicato rifiutato |
+| Consenso | opt-in senza data e fonte rifiutato dal database; promozionale solo con servizio; revoca azzera tutto; 1 evento di registro per cambio; consulente non può toccare clienti altrui |
+| WhatsApp | serve consenso + modello approvato; dopo la revoca nessun nuovo messaggio; un messaggio non può nascere "inviato"; esito solo da chi l'ha preparato e una sola volta; "inviato" crea il contatto |
+| Modelli | consulente scrive bozze, solo titolare/admin approva; modificare un testo approvato lo riporta in bozza; altro studio non vede i modelli |
+| Attività e contatti | solo a membri dello studio; contatto firmato dal server (l'autore non si può cambiare); agenda personale |
+| Compleanni | solo clienti visibili e con promemoria; 29/02 → 28/02 negli anni non bisestili; età solo se l'anno è noto |
+| Import CSV | anteprima senza scritture; telefono/email/data validati; ripetizioni nel file; clienti esistenti saltati; ripetere l'import non crea doppioni |
+| Pagine | tutte protette dal login; azione inviata da un altro sito rifiutata (verificato dal vivo) |
+
+### Non coperto in M5
+- Uso nel browser con account reale (serve l'account con MFA) e apertura effettiva di WhatsApp.
+- Il fuso orario dell'agenda usa l'ora italiana; le scadenze sono per giorno, senza orario.
+- Supabase: migrazioni `0011`-`0013` ancora da applicare.
+
+## M6 · 14/12/2026 · Consulenza guidata e PDF
+`npm run check` verde: 123 test database (7 nuovi), 49 motore (2 nuovi), 6 report PDF, 12 worker, prova end-to-end (17 controlli), build.
+
+| Area | Verificato |
+|---|---|
+| Consulenze | solo su clienti propri (sola lettura vede, non scrive; altro studio nulla); prodotti dello stesso studio, max 4; firmate dal consulente |
+| Congelamento | finalizzata = immutabile anche per il titolare; registro `advisory.finalized`; si cancellano solo le bozze |
+| Costi | solo verificati dal KID in vigore, con fonte; non verificati = esclusi e dichiarati, mai stimati |
+| Calcolo | identico al Pianificatore (M2) per ogni alternativa; nessuna classifica |
+| Report | proposta solo da consulenza finalizzata dello stesso cliente; niente modifica/cancellazione; visibilità legata al cliente; registro con SHA-256 |
+| PDF | deterministico; versione cliente senza note interne e con avvertenze; versione interna marcata; caratteri non supportati gestiti; più pagine |
+| End-to-end | KID verificato → consulenza → snapshot → PDF → riletto dal servizio documenti (pypdf): fonte e valore netto presenti |
+| Pagine | protette dal login (verificato dal vivo) |
+
+### Non coperto in M6
+- Uso nel browser con account reale; aspetto grafico del PDF verificato solo leggendone il testo.
+- Logo dello studio nei PDF; report previdenziale, portafoglio e dossier appuntamento (previsti in M8).
+- Supabase: migrazioni `0011`-`0014` ancora da applicare (connessione rifiutata).
+
+## M7 · 14/12/2026 · Opportunità e assistente AI
+`npm run check` verde: 131 test database (8 nuovi), 51 motore (2 nuovi), 8 assistente (nuovi), 6 report PDF, 12 worker, prova end-to-end, build.
+
+| Area | Verificato |
+|---|---|
+| Regole opportunità | orizzonte dichiarato ≥ detenzione verificata; incompatibili e clienti senza dati esclusi; motivi, fonti, mancanze, limiti; ordine alfabetico |
+| Permessi opportunità | il consulente vede e decide solo sui propri clienti; altro studio nulla; esiti di adeguatezza rifiutati dal database; decisioni firmate e registrate; ricalcolo conserva le decisioni |
+| Impostazioni AI | spente di default; solo titolare/amministratore le cambiano; registrate |
+| Registro AI | firmato dal server, non modificabile né cancellabile, spesa del mese per studio, privato tra studi; sola lettura non scrive |
+| Fonti | solo documenti di prodotto in vigore dello studio; dati estratti non verificati esclusi dai "dati verificati" |
+| Dati personali | bloccati nome/cognome con titolo, nomi di clienti non visibili al consulente (controllo nel database), codice fiscale, IBAN, email, telefono, date; la domanda bloccata non viene salvata |
+| Richiesta Anthropic | modello `claude-opus-5-5`, citazioni attive, riserva lato server; citazioni ricondotte a file, data e pagina; costo calcolato dai token; rifiuto gestito |
+| Blocchi | spento, senza configurazione, senza fonti, oltre budget: nessuna richiesta inviata (provider simulato) |
+| Pagine | `/opportunita` e `/assistente` protette dal login (verificato dal vivo) |
+
+### Non coperto in M7
+- **Nessuna chiamata reale al servizio AI**: richiede il tuo account a pagamento; testati costruzione della richiesta e lettura della risposta con dati simulati. Qualità delle risposte e delle citazioni da verificare al primo uso reale.
+- Uso nel browser con account reale.
+- Segmenti clienti e regole su altri dati (rischio, esperienza): servono dati di profilo che Finance Desk non raccoglie.
+- Supabase: migrazioni `0011`-`0016` ancora da applicare (connessione rifiutata).
+
+
+## M8 · 14/12/2026 · Portafogli, previdenza, calendario, logo, backup
+
+`npm run check`: **superato** (uscita 0). Assistente 8 test, database 145, motore 63, report 10, worker Python 12
+(1 avviso), lint, typecheck e build dell'app senza errori.
+
+Nuovi test:
+- motore: analisi di portafoglio (concentrazione, HHI, costi solo con fonte, scadenze, dati mancanti); previdenza
+  (valori calcolati a mano, validazione, scenari); lettura dei numeri in formato italiano e internazionale;
+- database: import di portafoglio con RLS (altro consulente, viewer, altro studio, righe aggiunte dopo 10 minuti);
+  appuntamenti e calendario con RLS e ora legale; carico del team solo per titolare/amministratore; logo (solo
+  titolare/amministratore, chiave del proprio studio, registrato); backup cifrato e ripristino verificato (passphrase
+  errata, file alterato, cartella non vuota);
+- report: PDF di portafoglio, previdenza, dossier appuntamento; logo incorporato con resa deterministica; logo non
+  valido rifiutato.
+
+Prove manuali:
+- backup, verifica e ripristino sull'installazione locale (dati sintetici): 30 tabelle, 59 righe, migrazioni fino a
+  0017, tutto corrispondente; passphrase errata rifiutata;
+- app avviata (`next start`): `/calendario`, `/studio`, `/studio/logo` e il dettaglio di un appuntamento rimandano
+  al login senza sessione.
+
+Non provato: le nuove pagine con una sessione reale nel browser (il login richiede l'account Supabase con il codice
+dell'app di autenticazione); un file di portafoglio esportato da una banca vera; le migrazioni sul progetto Supabase
+(la connessione SQL è ancora rifiutata).
+
+## 1.4.0 — 14/12/2026
+
+- Test automatici: engine 8, db 148, web 63, reports 10 — tutti superati; typecheck e lint puliti.
+- Prova manuale nel browser, profilo "consulente over 50" (Semplice, schermo telefono): home, ricerca "quanto costa il conto bg più" (primo risultato BG Più con i costi), catalogo a schede, scheda BG Più. Corretti: intestazione troppo alta, filtri su più righe, campi in ordine casuale, codici interni visibili.
+- Profilo "trentenne esperto" (Pro, schermo largo): cambio modalità, ricerca in alto, tabella prodotti con area e sintesi, Novità (53 fonti controllate), Conoscenze.
+- Non verificato: build di produzione con l'app accesa (non eseguita per non toccare la cartella .next in uso).

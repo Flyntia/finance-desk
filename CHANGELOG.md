@@ -1,0 +1,173 @@
+# Changelog
+
+## 1.5.0 — 14/12/2026
+
+- **Accesso con impronta o Face ID** (passkey) al posto dell'app Authenticator; passaggio automatico per chi l'aveva già.
+- **Catalogo bloccato**: nessuno carica file, crea prodotti o modifica fonti dall'app; si aggiorna solo dal titolare (D-26).
+- **Documenti spiegati**: ogni file mostra che cos'è (KID, Documento di sintesi, Foglio informativo, Regolamento, appunti…) e a cosa serve.
+- **Domande dei clienti con risposta**: 67 risposte scritte per i 32 prodotti dell'archivio; domande di ripasso con risposta, spiegazione ed esempio.
+- **Pianifica con l'AI**: chat per costruire un'ipotesi di piano per un cliente con prodotti della gamma e calcoli deterministici (D-28).
+- **Simulatori**: PAC, versamento unico, PAC o unico, durata di un capitale (decumulo), tasse risparmiate con la previdenza.
+- **Gamma completa**: confronto con il sito ufficiale Banca Generali Private; aggiunti 11 prodotti e servizi mancanti (Soluzioni Multibrand, Carte, Conto di base, Financial Advisory, Family Protection & Planning, Real Estate Advisory, Corporate Advisory, Generfid, BG Conio, Digital Wealth Management, Offerta ESG); le loro pagine ufficiali sono controllate in automatico. Tolto il prodotto demo.
+
+## 1.4.0 — 14/12/2026
+
+- Due modalità: **Semplice** (caratteri grandi, 5 voci, una ricerca) e **Pro** (tutti i moduli, ricerca in alto con il tasto "/", catalogo in tabella con area, sintesi e numero di documenti). Il cambio si ricorda per un anno.
+- Ricerca più intelligente: riconosce le forme della stessa parola (costa/costi/costo), mette per primo il prodotto nominato nella domanda e mostra il campo che risponde (es. "Costi: canone annuo 50 €, azzerabile…"). Il primo risultato è evidenziato.
+- Scheda prodotto: campi in ordine di lettura (in breve, a cosa serve, per chi, come funziona, costi, rischi…), senza codici interni della vecchia app; leggibile da telefono.
+- Aggiornamento automatico delle fonti pubbliche all'avvio e ogni 6 ore, nello stesso processo dell'app.
+- Correzione: una sola istanza del database locale per processo (prima l'aggiornamento automatico poteva danneggiarlo); gli script da riga di comando si rifiutano se l'app è accesa.
+- Ricostruzione ripetibile del database: `db:reset`, `link:owner`, `import:bg`, `import:pdfs`, `organize:bg`.
+
+## 1.3.0 — 2026-12-14 — Ricerca unica, modalità Semplice/Pro, aggiornamento automatico
+
+- **Cerca tutto** (home e `/cerca`): una casella che trova prodotti, schede, pagine dei documenti caricati, aree banca,
+  PAC e fonti pubbliche; ignora parole vuote e accenti; risultati con estratto e collegamento. Nessuna AI, nessun costo.
+- **Modalità Semplice** (predefinita: caratteri grandi, 5 voci di menu, ricerca al centro) e **Pro** (menu completo,
+  ricerca sempre in alto con tasto `/`, vista tabella e confronto dei prodotti). Si cambia con un pulsante in alto.
+- **Catalogo a schede** raggruppato per area, con "in breve" e "a cosa serve"; la sintesi è in cima alla scheda prodotto.
+- **Aggiornamento automatico** (`/novita`): ogni 6 ore il server rilegge le fonti pubbliche non controllate da 20 ore
+  (rispetta robots.txt, una richiesta ogni 1,5 s); se un PDF ufficiale cambia lo scarica e lo aggiunge al prodotto.
+  Si spegne con `FINANCE_DESK_SYNC=off`.
+- Import di `kb.js` e dei PDF locali (`npm run import:bg`, `npm run import:pdfs`). Migrazioni `0018`, `0019`.
+
+## 1.2.0 — 2026-12-14 — M8 Portafogli, previdenza, calendario, backup
+
+### Aggiunto
+- **Portafogli** (scheda cliente → Importa portafoglio): import da CSV/Excel esportato dalla banca con anteprima e
+  colonne modificabili; analisi con totale, ripartizione per classe e valuta, concentrazione (prima posizione, prime 5,
+  indice HHI, posizioni equivalenti), avvisi, costi correnti stimati solo dove esiste un dato verificato con fonte,
+  scadenze nei 12 mesi, dati mancanti. PDF per il cliente e interno.
+- **Calcolo previdenziale** (scheda cliente → Calcolo previdenziale): stima del divario tra reddito desiderato e
+  pensione pubblica indicata dal consulente, in termini reali, con 1-3 scenari di rendimento e risparmio mensile
+  aggiuntivo necessario. PDF. Non sostituisce l'estratto conto INPS.
+- **Calendario** (`/calendario`): due settimane con appuntamenti, attività in scadenza, compleanni e scadenze dei titoli;
+  nuovo appuntamento (titolare/amministratore anche per un collega), svolto/annullato; orari di Roma.
+- **Carico del team** per titolare e amministratore: attività aperte, in ritardo, appuntamenti a 7 giorni (solo numeri).
+- **Dossier appuntamento**: PDF interno di preparazione con contatti, attività, consulenze, portafogli e ultimi contatti.
+- **Logo dello studio** (`/studio`) nei nuovi PDF; modello dei PDF `report-tpl-1.1`.
+- **Backup cifrato** con verifica e ripristino: `npm run db:backup`, `db:backup:verify`, `db:restore`
+  (`docs/BACKUP_AND_RESTORE.md`).
+- `docs/GO_LIVE_CHECKLIST.md`, compilata voce per voce.
+- Migrazione `0017`.
+
+## 1.1.0 — 2026-12-14 — M7 Opportunità e assistente AI
+
+### Aggiunto
+- **Opportunità** (`/opportunita`): regole fisse (non AI) che segnalano i clienti da approfondire per un prodotto, solo se quanto dichiarato in una consulenza finalizzata è compatibile con i dati verificati del prodotto. Per ogni cliente: motivi, dati usati con fonte, informazioni mancanti, limiti. Ordine alfabetico, nessuna classifica, nessun contatto automatico. Il consulente decide: in valutazione, contatto pianificato, crea attività, scarta (firmato e registrato). Il database rifiuta qualsiasi esito di adeguatezza.
+- **Assistente documentale** (`/assistente`, pacchetto `packages/assistant`): domande sui documenti di prodotto dello studio con risposte citate (prodotto, file, data, pagina o "dati verificati"). Spento di default: serve `AI_PROVIDER=anthropic` sul server e l'attivazione del titolare. Modello Claude Opus 5.5 con riserva automatica del fornitore in caso di rifiuto.
+- **Protezioni dell'assistente**: le domande con nomi di clienti (anche di clienti che il consulente non vede), codice fiscale, IBAN, email, telefono o date di nascita non vengono inviate; senza documenti pertinenti non parte nessuna richiesta; budget mensile per studio che blocca prima di superarlo.
+- **Registro AI** in sola aggiunta: chi, quando, fornitore, modello, scopo, documenti usati, citazioni, token, costo, esito. Il titolare vede il registro dello studio.
+- Migrazioni `0015` e `0016`.
+
+## 1.0.0 — 2026-12-14 — M6 Consulenza guidata e PDF
+
+### Aggiunto
+- **Consulenza guidata** (`/consulenze/[id]`, dalla scheda cliente): obiettivo, orizzonte, importo, ripartizione, scenari scritti dal consulente (nessun valore predefinito), fino a 4 prodotti discussi e/o costi a mano, note interne. Il calcolo applica gli stessi scenari ai costi verificati di ciascun prodotto: mostra l'effetto dei costi, senza classifiche né raccomandazioni. I prodotti senza costi verificati restano fuori dal calcolo, con il motivo.
+- **Finalizzazione**: dati, fonti, ipotesi, formula e risultati vengono congelati; una consulenza finalizzata non si può più modificare (registro).
+- **PDF** (pacchetto `packages/reports`, pdf-lib, nessun servizio esterno): proposta per il cliente o interna (le note solo nella versione interna), confronto prodotti, scheda prodotto. Ogni PDF riporta fonti con documento, data e pagina, ipotesi, avvertenze, versione del template (`report-tpl-1.0`), riferimento e "non revisionato dalla compliance".
+- **Archivio PDF**: ogni documento è registrato con impronta SHA-256 (non modificabile né cancellabile dall'app); il download viene bloccato se il file non corrisponde. Rendering deterministico: stesso contenuto = stesso file.
+- Migrazione `0014`; la prova end-to-end rilegge il PDF con il servizio documenti e controlla fonti e valori.
+
+## 0.9.0 — 2026-12-14 — M5 Clienti, attività, compleanni, WhatsApp
+
+### Aggiunto
+- **Oggi** (home): attività in scadenza assegnate a te e compleanni del giorno, con link per preparare gli auguri.
+- **Clienti** (`/clienti`): elenco con ricerca, creazione (il consulente diventa titolare del cliente che crea), scheda con dati, preferenze, compleanno, attività, storico contatti e messaggi.
+- **Consenso WhatsApp**: si registra con data e fonte (obbligatorie, controllate dal database); la revoca prevale e blocca subito nuovi messaggi; ogni cambio finisce nel registro.
+- **WhatsApp con messaggio precompilato**: solo con modello approvato e consenso; il consulente rivede il testo, apre WhatsApp e invia lui, poi registra l'esito ("inviato" crea anche il contatto nello storico). Il testo non viene salvato.
+- **Modelli messaggi** (`/modelli`): bozze dai consulenti, approvazione solo di titolare/amministratore; modificare un testo approvato lo riporta in bozza.
+- **Import CSV** (`/clienti/importa`): anteprima con errori riga per riga, nulla salvato prima della conferma; telefono, email e date validati; duplicati saltati; i consensi non si importano.
+- Migrazione `0013`; dati demo con soli numeri inesistenti (+39 000…).
+
+## 0.8.0 — 2026-12-14 — M4 Catalogo e Academy
+
+### Aggiunto
+- **Catalogo** (`/prodotti`): tabella con rischio (SRI), costi annui, costi di ingresso e periodo raccomandato, ciascuno con documento e pagina; filtri per testo o ISIN, emittente, categoria, SRI massimo e costi massimi. Un dato non verificato compare come "non verificato", mai con il valore letto automaticamente.
+- **Confronto prodotti** (`/prodotti/confronta`): da 2 a 4 prodotti affiancati, solo dati verificati con fonte.
+- **Academy** (`/academy`): quiz a scelta multipla e flashcard generati dai soli dati verificati, fonte sempre indicata, risposta controllata sul server; ripasso a intervalli 1-3-7-14-30 giorni (meccanica di BG PRODOTTI; nessuna domanda di `kb.js` riutilizzata). Un dato sostituito da una nuova versione del KID esce dalle domande finché non viene riverificato.
+- Migrazione `0012`: progressi Academy personali (ognuno vede solo i propri), solo su dati verificati dello stesso studio.
+- La prova end-to-end ora include anche una domanda dell'Academy.
+
+## 0.7.0 — 2026-12-14 — M3 KID end-to-end
+
+### Aggiunto
+- **Caricamento dei KID** dalla scheda prodotto (titolari, amministratori, analisti): PDF fino a 10 MB, firma del file controllata, impronta SHA-256, stesso file mai duplicato.
+- **Worker documenti** (`apps/api`, `npm run worker`): testo pagina per pagina e lettura dei dati standard del KID (ISIN con cifra di controllo, nome, ideatore, SRI, periodo raccomandato, costi di ingresso/uscita/gestione/transazione/performance, data). Senza intelligenza artificiale: se una frase non ha la forma attesa, il dato non viene creato. PDF cifrati o senza testo rifiutati con spiegazione.
+- **Verifica umana**: ogni dato letto nasce "da verificare", con pagina e riga di origine; si conferma, si corregge (il valore letto resta visibile) o si segna come non corretto con una nota. Tutto nel registro attività.
+- **Versioni**: il nuovo KID sostituisce il precedente; pagina di confronto con dati cambiati, nuovi e scomparsi.
+- **Scheda prodotto**: mostra solo i dati verificati del documento in vigore, ciascuno con documento, pagina, chi l'ha verificato e quando.
+- Migrazione `0011`: solo titolari, amministratori e analisti scrivono documenti e dati di prodotto; un dato non può nascere già verificato; la provenienza di un dato non si può modificare.
+- Prova end-to-end (worker reale via HTTP + database con regole di accesso) dentro `npm run check`.
+
+## 0.6.0 — 2026-12-14 — M2 Motore di calcolo
+
+### Aggiunto
+- **Registro delle ipotesi** (`packages/engine/src/assumptions.ts`): aliquote, bollo, previdenza e limite di deducibilità con fonte e stato; ogni risultato elenca le ipotesi usate e segnala quelle **da verificare**. Nessun valore fiscale è più scritto dentro i calcoli.
+- **PAC** (`pac.ts`): calendario dei versamenti (iniziale anticipato o aggiuntivo, 6 frequenze), 7 modelli di commissione d'ingresso, sconto, percentuale e diritti fissi per rata, valorizzazione mese per mese con costo annuo del fondo, bollo, costo fisso annuo, imposta sul guadagno (26% o 12,5%), previdenza con ritenuta finale e risparmio IRPEF.
+- **Scenari dalla storia** (`scenarios.ts`): peggiore, medio e migliore su finestre mobili; la serie storica richiede sempre una fonte.
+- **Pianificatore** (`planner.ts`): proiezione capitale o versamenti mensili con mix di classi e scenari definiti dall'utente.
+- **Ripartizione nei cassetti** (`buckets.ts`): pesi e soglie minime in input, totale conservato; **nessuna scelta di prodotto**.
+- 23 nuovi golden test (38 nel motore), valori attesi da un'implementazione indipendente in Perl a 40 cifre (`packages/engine/test/reference/golden_m2.pl`).
+
+### Corretto rispetto a BG PRODOTTI
+- Pianificatore, modalità mensile: i versamenti dell'anno ricevevano mezzo anno di rendimento e poi di nuovo un anno intero. Esempio: 100 € al mese per un anno al 5% davano 1.291,50 € invece di circa 1.230 €.
+
+### Non portato di proposito
+- La scelta automatica dei prodotti nella proposta per età e nei suggerimenti (raccomandazione: vietata dalle regole del progetto).
+- I dati delle 23 case prodotto, commissioni, TER e rendimenti storici: arriveranno con fonte dai documenti (M3-M4).
+
+## 0.5.0 — 2026-12-11 — M1 Identità e accesso
+
+### Aggiunto
+- Login con Supabase Auth e **verifica in due passaggi (TOTP) obbligatoria** per ogni account; nessuna registrazione libera.
+- Pagine `/login`, `/mfa` (attivazione con codice QR o verifica), uscita da `/logout`; `proxy.ts` aggiorna il cookie di sessione.
+- Controllo unico `requireIdentity()` su ogni pagina protetta: token verificato, livello `aal2`, sessione registrata e non revocata, ruolo letto dal database.
+- Migrazione `0008`: dal soggetto autenticato all'utente Finance Desk (solo utenti attivi).
+- Migrazione `0009`: registro delle sessioni, revoca irreversibile, "disconnetti ovunque", rimozione di un membro (ruolo, assegnazioni, sessioni) senza mai togliere l'ultimo titolare.
+- Migrazione `0010` e pagina **Team** (solo titolari e amministratori): cambio ruolo, clienti assegnati, disconnessione, rimozione; ogni operazione finisce nel registro attività.
+- `packages/db`: `resolveIdentity`, `withTenant`, `audit`, `decideAccess`, sessioni e funzioni del team.
+- 37 nuovi test database (64 in totale).
+
+### Corretto (sicurezza)
+- Un amministratore poteva declassare un titolare e l'ultimo titolare poteva declassarsi: la regola controllava solo il ruolo di arrivo.
+- Le assegnazioni non verificavano che cliente e persona appartenessero allo stesso studio.
+- `npm run db:reset` non partiva (sintassi TypeScript non eseguibile da Node): attivato `erasableSyntaxOnly` e aggiunto `db:reset` a `npm run check`.
+- I messaggi della pagina di login viaggiano come codici fissi, non come testo libero nell'indirizzo.
+
+## 0.4.0 — 2026-12-11 — M0 Fondamenta
+
+### Aggiunto
+- Monorepo npm workspaces: `apps/web`, `packages/engine`, `packages/db`; worker Python in `apps/api`.
+- Migrazione `0004_access_hardening.sql`:
+  - ruolo applicativo `finance_desk_app` (no superuser, no BYPASSRLS);
+  - ruolo dell'utente ricavato dal database (`app_current_role()`), utenti disattivati esclusi;
+  - tabella `client_assignments`: gli advisor vedono solo i clienti assegnati;
+  - policy restrittive su tutte le tabelle tenant: appartenenza obbligatoria, viewer in sola lettura;
+  - RLS su `organizations`, `users`, `products`, `memberships` (solo owner nomina owner);
+  - registro di audit append-only (trigger + revoca privilegi);
+  - validazione mese/giorno del compleanno.
+- Runner migrazioni con controllo checksum; database locale embedded (PGlite), nessun Docker necessario.
+- Seed demo con soli dati sintetici (`db/seed/demo_seed.sql`).
+- 27 test database (isolamento tra studi e tra consulenti, ruoli, audit, validazioni) e 15 golden test del motore.
+- `npm run check`: protezione segreti/contenuti riservati, lint, typecheck, test JS e Python, build.
+- Header di sicurezza HTTP di base nell'app web.
+
+- Migrazione `0005_lock_public_api.sql`: nessun permesso a `anon`/`authenticated` (API REST di Supabase); funzioni eseguibili solo dal ruolo applicativo.
+- Migrazione `0006_app_role_membership.sql`: il ruolo di migrazione può assumere il ruolo applicativo (necessario su Supabase / PostgreSQL ≥ 16).
+- Migrazione `0007_pin_function_search_path.sql`: `search_path` fissato su tutte le funzioni.
+- Progetto Supabase `finance-desk` (Francoforte, piano gratuito) con migrazioni 0001-0007 applicate e verificate.
+
+### Modificato
+- `db/schema.sql` → `db/migrations/0001_initial.sql`; rimossa la dipendenza da `pgcrypto` (`gen_random_uuid()` è nativo).
+- Next.js 15.2.4 → 16.5.1, React 19.0.0 → 19.3.1 (le versioni precedenti avevano vulnerabilità note).
+- Dipendenze Python aggiornate e fissate; testate su Python 3.15.
+- Pagina iniziale: rimossi i pulsanti "Apri modulo" che non aprivano nulla; ogni modulo mostra la milestone di rilascio.
+- Brief e istruzioni originali spostati in `docs/brief/`.
+
+### Rimosso
+- Endpoint Python `/calculations/monthly-savings`: il calcolo vive solo in `packages/engine` (decisione D-02).
+
+## 0.3.0 — Relationship intelligence (starter)
+## 0.2.0 — Security foundation (starter)
+## 0.1.0 — Starter iniziale

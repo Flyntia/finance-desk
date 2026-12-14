@@ -1,0 +1,12 @@
+{
+  "name": "@finance-desk/engine",
+  "private": true,
+  "version": "0.6.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,19 @@
+FINANCE DESK — PACCHETTO DA CONSEGNARE A CLAUDE
+
+1. Estrai questo ZIP in una cartella locale chiamata finance-desk.
+2. Apri la cartella in Claude Code (computer) come progetto/workspace.
+3. Verifica che siano presenti:
+   - MASTER_BUILD_BRIEF_IT.md
+   - CLAUDE.md
+   - README.md
+   - apps/
+   - db/
+   - docs/
+4. Aggiungi nella stessa cartella gli screenshot della vecchia app e gli eventuali file sorgente originali.
+5. Apri Claude Code nella cartella finance-desk.
+6. Attiva Plan Mode e incolla il prompt contenuto in `START_HERE_PROMPT_IT.md`.
+7. Chiedi a Claude di proseguire dall'ispezione al piano e quindi all'implementazione, senza fare deploy pubblico e senza importare dati reali.
+8. Non usare modalità che saltano tutte le conferme/permessi. Approva solo comandi compresi e necessari.
+9. Non inserire credenziali reali o dati clienti finché il go-live gate non è stato approvato.
+
+Nota: il pacchetto contiene uno starter e una specifica. Non è un'app già pronta per produzione.

@@ -1,0 +1,41 @@
+{
+  "name": "finance-desk",
+  "private": true,
+  "version": "1.5.0",
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:reset": "npm run reset -w @finance-desk/db",
+    "db:migrate": "npm run migrate -w @finance-desk/db",
+    "dev": "npm run dev -w @finance-desk/web",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "check": "bash scripts/check.sh",
+    "worker": "bash scripts/worker.sh",
+    "e2e:kid": "bash scripts/e2e_kid.sh",
+    "db:backup": "npm run backup -w @finance-desk/db --",
+    "db:backup:verify": "npm run backup:verify -w @finance-desk/db --",
+    "db:restore": "npm run restore -w @finance-desk/db --",
+    "import:bg": "npm run import:bg -w @finance-desk/db --",
+    "import:pdfs": "npm run import:pdfs -w @finance-desk/db --",
+    "organize:bg": "npm run organize:bg -w @finance-desk/db --",
+    "link:owner": "npm run link:owner -w @finance-desk/db --",
+    "range:bg": "npm run range:bg -w @finance-desk/db --"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.16.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}
