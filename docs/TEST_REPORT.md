@@ -281,6 +281,14 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.16.0 — 17/12/2026 · Chat
+- `packages/db` 178 test (nuovo `chat.test.ts`: conversazione a due vista da entrambi e da nessun altro, non letti, allegato
+  scaricabile solo dai partecipanti, niente scritture in conversazioni altrui, a nome di altri o con file di un altro studio,
+  niente modifiche ai messaggi, gruppo dello studio con tutti i membri attivi, sola lettura che non scrive).
+- Sull'app avviata: /chat, /chat/unread e gli allegati senza accesso rimandano al login. Aspetto controllato su una pagina di
+  prova con conversazioni finte; le pagine reali richiedono il tuo accesso con passkey.
+- Le notifiche funzionano con l'app aperta nel browser; quelle ad app chiusa richiedono la pubblicazione online (fase 6).
+
 ## 1.15.0 — 17/12/2026 · Inviti
 - `packages/db` nuovo `invitations.test.ts`: si salva solo l'impronta del link; un invito si usa una volta; scaduti,
   sostituiti e inventati non si aprono; chi è già nello studio non viene reinvitato; un altro account non può prendersi

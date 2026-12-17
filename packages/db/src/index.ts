@@ -131,3 +131,4 @@ export * from "./listino.ts";
 export * from "./markets.ts";
 export * from "./advisor.ts";
 export * from "./invitations.ts";
+export * from "./chat.ts";

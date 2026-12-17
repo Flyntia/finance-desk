@@ -160,3 +160,20 @@ ul.links{list-style:none;padding:0;margin:10px 0}ul.links li{padding:7px 0;borde
 .features a:hover{border-color:var(--ink)}.features a:hover b{color:var(--red)}
 .features img{display:block;width:100%;height:120px;object-fit:cover}.features div{padding:14px 16px}.features b{display:block;font-size:17px;margin-bottom:4px}.features span{font-size:14px;color:var(--text)}
 .authCard.wide{max-width:620px}.authCard fieldset{border:0;border-top:1px solid var(--line);padding:16px 0 4px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}.authCard legend{font-weight:700;padding-right:8px}
+/* ===== 1.16 Chat ===== */
+.chatLayout{display:grid;grid-template-columns:300px 1fr;gap:0;border:1px solid var(--line);min-height:520px;margin-bottom:40px}
+.chatList{border-right:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--soft)}
+.chatList ul{list-style:none;margin:0;padding:0}.chatList li a{display:block;padding:10px 8px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.chatList li.on a{background:#fff;border-left:3px solid var(--red)}.chatList li small{display:block;color:var(--text);font-size:12px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chatList select{flex:1;min-width:0}.ghost.wide{width:100%}
+.badgeCount{display:inline-block;min-width:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
+.chatPane{padding:18px 22px;display:flex;flex-direction:column}.chatPane h2{margin:0 0 12px}
+.chatMsgs{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:10px;max-height:460px;overflow-y:auto}
+.chatMsgs li{align-self:flex-start;max-width:75%;padding:10px 14px;background:var(--soft);border:1px solid var(--line)}.chatMsgs li.mine{align-self:flex-end;background:#000;color:#fff;border-color:#000}
+.chatMsgs li.mine a{color:#fff}.chatMsgs li small{display:block;font-size:11px;opacity:.7;margin-bottom:4px}.chatMsgs li p{margin:0;white-space:pre-wrap}
+.chatForm textarea{font:inherit;padding:10px 12px;border:1px solid #cfcfcf;border-radius:0;resize:vertical}
+.nav .chatLink.unread{color:var(--red);font-weight:700}
+@media (max-width:760px){.chatLayout{grid-template-columns:1fr}.chatList{border-right:0;border-bottom:1px solid var(--line)}.chatMsgs li{max-width:90%}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chatForm>button.primary{align-self:flex-end;min-width:160px}
+.chatMsgs li.mine p,.chatMsgs li.mine small{color:#fff}

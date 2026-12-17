@@ -4,6 +4,7 @@ import { getMode } from "@/lib/mode";
 import { withTenant } from "@finance-desk/db";
 import { setModeAction } from "../mode-action";
 import { SearchShortcut } from "@/components/SearchShortcut";
+import { ChatNotifier } from "@/components/ChatNotifier";
 
 const ROLE_LABEL = { owner: "Titolare", admin: "Amministratore", advisor: "Consulente", analyst: "Analista", viewer: "Sola lettura" } as const;
 
@@ -42,7 +43,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <form action="/logout" method="post"><button className="ghost" type="submit">Esci</button></form>
         </div>
       </header>
-      <nav className="nav" aria-label="Principale">{links.map(([h, l]) => <a key={h} href={h}>{l}</a>)}</nav>
+      <nav className="nav" aria-label="Principale">{links.map(([h, l]) => <a key={h} href={h}>{l}</a>)}<ChatNotifier /></nav>
       {mode === "pro" ? <SearchShortcut /> : null}
       {children}
     </div>

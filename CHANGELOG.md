@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.16.0 — 17/12/2026 · Fase 5, parte 2: chat tra consulenti
+
+- **Nuova voce "Chat"** nel menu, con il numero dei messaggi non letti in rosso:
+  - conversazioni a due con ogni collega dello studio e il gruppo **"Tutto lo studio"**;
+  - **documenti** allegati (PDF, PNG, JPEG fino a 10 MB, tipo controllato sul contenuto del file) oppure **un proprio report**
+    già generato, scelto da un elenco;
+  - **notifiche del browser** (pulsante "Attiva le notifiche"): con l'app aperta, anche in un'altra scheda, arriva l'avviso con
+    mittente e anteprima; un clic apre la conversazione. Il titolo della scheda mostra i non letti.
+- **Riservatezza** (migrazione 0024): ogni conversazione la leggono e scrivono solo i suoi partecipanti, regola imposta dal
+  database; nessuno può scrivere a nome di un altro, modificare messaggi o allegare file di un altro studio; chi è in sola
+  lettura legge ma non scrive. Gli allegati si scaricano solo da chi partecipa alla conversazione.
+- Corretta la classe `sr-only`, che mancava: le etichette nascoste (es. ricerca del Listino fondi) ora non si vedono.
+
 ## 1.15.0 — 17/12/2026 · Fase 5, parte 1: colleghi su invito
 
 - **Inviti** solo dal titolare tramite Claude: `npm run consulente:invita -- --email <email> --nome "Nome Cognome"`
