@@ -127,3 +127,4 @@ export * from "./summary.ts";
 export * from "./kid-finder.ts";
 export * from "./doctype.ts";
 export * from "./range-bg.ts";
+export * from "./listino.ts";

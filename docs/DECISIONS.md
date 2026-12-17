@@ -185,3 +185,8 @@ Per le fonti non ufficiali si conserva solo il corpo dell'articolo (contenitori 
 più lungo, poi <main>; se non si trova nulla di sensato, la pagina intera). Cambiare il metodo di lettura farebbe risultare
 cambiate tutte le fonti (vedi D-29): per questo, dopo ogni cambio di metodo, si esegue `radar:rebaseline`, che registra il
 nuovo testo come versione di partenza già vista. Le fonti ufficiali non cambiano metodo.
+
+## D-33 · Listino fondi dalle relazioni ufficiali (17/12/2026)
+I rendimenti dei fondi si calcolano dal valore della quota pubblicato nelle relazioni annuali e semestrali della società di
+gestione, non da siti di terzi che vietano la copia dei dati. Conseguenza: lo storico parte dagli anni presenti nelle
+relazioni oggi online e cresce di un anno a ogni nuova relazione. Le classi a distribuzione sono escluse dal calcolo.

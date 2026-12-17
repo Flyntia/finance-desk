@@ -57,3 +57,4 @@ export * from "./portfolio.ts";
 export * from "./pension.ts";
 export * from "./simulators.ts";
 export * from "./examples.ts";
+export * from "./fundreturns.ts";

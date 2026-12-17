@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.12.0 — 17/12/2026 · Fase 2: Listino fondi
+
+- **Nuova pagina "Listino fondi"** (nel menu dopo Prodotti): per ogni comparto LUX IM il rendimento di ogni anno solare,
+  da inizio anno, la media annua e il rendimento annualizzato, con il link alla relazione ufficiale e alla quotazione.
+  Ricerca per nome o ISIN; le altre classi di ogni fondo si aprono con «Altre classi».
+- **Fonte ufficiale**: le relazioni annuali e semestrali pubblicate da BG Fund Management Luxembourg (bgfml.lu). Il worker
+  legge il valore della quota di ogni classe (`POST /fund-report`), l'app lo salva (migrazione 0021, sola lettura per gli
+  utenti) e lo ricontrolla ogni giorno: quando esce una nuova relazione il listino si allunga da solo.
+- **Calcoli nel motore** (`fundReturns`), con test su valori calcolati a mano. Le classi a distribuzione non hanno il
+  rendimento calcolato (la quota scende quando paga la cedola).
+- Primo caricamento: `npm run listino:aggiorna` (app ferma, worker acceso). Letti 711 classi di 123 comparti.
+- **Limite**: le relazioni ufficiali pubblicate oggi coprono dal 31/12/2023 al 30/06/2026, quindi il listino parte con 2024,
+  2025 e 2026 da inizio anno. Dieci anni di storico non sono pubblicati da nessuna fonte ufficiale consultabile in
+  automatico; i siti che li mostrano (Borsa Italiana, Morningstar) ne vietano la copia.
+
 ## 1.11.0 — 17/12/2026 · Fase 1 del piano 2.x: prodotti e KID online
 
 - **Menu essenziale**: Home, Prodotti, Novità, Simulatori, Clienti, Calendario, Opportunità, Messaggi, Pianifica (AI).

@@ -140,3 +140,5 @@ input,select,textarea,.form input,.bigsearch input,.filters input,.inline input,
 @media(max-width:1100px){.user span{display:none}}
 a.official{font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}a.official:hover{color:var(--red-dark)}
 .example{background:var(--soft);border-left:4px solid var(--red);padding:16px 18px;margin-top:18px}.example h3{margin:0 0 8px;font-size:17px}.example p{margin:0 0 6px}
+.table td.num,.table th.num{text-align:right;white-space:nowrap}.table td.up{color:#1d6b35}.table td.down{color:var(--red)}
+.table.listino tr.more>td{padding-top:0;border-top:0}.table.listino details summary{cursor:pointer;font-size:13px;color:var(--text)}

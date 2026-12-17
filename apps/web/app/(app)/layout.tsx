@@ -18,8 +18,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     }, { readOnly: true }),
   );
   const links = mode === "semplice"
-    ? [["/", "Cerca"], ["/prodotti", "Prodotti"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Agenda"], ["/pianifica", "Pianifica con l'AI"]]
-    : [["/", "Home"], ["/prodotti", "Prodotti"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Calendario"],
+    ? [["/", "Cerca"], ["/prodotti", "Prodotti"], ["/listino", "Listino fondi"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Agenda"], ["/pianifica", "Pianifica con l'AI"]]
+    : [["/", "Home"], ["/prodotti", "Prodotti"], ["/listino", "Listino fondi"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Calendario"],
        ["/opportunita", "Opportunità"], ["/modelli", "Messaggi"], ["/pianifica", "Pianifica (AI)"]];
   return (
     <div className={`shell mode-${mode}`}>

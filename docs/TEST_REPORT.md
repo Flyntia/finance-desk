@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.12.0 — 17/12/2026 · Listino fondi
+- `packages/db` 165 test (nuovo `listino.test.ts`: robots, una sola lettura per relazione, isolamento tra studi, sola
+  lettura), `packages/engine` 76 (nuovo `fundreturns.test.ts`, valori calcolati a mano), worker 19 (nuovo `test_navs.py`).
+- Prova reale: relazione annuale 2025 (42,6 MB, 1.752 pagine) e semestrale 30/06/2026 lette; 711 classi. Controllo a mano
+  LUX IM – European Equities Dl (LU0255269960): 2024 +5,69%, 2025 +15,08%, 2026 al 30/06 +7,28%.
+- Non visto nel browser: la pagina richiede il tuo accesso con passkey.
+
 ## 1.11.0 — 17/12/2026 · Prodotti e KID online
 - `packages/db` 163 test (nuovo: appunti nascosti e link al file ufficiale), `packages/engine` 73 (nuovo `examples.test.ts`,
   valori calcolati a mano: 10.000 € × 1,04% = 104 €/anno, 520 € in 5 anni; 1,88–7,15% su 6 anni = 1.128–4.290 €).

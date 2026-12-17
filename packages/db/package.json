@@ -20,6 +20,7 @@
     "range:bg": "node --experimental-strip-types src/add-range.ts",
     "reextract:kid": "node --experimental-strip-types src/reextract.ts",
     "kid:find": "node --experimental-strip-types src/find-kids.ts",
+    "listino:aggiorna": "node --experimental-strip-types src/update-listino.ts",
     "radar:rebaseline": "node --experimental-strip-types src/rebaseline.ts"
   },
   "devDependencies": {
