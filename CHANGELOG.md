@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.9.1 — 17/12/2026
+
+- **Due prodotti BG Vita aggiunti al catalogo**: BG Custody Futuro Plus 2024 e BG Previdenza Attiva (chiuso a nuove
+  adesioni), con la descrizione presa dalle pagine ufficiali. Il KID di BG Custody Futuro Plus 2024 e i documenti ufficiali
+  di BG Previdenza Attiva (condizioni, regolamento) si sono collegati da soli.
+- **Costi di uscita non più "0%" quando non è vero**: se il KID dice che i costi di uscita si pagano solo uscendo prima
+  (es. nei primi 3 anni), la scheda lo scrive così invece di mostrare 0%. Corretti BG Custody Combo, BG Custody Futuro Plus
+  2024 e BG Stile Esclusivo Special.
+- **Un DIP non è un KID**: il DIP cita il KID nel testo e veniva scambiato per un KID. Ora conta come KID solo un documento
+  che si apre con il titolo "Documento contenente le informazioni chiave".
+
 ## 1.9.0 — 17/12/2026
 
 - **KID ufficiali trovati da soli**: l'app legge una volta al giorno le pagine pubbliche dei prodotti BG Vita (robots.txt

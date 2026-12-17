@@ -24,8 +24,8 @@ const RENAME: Record<string, [string, string]> = {
 // Official documents first by kind: a KID beats other official papers; personal notes never become current.
 // Order of each product's chain, last = current: a document that really is a KID (its first pages say so) wins.
 const RANK = `CASE WHEN original_filename ~* '(note|appunti|termini)' THEN 0
-  WHEN EXISTS (SELECT 1 FROM document_extractions e WHERE e.document_id = documents.id AND e.page_number <= 2
-               AND e.extracted_content ILIKE '%documento contenente le informazioni chiave%') THEN 3
+  WHEN EXISTS (SELECT 1 FROM document_extractions e WHERE e.document_id = documents.id AND e.page_number = 1
+               AND left(regexp_replace(e.extracted_content, '\\s+', ' ', 'g'), 300) ILIKE '%documento contenente le informazioni chiave%') THEN 3
   WHEN original_filename ~* 'kid' THEN 2 ELSE 1 END`;
 
 const db = new PGlite(resolve(DATA_DIR, "pglite"));

@@ -30,7 +30,8 @@ const SPECS: DocKind = { kind: "Specifiche di prodotto", purpose: "Presentazione
 export function docKind(filename: string, firstPage?: string | null): DocKind {
   const n = filename.replace(/\.pdf$/i, "").replace(/\+/g, " ");
   const head = firstPage ? firstPage.split(/\s+/).join(" ").slice(0, 1500).toLowerCase() : "";
-  if (head.includes("documento contenente le informazioni chiave")) return KID;
+  const at = head.indexOf("documento contenente le informazioni chiave");
+  if (at >= 0 && at < 300) return KID; // the title opens a KID; other documents (a DIP) only mention it further on
   if (head.includes("specifiche di prodotto")) return SPECS;
   for (const [re, k] of RULES) {
     if (k === KID && head) continue; // named "KID" but the text says otherwise

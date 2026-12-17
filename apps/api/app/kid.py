@@ -84,9 +84,11 @@ _NONE = re.compile(r"\bN/?A\b|Non addebitiamo|non si applica", re.I)
 
 
 def is_kid(pages: list[str]) -> bool:
-    """A PRIIPs KID declares itself on the first page. Brochures and product decks named "KID" do not."""
-    head = " ".join(" ".join(pages[:2]).split()).lower()
-    return "documento contenente le informazioni chiave" in head
+    """A PRIIPs KID opens with its title. Brochures and decks named "KID" do not, and a DIP only mentions the KID further on."""
+    first = next((p for p in pages[:2] if p.strip()), "")
+    head = " ".join(first.split()).lower()
+    i = head.find("documento contenente le informazioni chiave")
+    return 0 <= i < 300
 
 
 class _Flat:
@@ -121,6 +123,9 @@ def _pct_value(m: re.Match[str]) -> float | str:
     return lo if lo == hi else f"{m.group(1)} – {m.group(2)}"  # range: depends on the investment option chosen
 
 
+_EARLY_EXIT = re.compile(r"si applicano (?:costi|commissioni|penali)[^.]{0,40}?solo (?:se|in caso)[^.]{0,80}?(?:(?:nei primi|entro i primi|entro) (\d{1,2}) ann|anticipat)", re.I)
+
+
 def _costs(flat: _Flat) -> list[Fact]:
     text = flat.text
     sec = re.search(r"Composizione dei costi|Quali sono i costi\?", text, re.I)
@@ -138,6 +143,13 @@ def _costs(flat: _Flat) -> list[Fact]:
         end = found[i + 1][0] if i + 1 < len(found) else min(len(text), b + 600)
         segment = text[b:end]
         values = list(_VALUE.finditer(segment))
+        early = _EARLY_EXIT.search(segment) if key == "exit_costs_pct" else None
+        if early and not values:
+            # "N/A" in the table only means "none if held to the recommended period": never shown as 0%.
+            years = early.group(1)
+            out.append(Fact(key, f"nessuno al periodo consigliato; si pagano uscendo nei primi {years} anni" if years
+                            else "nessuno al periodo consigliato; si pagano uscendo prima", "%", flat.page(a), flat.snippet(a, b + early.end())))
+            continue
         if values:
             v = values[-1]  # the table's own column comes last; earlier figures are explanations
             out.append(Fact(key, _pct_value(v), "%", flat.page(b + v.start()), flat.snippet(a, b + v.end())))

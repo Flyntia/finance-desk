@@ -4,7 +4,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { resolve } from "node:path";
 import { importLegacy } from "./legacy.ts";
 import { assertServerStopped, DATA_DIR } from "./local.ts";
-import { OFFICIAL_RANGE, officialPages, officialRangeImport } from "./range-bg.ts";
+import { BGVITA_RANGE, OFFICIAL_RANGE, officialPages, officialRangeImport } from "./range-bg.ts";
 assertServerStopped();
 
 const db = new PGlite(resolve(DATA_DIR, "pglite"));
@@ -13,7 +13,7 @@ if (!org) { console.error("Account del titolare non collegato."); process.exit(1
 const r = await importLegacy(db as never, org, officialRangeImport());
 for (const url of officialPages()) {
   const ids = (await db.query<{ id: string }>(`SELECT product_id AS id FROM legacy_knowledge WHERE organization_id = $1 AND kind = 'product' AND content->>'link' = $2`, [org, url.replace(/%C3%A0/g, "à")])).rows.map((x) => x.id);
-  const title = OFFICIAL_RANGE.find((e) => url.endsWith(encodeURI(e.page)))?.name ?? "Banca Generali Private";
+  const title = [...OFFICIAL_RANGE, ...BGVITA_RANGE].find((e) => url.endsWith(encodeURI(e.page)))?.name ?? "Banca Generali Private";
   await db.query(`INSERT INTO source_watch (organization_id, url, title, official, product_ids) VALUES ($1, $2, $3, true, $4)
                   ON CONFLICT (organization_id, url) DO UPDATE SET title = EXCLUDED.title, product_ids = EXCLUDED.product_ids`, [org, url, `Pagina ufficiale: ${title}`, ids]);
 }

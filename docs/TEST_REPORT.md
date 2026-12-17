@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.9.1 — 17/12/2026 · Nuovi prodotti BG Vita e costi di uscita
+- `packages/db` 158 test passati (nuovo caso: DIP che cita il KID). Worker Python 17 (nuovi: costi di uscita solo in caso
+  di uscita anticipata; DIP non riconosciuto come KID). Lint e typecheck senza errori.
+- Sui dati veri: 6 KID riconosciuti (prima 6 KID più 3 DIP scambiati per KID); ogni prodotto con KID ufficiale lo ha come
+  documento corrente. Controllato a mano il KID di BG Custody Futuro Plus 2024: rischio 1 su 7, periodo 5 anni, ingresso 0,
+  costi di uscita solo nei primi 3 anni, costi correnti 1,04%, transazione e performance 0: corrispondono.
+
 ## 1.9.0 — 17/12/2026 · KID ufficiali automatici
 - `packages/db` 158 test passati (nuovi: `kid-finder.test.ts` con sito finto, robots.txt, nomi simili non collegati,
   seconda azienda isolata; `ingest.test.ts`: il KID resta corrente quando arrivano le condizioni; `doctype.test.ts`: DIP,

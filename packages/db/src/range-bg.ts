@@ -64,11 +64,34 @@ export const OFFICIAL_RANGE: Entry[] = [
     fatti: [["Esempi in gamma", "BG Solution Composite ESG 20/50/70, LUX IM con filtri ESG, BG Oltre (fondi People, Planet, Digital Transformation)"], ["Impegni del gruppo", "Adesione ai Principles for Responsible Investment (UN PRI) e al Global Compact ONU"]] } },
 ];
 
+// BG Vita products present on bgvita.it but missing from the legacy archive (text from the official product pages,
+// read 17/12/2026). Their KIDs and official documents are then found and attached by the KID search.
+const BGVITA = "https://www.bgvita.it";
+export const BGVITA_RANGE: Entry[] = [
+  { key: "custody-futuro-plus-2024", name: "BG Custody Futuro Plus 2024", category: "Assicurativo d'investimento", page: "/prodotti/linea-investimento/bg-custody-futuro-plus-2024", content: {
+    tag: "Polizza tradizionale a vita intera e premio unico sulla Gestione Separata Futuro Plus.",
+    serve: "Investire il patrimonio nella Gestione Separata Futuro Plus, con capitale che si rivaluta ogni anno (la rivalutazione annua può essere negativa) e le tutele dei contratti assicurativi.",
+    chi: "Clienti che cercano stabilità e vogliono lasciare un capitale ai beneficiari.",
+    fatti: [["Premio", "Unico, senza versamenti aggiuntivi"], ["Durata", "Vita intera"],
+      ["In caso di decesso", "Capitale non inferiore a quello iniziale (riproporzionato per eventuali riscatti parziali); possibile pagamento ai beneficiari in rate annuali per 5-20 anni se contraente e assicurato coincidono"],
+      ["Riscatto", "Totale o parziale dopo 12 mesi; nessuna garanzia di capitale o rendimento minimo in caso di riscatto"],
+      ["Compagnia", "Alleanza Assicurazioni S.p.A."]] } },
+  { key: "previdenza-attiva", name: "BG Previdenza Attiva (chiuso a nuove adesioni)", category: "Previdenza", page: "/prodotti/linea-previdenza-complementare/bg-previdenza-attiva-chiuso-a-nuove-adesioni", content: {
+    tag: "Piano individuale pensionistico assicurativo (PIP), chiuso a nuove adesioni.",
+    serve: "Gestire le posizioni dei clienti che hanno già aderito: prestazioni, riscatti, anticipazioni e le nuove prestazioni alternative alla rendita (Legge di Bilancio 2026).",
+    chi: "Solo chi ha già aderito: non si possono fare nuove adesioni (per i nuovi clienti c'è BG Previdenza Attiva Premium).",
+    fatti: [["Albo COVIP", "n. 5016"], ["Vigilanza", "COVIP"], ["Compagnia", "Alleanza Assicurazioni S.p.A."],
+      ["Nuove prestazioni alternative alla rendita", "Rendita a durata definita e prelievi liberi dal 1/7/2026; erogazione frazionata del montante dal 31/10/2026"]] } },
+];
+
 export function officialRangeImport(): LegacyImport {
   return {
     categories: {},
-    products: OFFICIAL_RANGE.map((e) => ({ key: `bgp-${e.key}`, name: e.name, category: e.category, content: { ...e.content, link: `${SITE}${e.page}` } })),
+    products: [
+      ...OFFICIAL_RANGE.map((e) => ({ key: `bgp-${e.key}`, name: e.name, category: e.category, content: { ...e.content, link: `${SITE}${e.page}` } })),
+      ...BGVITA_RANGE.map((e) => ({ key: `bgvita-${e.key}`, name: e.name, category: e.category, content: { ...e.content, link: `${BGVITA}${e.page}` } })),
+    ],
     others: [],
   };
 }
-export const officialPages = () => [...new Set(OFFICIAL_RANGE.map((e) => `${SITE}${encodeURI(e.page)}`))];
+export const officialPages = () => [...new Set([...OFFICIAL_RANGE.map((e) => `${SITE}${encodeURI(e.page)}`), ...BGVITA_RANGE.map((e) => `${BGVITA}${e.page}`)])];

@@ -11,6 +11,8 @@ describe("docKind", () => {
     expect(docKind("Manuale operativo_CONTI CORRENTI.pdf").kind).toBe("Manuale operativo");
     expect(docKind("qualcosa.pdf").kind).toBe("Documento di prodotto");
     expect(docKind("DIP_Vita_BGLifeCare_04072025_pdf.pdf").kind).toMatch(/^DIP/);
+    const dipText = "Documento informativo precontrattuale aggiuntivo (DIP aggiuntivo IBIP) " + "testo ".repeat(60) + "rispetto al documento contenente le informazioni chiave";
+    expect(docKind("DIP_Aggiuntivo_IBIP_Demo.pdf", dipText).kind).toMatch(/^DIP/); // mentions the KID, is not one
     expect(docKind("BGPrevidAttivaPremium_Condizioni_31102026.pdf").kind).toBe("Condizioni di assicurazione");
     expect(docKind("BGPrevidenzaAttivaPremium_Nota_Informativa_Scheda_I_Costi_31102026.pdf").kind).toBe("Scheda dei costi");
     // The first page wins over the name: product decks called "KID" are not KIDs.

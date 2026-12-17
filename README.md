@@ -3,7 +3,7 @@
 Workspace professionale per team di consulenti finanziari: catalogo prodotti con fonti verificabili,
 documenti e KID, CRM, simulazioni, consulenza guidata e report.
 
-**Stato: v1.9.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
+**Stato: v1.9.1 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
 1.3-1.8 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
 computer del titolare con database locale. Niente dati reali dei clienti finché la [checklist di go-live](docs/GO_LIVE_CHECKLIST.md)
 non è superata.
@@ -12,7 +12,7 @@ non è superata.
 | Funzione | Stato |
 |---|---|
 | Accesso email + password + impronta/Face ID (passkey), sessioni revocabili | Implementato; passkey da provare dopo l'attivazione WebAuthn in Supabase |
-| Catalogo prodotti BG (archivio interno + gamma ufficiale), scheda in breve con provenienza di ogni dato, confronto, documenti con "a cosa serve" | Funzionante; i KID ufficiali BG Vita vengono trovati e scaricati da soli ogni giorno (oggi 4 prodotti); per gli altri prodotti servono i KID dagli emittenti |
+| Catalogo prodotti BG (archivio interno + gamma ufficiale), scheda in breve con provenienza di ogni dato, confronto, documenti con "a cosa serve" | Funzionante; i KID ufficiali BG Vita vengono trovati e scaricati da soli ogni giorno (oggi 5 prodotti); per gli altri prodotti servono i KID dagli emittenti |
 | Ricerca unica su prodotti, documenti e domande | Funzionante |
 | Domande dei clienti con risposta, Academy | Funzionante |
 | Simulatori PAC, versamento unico, confronto, decumulo, previdenza (motore deterministico con golden test) | Funzionante |

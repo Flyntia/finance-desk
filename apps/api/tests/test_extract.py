@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
 
-from app.kid import extract_facts, isin_is_valid
+from app.kid import is_kid, extract_facts, isin_is_valid
 from app.main import app
 from tests.pdfgen import DEMO_ISIN, demo_kid, make_pdf
 
@@ -139,3 +139,26 @@ def test_ranges_for_multi_option_products():
     facts = {f.key: f.value for f in extract_facts(pages)}
     assert facts["sri"] == "1 – 5"  # not 5: the level depends on the option chosen
     assert facts["recommended_holding_years"] == "2 – 6"
+
+
+def test_exit_costs_only_before_the_recommended_period_are_not_zero():
+    pages = ["Documento contenente le informazioni chiave\nNome del prodotto: Polizza Demo Tradizionale",
+             "Composizione dei costi\nCosti di ingresso Non addebitiamo una commissione di ingresso. 0,00%\n"
+             "Costi di uscita Si applicano costi di uscita solo se voi disinvestite nei primi 3 anni (il costo è una percentuale "
+             "del capitale assicurato). I costi di uscita sono indicati come 'N/A' nella colonna successiva. N/A\n"
+             "Costi correnti registrati ogni anno Commissioni di gestione e altri costi amministrativi o di esercizio 1,04%"]
+    facts = {f.key: f.value for f in extract_facts(pages)}
+    assert facts["entry_costs_pct"] == 0.0
+    assert facts["exit_costs_pct"] == "nessuno al periodo consigliato; si pagano uscendo nei primi 3 anni"
+    assert facts["ongoing_costs_pct"] == 1.04
+
+
+def test_a_dip_that_mentions_the_kid_is_not_a_kid():
+    dip = ["Assicurazione rivalutabile a vita intera Documento informativo precontrattuale aggiuntivo per i prodotti "
+           "d'investimento assicurativi (DIP aggiuntivo IBIP) Prodotto: Polizza Demo Data di realizzazione: 07/07/2026 "
+           + "Testo introduttivo del documento. " * 8 +
+           "Il presente documento contiene informazioni aggiuntive rispetto a quelle presenti nel documento contenente le "
+           "informazioni chiave per i prodotti di investimento assicurativi (KID)."]
+    assert not is_kid(dip)
+    assert extract_facts(dip) == []
+    assert is_kid(["Pagina 1 di 3\nDocumento contenente le informazioni chiave\nScopo\nIl presente documento"])
