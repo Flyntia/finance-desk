@@ -33,7 +33,7 @@ export default async function ListinoPage({ searchParams }: { searchParams: Prom
   const lastDate = all.flatMap((f) => f.classes.flatMap((c) => c.navs.map((n) => n.date))).sort().pop();
   return (
     <main>
-      <section className="hero compact">
+      <section className="hero compact art art-listino">
         <p className="eyebrow">LISTINO FONDI</p>
         <h1>Rendimenti dei fondi che collochiamo</h1>
         <p>Rendimento di ogni anno solare e media, calcolati sul valore della quota pubblicato nelle relazioni ufficiali della

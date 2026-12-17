@@ -145,6 +145,17 @@ a.official{font-weight:700;text-decoration:none;border-bottom:2px solid var(--re
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
 .tile{background:#fff;padding:18px 20px;display:flex;flex-direction:column;gap:4px}.tile b{font-size:30px;font-weight:300;color:var(--ink)}
 .tile .up{color:#1d6b35;font-size:13px}.tile .down{color:var(--red);font-size:13px}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.cats h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.mktCats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}.mktCats h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
 ul.links{list-style:none;padding:0;margin:10px 0}ul.links li{padding:7px 0;border-bottom:1px solid var(--line)}ul.links a{text-decoration:none;font-weight:600}ul.links a:hover{color:var(--red)}
 .block.caffe{background:var(--ink);color:#fff;padding:28px}.block.caffe a{color:#fff}.block.caffe li{border-color:#333}
+
+/* ===== 1.14 Immagini (illustrazioni originali in /public/img) ===== */
+.hero.art{position:relative;background-color:#000;background-repeat:no-repeat;background-position:right center;background-size:auto 100%;min-height:230px}
+.hero.art>*{position:relative;max-width:min(640px,60%)}
+.art-home{background-image:url(/img/home.svg)}.art-listino{background-image:url(/img/listino.svg)}.art-mercati{background-image:url(/img/mercati.svg)}
+.art-novita{background-image:url(/img/novita.svg)}.art-prodotti{background-image:url(/img/prodotti.svg)}
+@media (max-width:760px){.hero.art{background-size:cover;background-position:70% center}.hero.art>*{max-width:100%}.hero.art::before{content:"";position:absolute;inset:0;background:#000b}}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin:0 0 40px;padding:0;list-style:none}
+.features a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;transition:border-color .15s}
+.features a:hover{border-color:var(--ink)}.features a:hover b{color:var(--red)}
+.features img{display:block;width:100%;height:120px;object-fit:cover}.features div{padding:14px 16px}.features b{display:block;font-size:17px;margin-bottom:4px}.features span{font-size:14px;color:var(--text)}

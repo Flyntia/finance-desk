@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.14.0 — 17/12/2026 · Fase 4: aspetto professionale e report del consulente
+
+- **Report col consulente che ha fatto l'accesso**: in alto a destra nella prima pagina di ogni PDF (proposte, schede prodotto,
+  confronti, portafogli, previdenza, agenda) compaiono nome, qualifica, ufficio, telefono, email e sito del consulente
+  collegato, sotto una linea rossa; nome e recapiti anche nel piè di pagina di ogni pagina. Il logo è quello del consulente,
+  altrimenti quello dello studio. PDF nei colori del nuovo tema (nero, grigio, rosso).
+- **Profili dei consulenti** (migrazione 0022, sola lettura dall'app): si impostano solo tramite Claude con
+  `npm run consulente:profilo -- --utente <email> --titolo … --telefono … --email … --ufficio … --sito … --logo <png/jpg>`.
+- **Immagini**: illustrazioni originali (nessun logo o foto di terzi) nelle testate di Home, Prodotti, Listino fondi, Mercati
+  e Novità; in Home quattro riquadri illustrati per arrivare subito a Prodotti, Listino fondi, Mercati e Novità.
+  Su telefono l'immagine resta dietro al testo, scurita.
+
 ## 1.13.0 — 17/12/2026 · Fase 3: Mercati
 
 - **Nuova pagina "Mercati"** (nel menu dopo Listino fondi), in quattro categorie:

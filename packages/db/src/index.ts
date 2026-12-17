@@ -129,3 +129,4 @@ export * from "./doctype.ts";
 export * from "./range-bg.ts";
 export * from "./listino.ts";
 export * from "./markets.ts";
+export * from "./advisor.ts";

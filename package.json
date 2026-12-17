@@ -1,7 +1,7 @@
 {
   "name": "finance-desk",
   "private": true,
-  "version": "1.13.0",
+  "version": "1.14.0",
   "workspaces": [
     "apps/web",
     "packages/*"
@@ -31,6 +31,7 @@
     "reextract:kid": "npm run reextract:kid -w @finance-desk/db --",
     "kid:find": "npm run kid:find -w @finance-desk/db --",
     "listino:aggiorna": "npm run listino:aggiorna -w @finance-desk/db --",
+    "consulente:profilo": "npm run consulente:profilo -w @finance-desk/db --",
     "radar:rebaseline": "npm run radar:rebaseline -w @finance-desk/db --"
   },
   "type": "module",

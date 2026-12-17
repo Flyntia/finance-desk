@@ -32,7 +32,7 @@ async function TableView({ q }: { q: Q }) {
   const filtered = Object.keys(filters).length > 0;
   return (
     <main>
-      <section className="hero compact">
+      <section className="hero compact art art-prodotti">
         <p className="eyebrow">CATALOGO · VISTA TABELLA</p>
         <h1>Prodotti</h1>
         <p>Filtra, ordina e confronta fino a 4 prodotti. Rischio e costi compaiono quando sono stati letti dal documento ufficiale e confermati. <Link href="/prodotti">Torna alle schede</Link></p>
@@ -105,7 +105,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
   const link = (cat?: string) => `/prodotti${cat ? `?categoria=${encodeURIComponent(cat)}` : ""}`;
   return (
     <main>
-      <section className="hero compact">
+      <section className="hero compact art art-prodotti">
         <p className="eyebrow">CATALOGO</p>
         <h1>Prodotti</h1>
         <p>{all.length} prodotti della gamma. Tocca un prodotto per vedere a cosa serve, per chi è, costi, rischi, domande frequenti e documenti.</p>

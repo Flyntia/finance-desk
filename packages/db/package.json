@@ -21,6 +21,7 @@
     "reextract:kid": "node --experimental-strip-types src/reextract.ts",
     "kid:find": "node --experimental-strip-types src/find-kids.ts",
     "listino:aggiorna": "node --experimental-strip-types src/update-listino.ts",
+    "consulente:profilo": "node --experimental-strip-types src/set-profile.ts",
     "radar:rebaseline": "node --experimental-strip-types src/rebaseline.ts"
   },
   "devDependencies": {

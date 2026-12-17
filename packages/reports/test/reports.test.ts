@@ -33,6 +33,14 @@ describe("PDF rendering", () => {
     expect(pdf.getTitle()).toBe("Piano di accumulo 2027");
     expect(pdf.getCreator()).toContain(TEMPLATE_VERSION);
   });
+  it("shows the signed-in advisor's card on the first page and in every footer", async () => {
+    const d = { ...proposalDoc(snap, "client", "R-0002", "2026-12-14T10:05:00Z"),
+      advisor: { name: "Paolo Consulente (demo)", title: "Consulente finanziario", phone: "+39 000 0000000", email: "demo@example.invalid", office: "Ufficio Demo, Milano" } };
+    const t = await joined(await renderPdf(d));
+    for (const s of ["Consulente finanziario", "+39 000 0000000", "demo@example.invalid", "Ufficio Demo, Milano"]) expect(t).toContain(s);
+    expect(t).toContain("Paolo Consulente (demo) · +39 000 0000000 · demo@example.invalid · Studio Demo");
+  });
+
   it("the client version shows sources, assumptions and notices, but not internal notes", async () => {
     const t = await joined(await renderPdf(proposalDoc(snap, "client", "R-0001", "2026-12-14T10:05:00Z")));
     expect(t).toContain("DOCUMENTO PER IL CLIENTE");

@@ -13,7 +13,7 @@ export default async function RadarPage({ searchParams }: { searchParams: Promis
   const shown = onlyOpen ? changes.filter((c) => !c.reviewed) : changes;
   return (
     <main>
-      <section className="hero compact">
+      <section className="hero compact art art-novita">
         <p className="eyebrow">NOVITÀ SUI PRODOTTI</p>
         <h1>Cosa è cambiato</h1>
         <p>Le pagine e i documenti pubblici dei prodotti vengono riletti da soli: qui trovi cosa è cambiato e per quali prodotti.

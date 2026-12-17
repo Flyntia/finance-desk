@@ -25,18 +25,27 @@ export default async function Home() {
   const cats = [...cards.reduce((m, c) => m.set(c.category, (m.get(c.category) ?? 0) + 1), new Map<string, number>())];
   return (
     <main>
-      <section className="hero compact">
+      <section className="hero compact art art-home">
         <p className="eyebrow">OGGI · {t.label.toUpperCase()}</p>
         <h1>Cosa ti serve?</h1>
         <p>{agenda.length ? `${agenda.length} attività da fare` : "Nessuna attività in scadenza"}{birthdays.length ? ` · ${birthdays.length} compleanni` : ""} · {cards.length} prodotti in catalogo.</p>
         <BigSearch />
       </section>
+      <ul className="features" aria-label="Strumenti">
+        {([["/prodotti", "prodotti", "Prodotti", "Schede in breve, KID ufficiali e confronti"],
+          ["/listino", "listino", "Listino fondi", "Rendimenti anno per anno e medie"],
+          ["/mercati", "mercati", "Mercati", "Tassi BCE, BTP, spread, cambi, borse"],
+          ["/novita", "novita", "Novità", "Cosa è cambiato nei prodotti, spiegato semplice"]] as const).map(([href, img, t, d]) => (
+          <li key={href}><Link href={href}>
+            <img src={`/img/${img}.svg`} alt="" />
+            <div><b>{t}</b><span>{d}</span></div></Link></li>))}
+      </ul>
       <section aria-labelledby="cat-title">
         <div className="sectionHead"><h2 id="cat-title">Prodotti per area</h2><Link href="/prodotti">Tutti i prodotti →</Link></div>
         <ul className="cats">{cats.map(([c, n]) => <li key={c}><Link href={`/prodotti?categoria=${encodeURIComponent(c)}`}><b>{c}</b><span>{n}</span></Link></li>)}</ul>
       </section>
       {news.length ? (
-        <section className="card" aria-labelledby="news-title"><h2 id="news-title">🔔 Novità dalle fonti</h2>
+        <section className="card" aria-labelledby="news-title"><h2 id="news-title">Novità dalle fonti</h2>
           <ul className="list">{news.map((n) => <li key={n.id}><span>{n.title}</span><Link href="/novita">Dettagli</Link></li>)}</ul></section>) : null}
       <div className={mode === "pro" ? "agenda" : "agenda simple"}>
         <section className="card" aria-labelledby="todo">

@@ -34,7 +34,7 @@ export default async function MercatiPage() {
   const spread = v.btp10 && v.bund10 ? spreadBps(v.btp10.last.value, v.bund10.last.value).value : null;
   return (
     <main>
-      <section className="hero compact marketsHero">
+      <section className="hero compact art art-mercati">
         <p className="eyebrow">MERCATI</p>
         <h1>Tassi, titoli di Stato, cambi e borse</h1>
         <p>I dati ufficiali della Banca Centrale Europea si aggiornano da soli. Per indici, azioni ed ETF trovi i collegamenti alle
@@ -76,7 +76,7 @@ export default async function MercatiPage() {
 
       <section className="block">
         <div className="sectionHead"><h2>Indici, azioni, ETF e fondi</h2><a href={`${CAFFE}/#live`} target="_blank" rel="noreferrer noopener">I numeri del giorno sul Caffè ↗</a></div>
-        <div className="cats">
+        <div className="mktCats">
           <div><h3>Indici</h3><ul className="links">
             {out("https://www.borsaitaliana.it/borsa/indici/indici-in-continua/dettaglio.html?indexCode=FTSEMIB", "FTSE MIB (Borsa Italiana)")}
             {out("https://it.tradingview.com/markets/indices/quotes-major/", "Principali indici mondiali (TradingView)")}</ul></div>

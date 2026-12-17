@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.14.0 — 17/12/2026 · Aspetto e report del consulente
+- `packages/reports` 11 test (nuovo: riquadro del consulente nella prima pagina e nel piè di pagina), `packages/db` 170
+  (nuovo `advisor.test.ts`: profilo per consulente, sola lettura dall'app, isolamento tra studi, solo PNG/JPEG),
+  engine 78. Lint e typecheck senza errori.
+- Aspetto controllato nel browser su una pagina di prova con gli stessi stili e immagini (contenuti finti), a larghezza
+  telefono e computer. Le pagine reali richiedono il tuo accesso con passkey.
+
 ## 1.13.0 — 17/12/2026 · Mercati
 - `packages/engine` 78 test (nuovo `markets.test.ts`: 4,497% − 3,293% = 120 punti; 10.000 € × 2,75% = 275 €),
   `packages/db` nuovo `markets.test.ts` (lettura CSV BCE; una serie che non risponde manca, le altre restano).

@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash, randomUUID } from "node:crypto";
-import { orgLogo, recordReport, type ReportInput, type SqlClient } from "@finance-desk/db";
+import { myAdvisorProfile, orgLogo, recordReport, type ReportInput, type SqlClient } from "@finance-desk/db";
 import { renderPdf, TEMPLATE_VERSION, type ReportDoc } from "@finance-desk/reports";
 import { loadFile, saveFile, storageKeyFor } from "./storage";
 
@@ -15,7 +15,10 @@ export async function generateReport(
 ): Promise<string> {
   const id = randomUUID();
   const doc = build(id.slice(0, 8).toUpperCase(), new Date().toISOString());
-  const logo = await orgLogo(d);
+  // The signed-in advisor's own card and logo; the firm logo when the advisor has none.
+  const me = await myAdvisorProfile(d);
+  if (me.name) doc.advisor = { name: me.name, title: me.title, phone: me.phone, email: me.email, office: me.office, website: me.website };
+  const logo = me.logo ?? await orgLogo(d);
   if (logo) doc.logo = { bytes: new Uint8Array(await loadFile(logo.key)), mime: logo.mime };
   const pdf = await renderPdf(doc);
   const sha256 = createHash("sha256").update(pdf).digest("hex");

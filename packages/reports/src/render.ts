@@ -27,11 +27,14 @@ export interface ReportDoc {
   disclaimers: string[];
   /** Firm logo, PNG or JPEG, drawn at the top of the first page. */
   logo?: { bytes: Uint8Array; mime: "image/png" | "image/jpeg" } | null;
+  /** The signed-in advisor who prepares the document: shown at the top of the first page and in every footer. */
+  advisor?: AdvisorCard | null;
 }
+export interface AdvisorCard { name: string; title?: string | null; phone?: string | null; email?: string | null; office?: string | null; website?: string | null }
 
 const A4: [number, number] = [595.28, 841.89];
 const M = 50;
-const INK = rgb(0.09, 0.13, 0.24), MUTED = rgb(0.4, 0.44, 0.53), LINE = rgb(0.85, 0.87, 0.91), BAND = rgb(0.95, 0.96, 0.98), WARN = rgb(0.6, 0.25, 0.05);
+const INK = rgb(0, 0, 0), MUTED = rgb(0.4, 0.4, 0.4), LINE = rgb(0.85, 0.85, 0.85), BAND = rgb(0.965, 0.965, 0.965), WARN = rgb(0.6, 0.25, 0.05), RED = rgb(0.76, 0.106, 0.09);
 
 /** Helvetica only encodes WinAnsi: map common symbols, drop the rest visibly. */
 function makeSafe(font: PDFFont) {
@@ -101,12 +104,32 @@ export async function renderPdf(doc: ReportDoc): Promise<Uint8Array> {
   };
 
   newPage();
+  const top = y;
+  let leftH = 0;
   if (doc.logo) {
     const img = doc.logo.mime === "image/png" ? await pdf.embedPng(doc.logo.bytes) : await pdf.embedJpg(doc.logo.bytes);
     const k = Math.min(140 / img.width, 42 / img.height, 1);
     const w = img.width * k, h = img.height * k;
-    page.drawImage(img, { x: M, y: y - h, width: w, height: h });
-    y -= h + 12;
+    page.drawImage(img, { x: M, y: top - h, width: w, height: h });
+    leftH = h;
+  }
+  let rightH = 0;
+  if (doc.advisor) {
+    const a = doc.advisor;
+    const lines: [string, PDFFont, number][] = [[a.name, bold, 10], ...[a.title, a.office, a.phone, a.email, a.website]
+      .filter((x): x is string => !!x && !!x.trim()).map((x) => [x, reg, 8] as [string, PDFFont, number])];
+    let yy = top;
+    for (const [s, f, size] of lines) {
+      const t = safe(s);
+      page.drawText(t, { x: M + W - Math.min(f.widthOfTextAtSize(t, size), W / 2), y: yy - size, size, font: f, color: f === bold ? INK : MUTED, maxWidth: W / 2 });
+      yy -= size + 3;
+    }
+    rightH = top - yy;
+  }
+  if (leftH || rightH) {
+    y = top - Math.max(leftH, rightH) - 8;
+    page.drawRectangle({ x: M, y: y - 2, width: W, height: 2, color: RED });
+    y -= 16;
   }
   text(doc.title, 18, bold, INK, 0, 6);
   if (doc.subtitle) text(doc.subtitle, 11, reg, MUTED, 0, 4);
@@ -155,7 +178,8 @@ export async function renderPdf(doc: ReportDoc): Promise<Uint8Array> {
 
   const pages = pdf.getPages();
   pages.forEach((p, i) => {
-    const foot = safe(`${doc.orgName} · Finance Desk ${doc.templateVersion} · rif. ${doc.reference} · Documento non revisionato dalla compliance · Pagina ${i + 1} di ${pages.length}`);
+    const by = doc.advisor ? `${[doc.advisor.name, doc.advisor.phone, doc.advisor.email].filter(Boolean).join(" · ")} · ` : "";
+    const foot = safe(`${by}${doc.orgName} · Finance Desk ${doc.templateVersion} · rif. ${doc.reference} · Documento non revisionato dalla compliance · Pagina ${i + 1} di ${pages.length}`);
     p.drawText(foot, { x: M, y: M - 20, size: 7, font: reg, color: MUTED, maxWidth: W });
   });
   return pdf.save({ useObjectStreams: false });

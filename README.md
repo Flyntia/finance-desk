@@ -3,7 +3,7 @@
 Workspace professionale per team di consulenti finanziari: catalogo prodotti con fonti verificabili,
 documenti e KID, CRM, simulazioni, consulenza guidata e report.
 
-**Stato: v1.13.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
+**Stato: v1.14.0 — app funzionante in locale, uso personale tra consulenti.** Milestone M0-M8 completate più le versioni
 1.3-1.8 (vedi [CHANGELOG.md](CHANGELOG.md) e [docs/TEST_REPORT.md](docs/TEST_REPORT.md)). Non è in produzione: gira sul
 computer del titolare con database locale. Niente dati reali dei clienti finché la [checklist di go-live](docs/GO_LIVE_CHECKLIST.md)
 non è superata.
