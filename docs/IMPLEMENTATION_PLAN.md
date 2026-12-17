@@ -170,6 +170,6 @@ ai colleghi solo su invito, quotazioni da fonti pubbliche più link, ordine dell
    con logo e dati del consulente collegato.
 5. **Colleghi su invito, chat e notifiche** (1.15): inviti fatti da Claude su richiesta del titolare; chat singola e di
    gruppo con documenti; notifiche nel browser.
-6. **AI collegata al database su qualsiasi dispositivo** (1.16): serve pubblicare l'app online (Vercel + Supabase, da
+6. **Online e AI collegata al database su qualsiasi dispositivo** (piano dettagliato con i costi in `docs/PIANO_FASE_6.md`): serve pubblicare l'app online (Vercel + Supabase, da
    approvare) e una chiave API Anthropic a pagamento del titolare; senza chiave l'app propone spunti con regole fisse,
    gratis. L'AI non raccomanda prodotti né valuta l'adeguatezza: propone spunti al consulente, con le fonti.
