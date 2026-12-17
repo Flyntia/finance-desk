@@ -19,7 +19,8 @@
     "link:owner": "node --experimental-strip-types src/link-owner.ts",
     "range:bg": "node --experimental-strip-types src/add-range.ts",
     "reextract:kid": "node --experimental-strip-types src/reextract.ts",
-    "kid:find": "node --experimental-strip-types src/find-kids.ts"
+    "kid:find": "node --experimental-strip-types src/find-kids.ts",
+    "radar:rebaseline": "node --experimental-strip-types src/rebaseline.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.1 — 17/12/2026
+
+- **Pagine di giornale: solo il corpo dell'articolo.** Per le fonti di stampa il Radar legge l'articolo e scarta menu,
+  colonne laterali, "articoli correlati", "più letti", commenti, pulsanti di condivisione, piè di pagina e la data del
+  giorno stampata in testa. Così un nuovo articolo nella colonna laterale non risulta più come novità. Le fonti ufficiali
+  sono lette come prima.
+- Nuovo comando `npm run radar:rebaseline` (app ferma): rilegge le pagine di stampa col nuovo metodo e le prende come nuovo
+  punto di partenza, senza creare falsi "cambiamenti". Eseguito: testo ridotto per esempio da 26.700 a 7.000 caratteri su
+  BeBeez e da 30.000 a 13.600 su FondiOnline.
+
 ## 1.10.0 — 17/12/2026
 
 - **Nuovo aspetto in stile sito Banca Generali Private**: intestazione nera, pagine bianche, rosso come colore d'accento,

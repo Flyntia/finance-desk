@@ -1,7 +1,7 @@
 {
   "name": "finance-desk",
   "private": true,
-  "version": "1.10.0",
+  "version": "1.10.1",
   "workspaces": [
     "apps/web",
     "packages/*"
@@ -29,7 +29,8 @@
     "link:owner": "npm run link:owner -w @finance-desk/db --",
     "range:bg": "npm run range:bg -w @finance-desk/db --",
     "reextract:kid": "npm run reextract:kid -w @finance-desk/db --",
-    "kid:find": "npm run kid:find -w @finance-desk/db --"
+    "kid:find": "npm run kid:find -w @finance-desk/db --",
+    "radar:rebaseline": "npm run radar:rebaseline -w @finance-desk/db --"
   },
   "type": "module",
   "devDependencies": {

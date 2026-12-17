@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.10.1 — 17/12/2026 · Stampa: solo l'articolo
+- `packages/db` 162 test passati (nuovo `article.test.ts`: pagina di giornale finta; la data del giorno e la colonna
+  laterale non contano come cambiamento, una frase nuova nell'articolo sì; nuovo punto di partenza senza falsi cambiamenti).
+  Lint e typecheck senza errori.
+- Sulle fonti vere: 12 pagine di stampa raggiungibili rilette, nessuna nuova voce nel Radar. Le altre 34 non si possono
+  leggere (il sito lo vieta in robots.txt o risponde 403): restano escluse, come prima.
+
 ## 1.10.0 — 17/12/2026 · Nuovo aspetto e novità leggibili
 - `packages/db` 158 test passati, lint e typecheck senza errori.
 - Nuova lettura dei cambiamenti provata sui 10 cambiamenti reali più recenti: le schede FondiOnline/Morningstar di LUX IM

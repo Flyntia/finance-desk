@@ -179,3 +179,9 @@ modulo. Un documento è collegato a un prodotto solo se il nome della pagina coi
 non basta). I dati letti restano "da verificare". Il KID vero (riconosciuto dal contenuto) è sempre il documento corrente
 del prodotto; gli altri documenti ufficiali gli stanno dietro. Le vecchie fonti non vengono cancellate: la loro storia resta
 nel Radar. Il sito di LUX IM oggi ha un certificato non valido: non viene letto finché non è sistemato.
+
+## D-32 Stampa: si legge solo l'articolo — DECISA il 17/12/2026 (richiesta del titolare)
+Per le fonti non ufficiali si conserva solo il corpo dell'articolo (contenitori tipici dei siti di notizie, poi l'<article>
+più lungo, poi <main>; se non si trova nulla di sensato, la pagina intera). Cambiare il metodo di lettura farebbe risultare
+cambiate tutte le fonti (vedi D-29): per questo, dopo ogni cambio di metodo, si esegue `radar:rebaseline`, che registra il
+nuovo testo come versione di partenza già vista. Le fonti ufficiali non cambiano metodo.
