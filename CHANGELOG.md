@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.15.0 — 17/12/2026 · Fase 5, parte 1: colleghi su invito
+
+- **Inviti** solo dal titolare tramite Claude: `npm run consulente:invita -- --email <email> --nome "Nome Cognome"`
+  stampa un link personale, valido 7 giorni e usabile una volta; `--revoca` lo annulla. Un nuovo invito sostituisce il
+  precedente. Nel database resta solo l'impronta (SHA-256) del link (migrazione 0023, invisibile all'app).
+- **Registrazione con i dati del consulente**: dal link il collega inserisce nome, qualifica, sede, telefono, email da
+  mostrare nei report, sito e logo facoltativi, poi sceglie la password (almeno 12 caratteri). Al primo accesso registra
+  l'impronta o il Face ID come tutti. I dati finiscono sui suoi report; dopo la registrazione si cambiano solo tramite Claude.
+- **Sicurezza**: l'account di accesso viene creato dal server con la chiave di servizio di Supabase
+  (`SUPABASE_SERVICE_ROLE_KEY` in `apps/web/.env.local`, mai inviata al browser); se la registrazione non si completa
+  l'account appena creato viene cancellato. Senza la chiave la pagina risponde "registrazioni non ancora attive".
+- La pagina di accesso ora dice che si entra solo con l'invito del titolare.
+
 ## 1.14.0 — 17/12/2026 · Fase 4: aspetto professionale e report del consulente
 
 - **Report col consulente che ha fatto l'accesso**: in alto a destra nella prima pagina di ogni PDF (proposte, schede prodotto,

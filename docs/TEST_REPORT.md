@@ -281,6 +281,14 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.15.0 — 17/12/2026 · Inviti
+- `packages/db` nuovo `invitations.test.ts`: si salva solo l'impronta del link; un invito si usa una volta; scaduti,
+  sostituiti e inventati non si aprono; chi è già nello studio non viene reinvitato; un altro account non può prendersi
+  un'email esistente (tutto annullato); dati della scheda controllati; l'app non vede gli inviti.
+- Prova sull'app avviata con un invito a un indirizzo inventato (example.invalid): la pagina si apre senza accesso, un link
+  inventato mostra "Invito non valido", l'invio senza chiave di servizio risponde "registrazioni non ancora attive" e non
+  crea nulla. Invito di prova poi annullato.
+
 ## 1.14.0 — 17/12/2026 · Aspetto e report del consulente
 - `packages/reports` 11 test (nuovo: riquadro del consulente nella prima pagina e nel piè di pagina), `packages/db` 170
   (nuovo `advisor.test.ts`: profilo per consulente, sola lettura dall'app, isolamento tra studi, solo PNG/JPEG),

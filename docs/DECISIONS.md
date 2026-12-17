@@ -196,3 +196,9 @@ Tassi, rendimenti dei titoli di Stato, cambi e inflazione vengono dalle statisti
 consentito citando la fonte. Indici, azioni ed ETF restano collegamenti alle pagine di Borsa Italiana e TradingView, che vietano
 la copia automatica; un fornitore di quotazioni con licenza è a pagamento e va attivato dal titolare. Collegamenti al sito del
 titolare, Il Caffè della Finanza.
+
+## D-35 · Colleghi solo su invito del titolare (17/12/2026)
+Il titolare ha scelto "solo su invito" (sostituisce "solo il mio account, senza registrazioni"). Nessuna registrazione
+libera: l'invito nasce dalla riga di comando (tramite Claude), vale 7 giorni e una volta. Al momento della registrazione il
+collega inserisce i dati che compaiono sui suoi report; poi si modificano solo tramite Claude. L'account di accesso è creato
+lato server con la chiave di servizio Supabase, che resta solo nel file locale di configurazione.

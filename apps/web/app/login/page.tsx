@@ -5,6 +5,7 @@ const MESSAGES: Record<string, string> = {
   denied: "Questo account non è abilitato in Finance Desk. Chiedi a un amministratore dello studio.",
   choose_org: "Il tuo account appartiene a più studi: la scelta dello studio arriva nel prossimo aggiornamento.",
   logout: "Sei uscito da Finance Desk.",
+  benvenuto: "Registrazione completata: accedi con la tua email e la password, poi registra l'impronta o il Face ID.",
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ r?: string }> }) {
@@ -18,7 +19,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
         <p className="muted">Account personale. Dopo la password ti verrà chiesta la conferma con impronta o Face ID.</p>
         {m ? <p className="notice" role="status">{m}</p> : null}
         <LoginForm />
-        <p className="fine">Non esiste la registrazione libera: gli account li crea un amministratore dello studio.</p>
+        <p className="fine">Non esiste la registrazione libera: si entra solo con l'invito del titolare.</p>
       </section>
     </main>
   );

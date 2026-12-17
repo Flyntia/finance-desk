@@ -159,3 +159,4 @@ ul.links{list-style:none;padding:0;margin:10px 0}ul.links li{padding:7px 0;borde
 .features a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff;transition:border-color .15s}
 .features a:hover{border-color:var(--ink)}.features a:hover b{color:var(--red)}
 .features img{display:block;width:100%;height:120px;object-fit:cover}.features div{padding:14px 16px}.features b{display:block;font-size:17px;margin-bottom:4px}.features span{font-size:14px;color:var(--text)}
+.authCard.wide{max-width:620px}.authCard fieldset{border:0;border-top:1px solid var(--line);padding:16px 0 4px;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}.authCard legend{font-weight:700;padding-right:8px}
