@@ -1,0 +1,33 @@
+# Aggiornamento automatico giornaliero di Finance Desk online: fonti ufficiali, KID, listino fondi, mercati BCE.
+# Gratuito sui repository pubblici. Il database si raggiunge con il segreto DATABASE_URL (Settings → Secrets → Actions).
+name: Aggiornamento giornaliero
+on:
+  schedule:
+    - cron: "15 4 * * *" # ogni giorno alle 5:15 (6:15 d'estate) ora italiana
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency: { group: aggiornamento, cancel-in-progress: false }
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip, cache-dependency-path: apps/api/requirements.txt }
+      - run: npm ci --workspace @finance-desk/db --include-workspace-root=false
+      - run: pip install -r apps/api/requirements.txt
+      - name: Avvia il lettore dei PDF
+        working-directory: apps/api
+        run: |
+          echo "WORKER_TOKEN=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          source "$GITHUB_ENV"
+          WORKER_TOKEN=$WORKER_TOKEN nohup python -m uvicorn app.main:app --host 127.0.0.1 --port 8765 > /dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/health > /dev/null && break; sleep 1; done
+      - name: Aggiorna
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run sync:giornaliero --workspace @finance-desk/db
