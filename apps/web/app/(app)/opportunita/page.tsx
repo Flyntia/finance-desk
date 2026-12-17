@@ -2,7 +2,7 @@ import { advisorInsights, catalog, listOpportunities, withTenant } from "@financ
 import { requireIdentity } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 import { Insights } from "@/components/Insights";
-import { marketSnapshot } from "@/lib/markets";
+import { lastSyncAt, marketSnapshot } from "@/lib/markets";
 import { matchStatusAction, refreshAction } from "./actions";
 
 const STATUS: Record<string, string> = { suggested: "Da valutare", advisor_review: "In valutazione", contact_planned: "Contatto pianificato", dismissed: "Scartata", converted_to_task: "Attività creata" };
@@ -16,9 +16,10 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
   const id = await requireIdentity();
   const sp = await searchParams;
   const filter = sp.stato && STATUS[sp.stato] ? sp.stato : undefined;
-  const ecbRate = marketSnapshot().values.dfr?.last.value ?? null;
+  const ecbRate = (await marketSnapshot()).values.dfr?.last.value ?? null;
+  const syncAt = await lastSyncAt();
   const { rows, products, insights } = await withDb((db) => withTenant(db, id, async (d) => ({
-    rows: await listOpportunities(d, { status: filter }), products: await catalog(d), insights: await advisorInsights(d, { ecbRate }),
+    rows: await listOpportunities(d, { status: filter }), products: await catalog(d), insights: await advisorInsights(d, { ecbRate, lastSyncAt: syncAt }),
   }), { readOnly: true }));
   const writer = id.role === "owner" || id.role === "admin" || id.role === "advisor";
   const msg = sp.r === "refreshed" ? { ok: true, text: `Calcolo aggiornato: ${Number(sp.n) || 0} clienti da approfondire per il prodotto scelto.` } : sp.r ? MSG[sp.r] : undefined;

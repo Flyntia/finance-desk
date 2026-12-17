@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.18.0 — 17/12/2026 · Online e telefono
+- `packages/db` 183 test: nuovo `cloud.test.ts` (file nel database non leggibili dall'app, stato condiviso in sola
+  lettura), avviso aggiornamento fermo in `insights.test.ts`, migrazioni 0001–0025.
+- Copia di prova del database locale in una cartella nuova: 2 studi, 52 prodotti, 58 documenti e file, 4442 valori
+  quota; nessuna riga di clienti, portafogli, consulenze, log o sessioni.
+- `next build` riuscito. Pagina di accesso a 375 px: nessuno sbordo, campi a 16 px; manifest e icone serviti.
+
 ## 1.17.0 — 17/12/2026 · Spunti di oggi
 - `packages/db` nuovo `insights.test.ts`: documento cambiato per un prodotto in portafoglio, scadenze solo dall'ultimo
   portafoglio, appuntamenti, attività scadute, liquidità con tasso BCE, fonte su ogni spunto, nessun testo di consiglio;

@@ -133,3 +133,5 @@ export * from "./advisor.ts";
 export * from "./invitations.ts";
 export * from "./chat.ts";
 export * from "./insights.ts";
+export * from "./cloud.ts";
+export * from "./sync-run.ts";

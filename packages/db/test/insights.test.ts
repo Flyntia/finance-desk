@@ -39,6 +39,12 @@ describe("rule-based insights", () => {
     for (const x of r) expect(x.source.length).toBeGreaterThan(3);
     expect(JSON.stringify(r)).not.toMatch(/consigli|acquist|vend/i); // prompts, never product advice
   });
+  it("warns when the online daily update has stopped", async () => {
+    const r = await withTenant(db, a2, (d) => advisorInsights(d, { now: NOW, lastSyncAt: "2026-12-10T04:00:00Z" }), { readOnly: true });
+    expect(r[0]).toMatchObject({ rule: "sync_stalled" });
+    const ok = await withTenant(db, a2, (d) => advisorInsights(d, { now: NOW, lastSyncAt: "2026-12-17T04:00:00Z" }), { readOnly: true });
+    expect(ok.map((x) => x.rule)).not.toContain("sync_stalled");
+  });
   it("only uses data the user may see", async () => {
     const r2 = await withTenant(db, a2, (d) => advisorInsights(d, { now: NOW }), { readOnly: true });
     expect(r2.map((x) => x.rule)).not.toContain("kid_changed");

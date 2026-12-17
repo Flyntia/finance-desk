@@ -183,3 +183,11 @@ ul.links{list-style:none;padding:0;margin:10px 0}ul.links li{padding:7px 0;borde
 .insights li:last-child{border-bottom:0}.insights li p{margin:4px 0}.insights li small{color:var(--text);font-size:12px}
 .insights .tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--red);padding:4px 6px;text-align:center}
 @media (max-width:640px){.insights li{grid-template-columns:1fr}.insights .tag{justify-self:start}}
+/* ===== 1.18 App sul telefono: niente zoom, niente sbordi ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden}
+a,button,input,select,textarea,label{touch-action:manipulation}
+@media (max-width:900px){input,select,textarea{font-size:16px!important}}
+img,svg,table{max-width:100%}
+@media (max-width:760px){.table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+@media (display-mode:standalone){.topbar{padding-top:max(10px,env(safe-area-inset-top))}}

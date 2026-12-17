@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Insight } from "@finance-desk/db";
 
-const ICON: Record<Insight["rule"], string> = { kid_changed: "DOC", maturity: "SCAD", appointment: "AGENDA", no_contact: "CONTATTI", overdue: "ATTIVITÀ", cash: "LIQUIDITÀ" };
+const ICON: Record<Insight["rule"], string> = { kid_changed: "DOC", maturity: "SCAD", appointment: "AGENDA", no_contact: "CONTATTI", overdue: "ATTIVITÀ", cash: "LIQUIDITÀ", sync_stalled: "SISTEMA" };
 
 /** "Spunti di oggi": fixed rules over the advisor's own data, each with its source. */
 export function Insights({ items }: { items: Insight[] }) {

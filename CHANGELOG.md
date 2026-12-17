@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.18.0 — 17/12/2026 · Pronta per andare online gratis, installabile sul telefono
+
+- **Online senza costi** (guida in `docs/ONLINE.md`): app su Vercel, database e file su Supabase (regione UE),
+  aggiornamento giornaliero automatico su GitHub Actions. Il Mac non serve più per tenere aggiornati fonti, KID,
+  listino fondi e mercati.
+- File (KID, report, allegati della chat) salvati nel database online, leggibili solo dal server (migrazione 0025).
+  Tabelle dell'app escluse dall'accesso pubblico di Supabase.
+- Avviso negli "Spunti di oggi" se l'aggiornamento automatico si ferma per 3 giorni.
+- Copia iniziale dei dati **senza i dati dei clienti** (`npm run cloud:copia`), con prova a secco.
+- **App sul telefono**: si aggiunge alla schermata Home (icona Finance Desk, si apre a tutto schermo come
+  un'app). Niente zoom: né con le dita, né toccando un campo (testo dei campi a 16 px sul telefono); tabelle larghe
+  scorrevoli invece di allargare la pagina.
+
 ## 1.17.0 — 17/12/2026 · Spunti di oggi (gratuiti, senza AI)
 
 - In **Home** e in **Opportunità** il riquadro **"Spunti di oggi"**: regole fisse sui tuoi dati, ognuna con la sua fonte e

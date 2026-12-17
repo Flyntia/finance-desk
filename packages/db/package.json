@@ -23,7 +23,9 @@
     "listino:aggiorna": "node --experimental-strip-types src/update-listino.ts",
     "consulente:profilo": "node --experimental-strip-types src/set-profile.ts",
     "consulente:invita": "node --experimental-strip-types src/invite.ts",
-    "radar:rebaseline": "node --experimental-strip-types src/rebaseline.ts"
+    "radar:rebaseline": "node --experimental-strip-types src/rebaseline.ts",
+    "sync:giornaliero": "node --experimental-strip-types src/daily-sync.ts",
+    "cloud:copia": "node --experimental-strip-types src/copy-to-cloud.ts"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",

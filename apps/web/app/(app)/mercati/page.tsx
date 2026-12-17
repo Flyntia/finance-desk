@@ -29,7 +29,7 @@ export const dynamic = "force-dynamic";
 
 export default async function MercatiPage() {
   await requireIdentity();
-  const { values: v, loading } = marketSnapshot();
+  const { values: v, loading } = await marketSnapshot();
   const get = (id: SeriesId) => v[id];
   const spread = v.btp10 && v.bund10 ? spreadBps(v.btp10.last.value, v.bund10.last.value).value : null;
   return (

@@ -2,7 +2,7 @@ import type { SqlClient } from "./index.ts";
 
 /** A rule-based prompt for the advisor: never a product recommendation, never sent to clients. */
 export interface Insight {
-  rule: "kid_changed" | "maturity" | "appointment" | "no_contact" | "overdue" | "cash";
+  rule: "kid_changed" | "maturity" | "appointment" | "no_contact" | "overdue" | "cash" | "sync_stalled";
   title: string; detail: string; source: string; href: string; count: number;
 }
 
@@ -14,9 +14,17 @@ const LATEST = `SELECT DISTINCT ON (p.client_id) p.id, p.client_id, p.as_of FROM
  * Fixed rules over the advisor's own data (RLS: only clients the user can see). `ecbRate` is the ECB deposit rate in %,
  * when known, to put idle cash in context. `now` is injectable for tests.
  */
-export async function advisorInsights(d: SqlClient, opts: { ecbRate?: number | null; now?: Date } = {}): Promise<Insight[]> {
+export async function advisorInsights(d: SqlClient, opts: { ecbRate?: number | null; now?: Date; lastSyncAt?: string | null } = {}): Promise<Insight[]> {
   const now = (opts.now ?? new Date()).toISOString();
   const out: Insight[] = [];
+
+  // 0. Online: the daily automatic update has not run for 3 days (data may be stale).
+  if (opts.lastSyncAt !== undefined && (!opts.lastSyncAt || Date.parse(now) - Date.parse(opts.lastSyncAt) > 3 * 86400_000)) out.push({
+    rule: "sync_stalled", count: 1, href: "/novita",
+    title: opts.lastSyncAt ? `Aggiornamento automatico fermo dal ${fmtDate(opts.lastSyncAt)}` : "Aggiornamento automatico non ancora eseguito",
+    detail: "Novità, KID, listino e mercati potrebbero non essere aggiornati. Avvisa chi gestisce l'app (il titolare tramite Claude).",
+    source: "Stato dell'aggiornamento giornaliero",
+  });
 
   // 1. Official documents changed in the last 30 days for products held by the user's clients.
   const kid = (await d.query<{ title: string; changed: string; clients: number }>(
