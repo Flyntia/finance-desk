@@ -10,6 +10,9 @@ describe("docKind", () => {
     expect(docKind("PAC_note_personali.pdf")).toMatchObject({ kind: "Appunti personali", official: false });
     expect(docKind("Manuale operativo_CONTI CORRENTI.pdf").kind).toBe("Manuale operativo");
     expect(docKind("qualcosa.pdf").kind).toBe("Documento di prodotto");
+    expect(docKind("DIP_Vita_BGLifeCare_04072025_pdf.pdf").kind).toMatch(/^DIP/);
+    expect(docKind("BGPrevidAttivaPremium_Condizioni_31102026.pdf").kind).toBe("Condizioni di assicurazione");
+    expect(docKind("BGPrevidenzaAttivaPremium_Nota_Informativa_Scheda_I_Costi_31102026.pdf").kind).toBe("Scheda dei costi");
     // The first page wins over the name: product decks called "KID" are not KIDs.
     expect(docKind("BG CUSTODY COMBO KID.pdf", "Testo elaborato con BG Vita\nSpecifiche di prodotto\nProdotto: X").kind).toBe("Specifiche di prodotto");
     expect(docKind("bg oltre kid copy.pdf", "Pagina 1 di 3\nDocumento contenente le\ninformazioni chiave").kind).toMatch(/^KID/);

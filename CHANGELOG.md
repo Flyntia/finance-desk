@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.9.0 — 17/12/2026
+
+- **KID ufficiali trovati da soli**: l'app legge una volta al giorno le pagine pubbliche dei prodotti BG Vita (robots.txt
+  rispettato, una richiesta ogni 1,5 secondi, nessun accesso riservato), trova il KID ufficiale e gli altri documenti
+  ufficiali (DIP, condizioni di assicurazione, scheda costi, regolamento; mai i moduli), li scarica, li legge e li collega
+  al prodotto con lo stesso nome. I nomi che non corrispondono a un prodotto del catalogo vengono solo segnalati.
+  Prima prova: KID ufficiali di BG Stile Esclusivo, BG Stile Esclusivo Special, BG Custody Combo e BG Oltre, più 12 altri
+  documenti ufficiali. Comando per farlo subito: `npm run kid:find` (app ferma, lettore avviato).
+- **Il KID resta il documento di riferimento** del prodotto: condizioni e DIP aggiunti dopo non nascondono più i suoi dati.
+- **Polizze multiopzione**: rischio ("da 1 a 5 su 7") e periodo consigliato ("da 2 a 6 anni") registrati come intervallo,
+  non più ridotti a un solo numero.
+- Nuovi tipi di documento: DIP, Condizioni di assicurazione, Scheda dei costi.
+
 ## 1.8.0 — 15/12/2026
 
 - **Lettura dei KID migliorata** (lettore v2): riconosce le etichette spezzate su più righe, "livello N su 7", "Data del

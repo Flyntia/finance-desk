@@ -86,6 +86,16 @@ describe("ingestion flow", () => {
     expect(await withTenant(db, ownerB, (d) => productSheet(d, product))).toBeNull();
     expect(await withTenant(db, ownerB, (d) => getDocument(d, v1))).toBeNull();
   });
+  it("an official KID stays the current document when conditions or a DIP arrive after it", async () => {
+    const realKid = { ...kid("c", 4, 0, "2027-06-01"), is_kid: true, pages: [{ page: 1, text: "Documento contenente le informazioni chiave" }, { page: 2, text: "Pagina 2" }] };
+    const k = (await withTenant(db, analyst, (d) => ingestProductDocument(d, { productId: product, filename: "Documento_Informazioni_Chiave.pdf", storageKey: "a/3", extraction: realKid }))).documentId;
+    const cond = { ...kid("d", 4, 0, "2027-06-01"), is_kid: false, facts: [] };
+    const c = await withTenant(db, analyst, (d) => ingestProductDocument(d, { productId: product, filename: "Condizioni_Assicurazione.pdf", storageKey: "a/4", extraction: cond }));
+    expect(c.supersededId).toBe(v2); // goes behind the KID
+    const s = (await withTenant(db, advisor, (d) => productSheet(d, product), { readOnly: true }))!;
+    expect(s.current!.id).toBe(k);
+    expect(s.documents).toHaveLength(4);
+  });
 });
 
 describe("parseFactValue", async () => {

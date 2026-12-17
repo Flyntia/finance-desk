@@ -64,6 +64,12 @@ _FLAT_PATTERNS: list[tuple[str, str, str, re.Pattern[str]]] = [
     ("sri", "int", "1-7", re.compile(r"(?:livello|classe|indicatore[^.]{0,60}?)\D{0,40}?\b([1-7]) su 7\b", re.I)),
     ("recommended_holding_years", "num", "anni", re.compile(r"Periodo di detenzione raccomandato\s*:?\s*(\d{1,2}(?:[.,]\d)?)\s*anni", re.I)),
 ]
+# Multi-option products state a range ("dal livello 1 al livello 5 su 7", "da 2 anni a 6 anni"): kept as a range,
+# never reduced to one of its ends.
+_FLAT_RANGES: list[tuple[str, str, re.Pattern[str]]] = [
+    ("sri", "1-7", re.compile(r"dal livello ([1-7]) al livello ([1-7]) su 7", re.I)),
+    ("recommended_holding_years", "anni", re.compile(r"Periodo di detenzione raccomandato\s*:?\s*da (\d{1,2}) anni a (\d{1,2}) anni", re.I)),
+]
 # Cost rows of the "Composizione dei costi" table, in their usual order. A row runs until the next label.
 _COST_LABELS: list[tuple[str | None, str]] = [
     ("entry_costs_pct", r"Costi di ingresso"),
@@ -172,7 +178,15 @@ def extract_facts(pages: list[str]) -> list[Fact]:
             seen.add(key)
 
     flat = _Flat(pages)
+    for key, unit, rx in _FLAT_RANGES:
+        m = rx.search(flat.text)
+        if m:
+            lo, hi = m.group(1), m.group(2)
+            facts.append(Fact(key, int(lo) if lo == hi else f"{lo} – {hi}", unit, flat.page(m.start(1)), flat.snippet(m.start(), m.end())))
+    done = {f.key for f in facts}
     for key, kind, unit, rx in _FLAT_PATTERNS:
+        if key in done:
+            continue
         m = rx.search(flat.text)
         if m:
             value = int(m.group(1)) if kind == "int" else _num(m.group(1))

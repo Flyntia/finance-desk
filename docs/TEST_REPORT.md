@@ -281,6 +281,19 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.9.0 — 17/12/2026 · KID ufficiali automatici
+- `packages/db` 158 test passati (nuovi: `kid-finder.test.ts` con sito finto, robots.txt, nomi simili non collegati,
+  seconda azienda isolata; `ingest.test.ts`: il KID resta corrente quando arrivano le condizioni; `doctype.test.ts`: DIP,
+  condizioni, scheda costi). engine 69, assistant 10, reports 10, worker Python 15 (nuovo: intervalli SRI e periodo).
+  Lint e typecheck senza errori.
+- Prova sul sito vero bgvita.it: 9 pagine prodotto lette, 5 KID e 15 altri documenti trovati, 17 collegati, 2 nomi senza
+  prodotto in catalogo (BG Custody Futuro Plus 2024, BG Previdenza Attiva chiuso a nuove adesioni). Le condizioni di BG
+  Stile Esclusivo non sono state lette (oltre il limite di pagine del lettore).
+- Controllo a mano del KID di BG Stile Esclusivo contro il PDF: nome, compagnia, data, rischio 1–5 su 7, periodo 2–6 anni,
+  costi di ingresso e uscita 0, correnti 1,88–7,15%, transazione 0,00–0,48%, performance 0,00–1,80%: tutti corrispondono.
+- Non verificato nel browser: la pagina prodotto richiede il tuo accesso con passkey. Verificato invece il riassunto della
+  scheda direttamente sui dati.
+
 ## 1.8.0 — 15/12/2026 · Lettura dei KID
 
 - Worker Python: 14 test (nuovi: KID assicurativo multiopzione con etichette su più righe e intervalli di costo; file

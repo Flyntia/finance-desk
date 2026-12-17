@@ -1,3 +1,5 @@
+import { docKind } from "./doctype.ts";
+const KID_KIND = docKind("kid.pdf").kind;
 import type { SqlClient } from "./index.ts";
 
 /** Everything below runs inside withTenant(): RLS scopes it to the caller's organization and role. */
@@ -14,6 +16,8 @@ export interface ExtractedFact {
 }
 
 export interface ExtractionResult {
+  /** Whether the worker recognised a KID (absent in older workers: the file name and first page decide). */
+  is_kid?: boolean;
   sha256: string;
   size: number;
   page_count: number;
@@ -67,7 +71,18 @@ export async function ingestProductDocument(
   const existing = await d.query<{ id: string }>("SELECT id FROM documents WHERE sha256 = $1 AND client_id IS NULL", [x.sha256]);
   if (existing.rows[0]) return { documentId: existing.rows[0].id, duplicate: true, supersededId: null };
 
-  const current = await currentDocumentId(d, input.productId);
+  let current = await currentDocumentId(d, input.productId);
+  // The KID stays the product's reference document: another kind of document (conditions, DIP, …) added later goes
+  // just behind it in the chain instead of hiding its facts.
+  let keepHead: string | null = null;
+  const isKid = x.is_kid ?? docKind(input.filename, x.pages[0]?.text).kind === KID_KIND;
+  if (current && !isKid) {
+    const head = (await d.query<{ original_filename: string; supersedes_document_id: string | null; first: string | null }>(
+      `SELECT original_filename, supersedes_document_id,
+              (SELECT extracted_content FROM document_extractions e WHERE e.document_id = doc.id ORDER BY page_number LIMIT 1) AS first
+         FROM documents doc WHERE id = $1`, [current])).rows[0];
+    if (head && docKind(head.original_filename, head.first).kind === KID_KIND) { keepHead = current; current = head.supersedes_document_id; }
+  }
   const dateFact = x.facts.find((f) => f.key === "document_date");
   const doc = await d.query<{ id: string }>(
     `INSERT INTO documents (organization_id, product_id, document_type, original_filename, storage_key, sha256, mime_type,
@@ -79,6 +94,7 @@ export async function ingestProductDocument(
      typeof dateFact?.value === "string" ? dateFact.value : null, current],
   );
   const documentId = doc.rows[0]!.id;
+  if (keepHead) await d.query("UPDATE documents SET supersedes_document_id = $2 WHERE id = $1", [keepHead, documentId]);
   for (const p of x.pages) {
     await d.query(
       `INSERT INTO document_extractions (organization_id, document_id, page_number, extracted_content, extraction_method)

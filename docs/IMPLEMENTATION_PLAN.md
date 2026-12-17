@@ -150,7 +150,7 @@ In ordine di valore per il consulente, una fase alla volta:
 1. **Stabilizzazione**: passkey provata, AI provata con chiave reale, test end-to-end nel browser (Playwright), documenti allineati.
 2. **Radar prodotti** (fatto in 1.6.0): per ogni fonte ufficiale pubblica, rilevare documenti nuovi o cambiati (hash), mostrare cosa è cambiato
    e tenere lo storico; nessuna sovrascrittura silenziosa, dati nuovi "da verificare".
-3. **Scheda prodotto completa** (fatto in 1.7.0; lettura KID migliorata in 1.8.0, mancano i KID ufficiali dei prodotti): ISIN, costi, rischio, orizzonte, minimi con fonte e pagina; confronto tra prodotti.
+3. **Scheda prodotto completa** (fatto in 1.7.0; lettura KID migliorata in 1.8.0; KID ufficiali BG Vita trovati da soli in 1.9.0): ISIN, costi, rischio, orizzonte, minimi con fonte e pagina; confronto tra prodotti.
 4. **AI con citazioni**: risposte che distinguono dati ufficiali, calcoli, ipotesi e testo dell'AI, sempre con fonte.
 5. **Facilità d'uso**: PWA installabile sul telefono, dettatura vocale nella chat, tour iniziale di 2 minuti.
 Limiti che restano: solo fonti pubbliche o autorizzate, nessuna valutazione di adeguatezza (resta nei sistemi della banca).

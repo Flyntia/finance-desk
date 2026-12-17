@@ -171,3 +171,11 @@ La scheda e il confronto a schermo uniscono archivio interno e documenti ufficia
 provenienza: verificato, da verificare (lettura automatica, con documento e pagina) o archivio interno (non verificato,
 con il titolo della fonte quando c'è). I dati da verificare non sono presentati come certi. I PDF per il cliente
 continuano a usare solo dati verificati sui documenti ufficiali: l'archivio interno non compare mai nei documenti per i clienti.
+
+## D-31 Ricerca automatica dei KID ufficiali — DECISA il 17/12/2026 (richiesta del titolare "potenziamolo")
+L'app cerca i KID sulle pagine pubbliche degli emittenti elencate in `KID_SITES` (oggi BG Vita): solo pagine pubbliche,
+robots.txt rispettato, user agent dichiarato, una richiesta ogni 1,5 s, al massimo una ricerca al giorno, nessun login né
+modulo. Un documento è collegato a un prodotto solo se il nome della pagina coincide col nome nel catalogo (un nome simile
+non basta). I dati letti restano "da verificare". Il KID vero (riconosciuto dal contenuto) è sempre il documento corrente
+del prodotto; gli altri documenti ufficiali gli stanno dietro. Le vecchie fonti non vengono cancellate: la loro storia resta
+nel Radar. Il sito di LUX IM oggi ha un certificato non valido: non viene letto finché non è sistemato.

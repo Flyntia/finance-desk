@@ -130,3 +130,12 @@ def test_brochure_named_kid_gives_no_facts():
     assert extract_facts(deck) == []
     body = post(make_pdf([deck[0].split("\n"), deck[1].split("\n")])).json()
     assert body["is_kid"] is False and body["facts"] == []
+
+
+def test_ranges_for_multi_option_products():
+    pages = ["Documento contenente le informazioni chiave\nNome del prodotto: Polizza Demo Percorsi\n"
+             "Abbiamo classificato questo prodotto dal livello 1 al livello 5 su 7, che corrisponde alla classe di rischio da più bassa a medio-alta.",
+             "Per quanto tempo devo detenerlo?\nPeriodo di detenzione raccomandato: da 2 anni a 6 anni\nPeriodo di detenzione minimo richiesto: 1 anno"]
+    facts = {f.key: f.value for f in extract_facts(pages)}
+    assert facts["sri"] == "1 – 5"  # not 5: the level depends on the option chosen
+    assert facts["recommended_holding_years"] == "2 – 6"

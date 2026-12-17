@@ -1,6 +1,6 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { checkSource, dueSources, ingestProductDocument, recordCheck, seedSourceWatch, withTenant } from "@finance-desk/db";
+import { checkSource, dueSources, findOfficialKids, ingestProductDocument, recordCheck, registerOfficialKids, seedSourceWatch, withTenant, type FoundKid } from "@finance-desk/db";
 import { withDb } from "./db";
 import { saveFile, storageKeyFor } from "./storage";
 import { extractPdf } from "./worker";
@@ -11,7 +11,17 @@ export async function runSourceSync(): Promise<void> {
     `SELECT DISTINCT ON (m.organization_id) m.organization_id, m.user_id FROM memberships m JOIN users u ON u.id = m.user_id
       WHERE m.role = 'owner' AND u.is_active AND EXISTS (SELECT 1 FROM legacy_knowledge l WHERE l.organization_id = m.organization_id AND l.kind = 'source')
       ORDER BY m.organization_id, u.created_at`));
+  // Official KIDs published by the issuers: searched at most once a day, then handled like any other official source.
+  const g = globalThis as unknown as { __fdKidSearch?: number };
+  let kids: FoundKid[] = [];
+  if (!g.__fdKidSearch || Date.now() - g.__fdKidSearch > 20 * 60 * 60 * 1000) {
+    g.__fdKidSearch = Date.now();
+    const r = await findOfficialKids({ fetch }); // network outside the database queue
+    kids = r.found;
+    if (r.errors.length) console.warn("[ricerca KID]", r.errors.join("; "));
+  }
   for (const o of orgs.rows) {
+    if (kids.length) await withDb((db) => registerOfficialKids(db, o.organization_id, kids));
     const who = { userId: o.user_id, organizationId: o.organization_id, role: "owner" as const };
     const ingestPdf = async (productId: string, filename: string, bytes: Uint8Array) => {
       const extraction = await extractPdf(bytes);

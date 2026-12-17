@@ -22,7 +22,11 @@ const RENAME: Record<string, [string, string]> = {
   "Plateau Royal": ["Plateau Royal", "Altri prodotti BG"], "Manuale Operativo Conti Correnti": ["Manuale operativo conti correnti", "Conti e pagamenti"],
 };
 // Official documents first by kind: a KID beats other official papers; personal notes never become current.
-const RANK = `CASE WHEN original_filename ~* '(note|appunti|termini)' THEN 0 WHEN original_filename ~* 'kid' THEN 2 ELSE 1 END`;
+// Order of each product's chain, last = current: a document that really is a KID (its first pages say so) wins.
+const RANK = `CASE WHEN original_filename ~* '(note|appunti|termini)' THEN 0
+  WHEN EXISTS (SELECT 1 FROM document_extractions e WHERE e.document_id = documents.id AND e.page_number <= 2
+               AND e.extracted_content ILIKE '%documento contenente le informazioni chiave%') THEN 3
+  WHEN original_filename ~* 'kid' THEN 2 ELSE 1 END`;
 
 const db = new PGlite(resolve(DATA_DIR, "pglite"));
 const org = (await db.query<{ o: string }>("SELECT m.organization_id AS o FROM memberships m JOIN users u ON u.id = m.user_id WHERE m.role = 'owner' AND u.auth_subject IS NOT NULL ORDER BY m.organization_id LIMIT 1")).rows[0]?.o;
