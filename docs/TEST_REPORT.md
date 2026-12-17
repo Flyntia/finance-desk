@@ -281,6 +281,14 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.11.0 — 17/12/2026 · Prodotti e KID online
+- `packages/db` 163 test (nuovo: appunti nascosti e link al file ufficiale), `packages/engine` 73 (nuovo `examples.test.ts`,
+  valori calcolati a mano: 10.000 € × 1,04% = 104 €/anno, 520 € in 5 anni; 1,88–7,15% su 6 anni = 1.128–4.290 €).
+  Lint e typecheck senza errori.
+- Sezioni chiuse provate sull'app avviata: /academy, /team, /studio, /assistente rimandano alla home (307); un invio di
+  modulo a /team riceve 404.
+- Non visto nel browser: le pagine interne richiedono il tuo accesso con passkey.
+
 ## 1.10.1 — 17/12/2026 · Stampa: solo l'articolo
 - `packages/db` 162 test passati (nuovo `article.test.ts`: pagina di giornale finta; la data del giorno e la colonna
   laterale non contano come cambiamento, una frase nuova nell'articolo sì; nuovo punto di partenza senza falsi cambiamenti).

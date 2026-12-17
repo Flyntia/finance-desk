@@ -96,6 +96,16 @@ describe("ingestion flow", () => {
     expect(s.current!.id).toBe(k);
     expect(s.documents).toHaveLength(4);
   });
+  it("personal notes are hidden; a document downloaded from an official page links to it", async () => {
+    const notes = { ...kid("e", 4, 0, "2027-06-01"), is_kid: false, facts: [] };
+    const n = (await withTenant(db, analyst, (d) => ingestProductDocument(d, { productId: product, filename: "Appunti personali prodotto.pdf", storageKey: "a/5", extraction: notes }))).documentId;
+    await db.query(`INSERT INTO source_watch (organization_id, url, title, official, product_ids, last_hash) VALUES ($1, 'https://emittente.example/kid.pdf', 'KID', TRUE, $2, $3)`,
+      [ORG_A, [product], "c".repeat(64)]);
+    const s = (await withTenant(db, advisor, (d) => productSheet(d, product), { readOnly: true }))!;
+    expect(s.documents.map((x) => x.id)).not.toContain(n);
+    expect(s.documents.find((x) => x.official_url)?.official_url).toBe("https://emittente.example/kid.pdf");
+    expect(await withTenant(db, advisor, (d) => getDocument(d, n), { readOnly: true })).toBeNull();
+  });
 });
 
 describe("parseFactValue", async () => {

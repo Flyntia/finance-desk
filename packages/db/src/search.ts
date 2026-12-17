@@ -85,7 +85,7 @@ export async function searchAll(d: SqlClient, q: string, limit = 30): Promise<Se
   const pages = await d.query<{ document_id: string; page_number: number; extracted_content: string; filename: string; product: string | null }>(
     `SELECT e.document_id, e.page_number, e.extracted_content, doc.original_filename AS filename, p.name AS product
        FROM document_extractions e JOIN documents doc ON doc.id = e.document_id LEFT JOIN products p ON p.id = doc.product_id
-      WHERE doc.client_id IS NULL AND lower(e.extracted_content) ILIKE ANY($1) LIMIT 400`, [pats]);
+      WHERE doc.client_id IS NULL AND doc.original_filename !~* '(note[_ ]?personali|appunti|note pratiche)' AND lower(e.extracted_content) ILIKE ANY($1) LIMIT 400`, [pats]);
   const bestPerDoc = new Map<string, SearchHit>();
   for (const r of pages.rows) {
     const s = scoreText(r.extracted_content, toks);
@@ -110,7 +110,7 @@ export interface ProductCard { id: string; name: string; category: string; issue
 export async function productCards(d: SqlClient): Promise<ProductCard[]> {
   const r = await d.query<{ id: string; name: string; category: string; issuer: string | null; tag: string | null; serve: string | null; documents: number }>(
     `SELECT p.id, p.name, p.category, p.issuer, l.content->>'tag' AS tag, l.content->>'serve' AS serve,
-            (SELECT count(*) FROM documents doc WHERE doc.product_id = p.id AND doc.client_id IS NULL)::int AS documents
+            (SELECT count(*) FROM documents doc WHERE doc.product_id = p.id AND doc.client_id IS NULL AND doc.original_filename !~* '(note[_ ]?personali|appunti|note pratiche)')::int AS documents
        FROM products p LEFT JOIN legacy_knowledge l ON l.product_id = p.id AND l.kind = 'product'
       WHERE p.organization_id = app_current_org_id() ORDER BY p.category, p.name`);
   return r.rows;

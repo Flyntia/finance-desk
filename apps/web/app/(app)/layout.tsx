@@ -17,12 +17,10 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       return { name: u.rows[0]?.display_name ?? "", org: o.rows[0]?.name ?? "" };
     }, { readOnly: true }),
   );
-  const admin = id.role === "owner" || id.role === "admin";
   const links = mode === "semplice"
-    ? [["/", "Cerca"], ["/pianifica", "Pianifica con l'AI"], ["/prodotti", "Prodotti"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Agenda"], ["/novita", "Novità"]]
-    : [["/", "Home"], ["/pianifica", "Pianifica (AI)"], ["/prodotti", "Prodotti"], ["/simulatori", "Simulatori"], ["/conoscenze", "Conoscenze"], ["/novita", "Novità"], ["/clienti", "Clienti"], ["/calendario", "Calendario"],
-       ["/consulenze", "Consulenze"], ["/opportunita", "Opportunità"], ["/academy", "Academy"], ["/modelli", "Messaggi"], ["/assistente", "Assistente"],
-       ...(admin ? [["/team", "Team"], ["/studio", "Studio"]] : [])];
+    ? [["/", "Cerca"], ["/prodotti", "Prodotti"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Agenda"], ["/pianifica", "Pianifica con l'AI"]]
+    : [["/", "Home"], ["/prodotti", "Prodotti"], ["/novita", "Novità"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Calendario"],
+       ["/opportunita", "Opportunità"], ["/modelli", "Messaggi"], ["/pianifica", "Pianifica (AI)"]];
   return (
     <div className={`shell mode-${mode}`}>
       <header className="topbar">

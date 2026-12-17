@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.11.0 — 17/12/2026 · Fase 1 del piano 2.x: prodotti e KID online
+
+- **Menu essenziale**: Home, Prodotti, Novità, Simulatori, Clienti, Calendario, Opportunità, Messaggi, Pianifica (AI).
+  Tolte Academy, Assistente (doppione di Pianifica), Team e Studio; Conoscenze resta raggiungibile solo dalla ricerca;
+  tolto il link "Consulenze" che portava a una pagina vuota (le consulenze restano nella scheda cliente).
+- **Modifiche solo tramite Claude**: oltre al catalogo (già bloccato), anche team e impostazioni sono chiusi: le pagine
+  rimandano alla home e i loro moduli vengono rifiutati dal server.
+- **Appunti personali nascosti** ovunque: schede prodotto, conteggi, ricerca, assistente AI. I file restano in archivio
+  (nulla è stato cancellato).
+- **"Apri il file ufficiale ↗"** su ogni documento scaricato da una pagina ufficiale (KID, DIP, condizioni…), sia nella
+  scheda prodotto sia nella pagina del documento. Nella scheda la data "in vigore dal" prende il posto del nome del file.
+- **Esempio pratico** in ogni scheda: un caso tipico per categoria e, se c'è il KID, quanto pesano i costi annui su
+  10.000 € nel periodo consigliato (calcolo nel motore, con test).
+
 ## 1.10.2 — 17/12/2026
 
 - Completato il nuovo aspetto: tolti gli ultimi colori blu del vecchio stile (chat di "Pianifica", riquadri, etichette,

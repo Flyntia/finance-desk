@@ -93,7 +93,8 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
                 <li key={doc.id} className={k.official ? "" : "personal"}>
                   <Link href={`/documenti/${doc.id}`}><b>{k.kind}</b></Link>
                   <p>{k.purpose}</p>
-                  <small className="muted">{doc.original_filename}{doc.document_date ? ` · ${fmtDate(doc.document_date)}` : ""}{doc.id === s.current?.id ? " · documento di riferimento" : ""}</small>
+                  <small className="muted">{doc.document_date ? `In vigore dal ${fmtDate(doc.document_date)}` : doc.original_filename}{doc.id === s.current?.id ? " · documento di riferimento" : ""}</small>
+                  {doc.official_url ? <p><a className="official" href={doc.official_url} target="_blank" rel="noreferrer noopener">Apri il file ufficiale ↗</a></p> : null}
                 </li>
               );
             })}

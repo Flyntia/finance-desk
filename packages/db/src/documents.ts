@@ -177,13 +177,14 @@ export async function getDocument(d: SqlClient, documentId: string) {
   const doc = await d.query<{
     id: string; product_id: string; product_name: string; original_filename: string; sha256: string; file_size_bytes: number;
     page_count: number | null; document_date: string | null; created_at: string; supersedes_document_id: string | null; uploader: string | null;
-    superseded_by: string | null;
+    superseded_by: string | null; official_url: string | null;
   }>(
     `SELECT doc.id, doc.product_id, p.name AS product_name, doc.original_filename, doc.sha256, doc.file_size_bytes, doc.page_count,
             doc.document_date::text, doc.created_at::text, doc.supersedes_document_id, u.display_name AS uploader,
             (SELECT n.id FROM documents n WHERE n.supersedes_document_id = doc.id LIMIT 1) AS superseded_by
+       , (SELECT w.url FROM source_watch w WHERE w.organization_id = doc.organization_id AND (w.last_hash = doc.sha256 OR EXISTS (SELECT 1 FROM source_versions v WHERE v.watch_id = w.id AND v.hash = doc.sha256)) ORDER BY w.url LIMIT 1) AS official_url
        FROM documents doc JOIN products p ON p.id = doc.product_id LEFT JOIN users u ON u.id = doc.uploaded_by
-      WHERE doc.id = $1 AND doc.client_id IS NULL`,
+      WHERE doc.id = $1 AND doc.client_id IS NULL AND doc.original_filename !~* '(note[_ ]?personali|appunti|note pratiche)'`,
     [documentId],
   );
   const meta = doc.rows[0];
@@ -208,7 +209,7 @@ export interface ProductListItem { id: string; name: string; issuer: string | nu
 export async function listProducts(d: SqlClient): Promise<ProductListItem[]> {
   return (await d.query<ProductListItem>(
     `SELECT p.id, p.name, p.issuer,
-            (SELECT count(*)::int FROM documents doc WHERE doc.product_id = p.id AND doc.client_id IS NULL) AS documents,
+            (SELECT count(*)::int FROM documents doc WHERE doc.product_id = p.id AND doc.client_id IS NULL AND doc.original_filename !~* '(note[_ ]?personali|appunti|note pratiche)') AS documents,
             (SELECT count(*)::int FROM product_facts f WHERE f.product_id = p.id AND f.verified_status IN ('machine_extracted','unverified')) AS "toReview",
             (SELECT count(*)::int FROM product_facts f WHERE f.product_id = p.id AND f.verified_status = 'human_verified') AS verified
        FROM products p WHERE p.organization_id = app_current_org_id() ORDER BY p.name`,
@@ -223,11 +224,11 @@ export async function productSheet(d: SqlClient, productId: string) {
   const p = (await d.query<{ id: string; name: string; issuer: string | null; category: string }>(
     "SELECT id, name, issuer, category FROM products WHERE id = $1", [productId])).rows[0];
   if (!p) return null;
-  const docs = (await d.query<{ id: string; original_filename: string; document_date: string | null; created_at: string; supersedes_document_id: string | null; first_page: string | null }>(
-    `SELECT id, original_filename, document_date::text, created_at::text, supersedes_document_id,
+  const docs = (await d.query<{ id: string; original_filename: string; document_date: string | null; created_at: string; supersedes_document_id: string | null; first_page: string | null; official_url: string | null }>(
+    `SELECT id, original_filename, document_date::text, created_at::text, supersedes_document_id, (SELECT w.url FROM source_watch w WHERE w.organization_id = documents.organization_id AND (w.last_hash = documents.sha256 OR EXISTS (SELECT 1 FROM source_versions v WHERE v.watch_id = w.id AND v.hash = documents.sha256)) ORDER BY w.url LIMIT 1) AS official_url,
             (SELECT left(e.extracted_content, 1500) FROM document_extractions e WHERE e.document_id = documents.id ORDER BY e.page_number LIMIT 1) AS first_page
        FROM documents
-      WHERE product_id = $1 AND client_id IS NULL ORDER BY created_at DESC, id DESC`, [productId])).rows;
+      WHERE product_id = $1 AND client_id IS NULL AND original_filename !~* '(note[_ ]?personali|appunti|note pratiche)' ORDER BY created_at DESC, id DESC`, [productId])).rows;
   const currentId = await currentDocumentId(d, productId);
   const all = currentId ? (await d.query<RawFact>(`${FACT_SELECT} WHERE f.source_document_id = $1`, [currentId])).rows.map(mapFact).sort(byKey) : [];
   const current = docs.find((x) => x.id === currentId) ?? null;

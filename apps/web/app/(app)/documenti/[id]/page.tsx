@@ -25,6 +25,7 @@ export default async function DocumentPage({ params, searchParams }: { params: P
         <h1>{kind.kind}</h1>
         <p><b>A cosa serve:</b> {kind.purpose}</p>
         <p><small>{doc.original_filename} · {doc.page_count} pagine</small></p>
+        {doc.official_url ? <p><a className="cta" href={doc.official_url} target="_blank" rel="noreferrer noopener">Apri il file ufficiale ↗</a></p> : null}
         <p>
           <a href={`/documenti/${doc.id}/file`} target="_blank" rel="noopener">Apri il PDF originale</a>
           {doc.supersedes_document_id ? <> · <Link href={`/documenti/confronto?da=${doc.supersedes_document_id}&a=${doc.id}`}>confronta con la versione precedente</Link></> : null}

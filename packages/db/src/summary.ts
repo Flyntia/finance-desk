@@ -42,7 +42,7 @@ export async function productSummaries(d: SqlClient, ids: string[]): Promise<Pro
         AND NOT EXISTS (SELECT 1 FROM documents n WHERE n.supersedes_document_id = doc.id)
       ORDER BY (f.verified_status = 'human_verified') DESC, doc.created_at DESC`, [ids])).rows;
   const docCount = new Map((await d.query<{ product_id: string; n: number }>(
-    "SELECT product_id, count(*)::int AS n FROM documents WHERE product_id = ANY($1::uuid[]) AND client_id IS NULL GROUP BY 1", [ids])).rows.map((r) => [r.product_id, r.n]));
+    "SELECT product_id, count(*)::int AS n FROM documents WHERE product_id = ANY($1::uuid[]) AND client_id IS NULL AND original_filename !~* '(note[_ ]?personali|appunti|note pratiche)' GROUP BY 1", [ids])).rows.map((r) => [r.product_id, r.n]));
 
   const out = ids.map((id) => products.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p).map((p): ProductSummary => {
     const c = archive.find((a) => a.product_id === p.id)?.content ?? {};

@@ -138,3 +138,5 @@ input,select,textarea,.form input,.bigsearch input,.filters input,.inline input,
 .user{flex:none;gap:10px}.user span{white-space:nowrap}.topbar .ghost{white-space:nowrap;font-size:14px;padding:8px 12px}
 .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.nav a{white-space:nowrap;padding:16px 10px;font-size:15px}
 @media(max-width:1100px){.user span{display:none}}
+a.official{font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding-bottom:1px}a.official:hover{color:var(--red-dark)}
+.example{background:var(--soft);border-left:4px solid var(--red);padding:16px 18px;margin-top:18px}.example h3{margin:0 0 8px;font-size:17px}.example p{margin:0 0 6px}

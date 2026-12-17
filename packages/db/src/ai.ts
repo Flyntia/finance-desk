@@ -55,7 +55,7 @@ export async function assistantSources(d: SqlClient): Promise<SourceDoc[]> {
   const docs = await d.query<{ id: string; product_id: string; name: string; original_filename: string; document_date: string | null }>(
     `SELECT doc.id, p.id AS product_id, p.name, doc.original_filename, doc.document_date::text
        FROM documents doc JOIN products p ON p.id = doc.product_id
-      WHERE doc.organization_id = app_current_org_id() AND doc.client_id IS NULL
+      WHERE doc.organization_id = app_current_org_id() AND doc.client_id IS NULL AND doc.original_filename !~* '(note[_ ]?personali|appunti|note pratiche)'
         AND NOT EXISTS (SELECT 1 FROM documents n WHERE n.supersedes_document_id = doc.id)
       ORDER BY p.name`);
   const out: SourceDoc[] = [];

@@ -154,3 +154,22 @@ In ordine di valore per il consulente, una fase alla volta:
 4. **AI con citazioni**: risposte che distinguono dati ufficiali, calcoli, ipotesi e testo dell'AI, sempre con fonte.
 5. **Facilità d'uso**: PWA installabile sul telefono, dettatura vocale nella chat, tour iniziale di 2 minuti.
 Limiti che restano: solo fonti pubbliche o autorizzate, nessuna valutazione di adeguatezza (resta nei sistemi della banca).
+
+## 9. Piano 2.x (richieste del titolare del 17/12/2026)
+Una fase alla volta, per contenere i costi. Scelte del titolare: AI "intelligente su qualsiasi dispositivo", accesso
+ai colleghi solo su invito, quotazioni da fonti pubbliche più link, ordine delle fasi deciso da Claude.
+
+1. **Prodotti e KID online** (1.11): via gli appunti personali e le sezioni che non servono al consulente (Academy,
+   Assistente doppione, Team, Studio, Conoscenze dal menu); link al file ufficiale per ogni documento; esempio pratico dei
+   costi per ogni prodotto; modifiche solo tramite Claude (catalogo già bloccato, ora anche impostazioni e team).
+2. **Listino fondi** (1.12): i fondi collocati con i rendimenti annui degli ultimi 10 anni e la media, presi dai documenti
+   ufficiali (sezione "rendimenti passati"); mai da siti con termini che lo vietano.
+3. **Mercati** (1.13): tassi BCE e titoli di Stato (MEF/Banca d'Italia) da fonti pubbliche; indici, azioni ed ETF con
+   link alla pagina della quotazione e al sito Caffè della Finanza.
+4. **Aspetto professionale e report del consulente** (1.14): immagini con licenza libera, home in stile bancario; i PDF
+   con logo e dati del consulente collegato.
+5. **Colleghi su invito, chat e notifiche** (1.15): inviti fatti da Claude su richiesta del titolare; chat singola e di
+   gruppo con documenti; notifiche nel browser.
+6. **AI collegata al database su qualsiasi dispositivo** (1.16): serve pubblicare l'app online (Vercel + Supabase, da
+   approvare) e una chiave API Anthropic a pagamento del titolare; senza chiave l'app propone spunti con regole fisse,
+   gratis. L'AI non raccomanda prodotti né valuta l'adeguatezza: propone spunti al consulente, con le fonti.
