@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.10.0 — 17/12/2026
+
+- **Nuovo aspetto in stile sito Banca Generali Private**: intestazione nera, pagine bianche, rosso come colore d'accento,
+  titoli marcati, angoli squadrati, menu a testo senza icone. Nessun logo o carattere della banca: solo lo stile.
+- **Pagina delle novità riscritta in parole semplici**: niente più elenco di cifre, codici ISIN, orari al minuto o testo
+  barrato parola per parola. Mostra "In breve" (cifre aggiornate, piccole modifiche alla pagina) e, solo se ci sono, le
+  frasi nuove leggibili con "Testo nuovo" / "Al posto di". Menu, elenchi di fondi o società, codici e date del giorno
+  vengono solo contati. Date scritte per esteso ("17 dicembre 2026").
+- Tolto il pallino "N" degli strumenti di sviluppo che compariva sopra le pagine.
+
 ## 1.9.1 — 17/12/2026
 
 - **Due prodotti BG Vita aggiunti al catalogo**: BG Custody Futuro Plus 2024 e BG Previdenza Attiva (chiuso a nuove

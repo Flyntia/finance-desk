@@ -19,7 +19,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   );
   const admin = id.role === "owner" || id.role === "admin";
   const links = mode === "semplice"
-    ? [["/", "🔎 Cerca"], ["/pianifica", "💬 Pianifica con l'AI"], ["/prodotti", "📦 Prodotti"], ["/simulatori", "🧮 Simulatori"], ["/clienti", "👥 Clienti"], ["/calendario", "📅 Agenda"], ["/novita", "🔔 Novità"]]
+    ? [["/", "Cerca"], ["/pianifica", "Pianifica con l'AI"], ["/prodotti", "Prodotti"], ["/simulatori", "Simulatori"], ["/clienti", "Clienti"], ["/calendario", "Agenda"], ["/novita", "Novità"]]
     : [["/", "Home"], ["/pianifica", "Pianifica (AI)"], ["/prodotti", "Prodotti"], ["/simulatori", "Simulatori"], ["/conoscenze", "Conoscenze"], ["/novita", "Novità"], ["/clienti", "Clienti"], ["/calendario", "Calendario"],
        ["/consulenze", "Consulenze"], ["/opportunita", "Opportunità"], ["/academy", "Academy"], ["/modelli", "Messaggi"], ["/assistente", "Assistente"],
        ...(admin ? [["/team", "Team"], ["/studio", "Studio"]] : [])];

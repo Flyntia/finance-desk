@@ -281,6 +281,13 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.10.0 — 17/12/2026 · Nuovo aspetto e novità leggibili
+- `packages/db` 158 test passati, lint e typecheck senza errori.
+- Nuova lettura dei cambiamenti provata sui 10 cambiamenti reali più recenti: le schede FondiOnline/Morningstar di LUX IM
+  ora mostrano solo "cifre aggiornate" e "piccole modifiche", senza numeri né codici. Le pagine di stampa possono ancora
+  mostrare titoli di articoli correlati cambiati nella colonna laterale.
+- Aspetto controllato su una pagina di prova con contenuti finti (1280 px); le pagine vere richiedono il tuo accesso con passkey.
+
 ## 1.9.1 — 17/12/2026 · Nuovi prodotti BG Vita e costi di uscita
 - `packages/db` 158 test passati (nuovo caso: DIP che cita il KID). Worker Python 17 (nuovi: costi di uscita solo in caso
   di uscita anticipata; DIP non riconosciuto come KID). Lint e typecheck senza errori.

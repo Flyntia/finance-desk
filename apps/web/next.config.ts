@@ -13,6 +13,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["@finance-desk/db", "@finance-desk/engine", "@finance-desk/reports", "@finance-desk/assistant"],
   serverExternalPackages: ["@electric-sql/pglite", "pg"],
   poweredByHeader: false,
+  devIndicators: false, // no floating "N" badge over the pages
   // KID uploads: 10 MB file limit enforced in the action; a little headroom for the multipart envelope.
   experimental: { serverActions: { bodySizeLimit: "11mb" }, proxyClientMaxBodySize: "11mb" },
   async headers() {

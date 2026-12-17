@@ -91,3 +91,41 @@ del{background:#fde4e8;color:#a3122a;text-decoration:line-through;padding:0 3px;
 .compare td{vertical-align:top;min-width:180px}.compare ul{margin:0;padding-left:16px}
 .more summary{cursor:pointer;color:#1f3a8a;font-weight:600;margin-top:8px}
 @media(max-width:600px){.compare td,.compare th{min-width:160px}.compare td:first-child,.compare th:first-child{min-width:96px;max-width:110px;position:sticky;left:0;background:#fff;z-index:1;box-shadow:2px 0 4px #17265310}}
+/* ===== Tema 1.10: stile sobrio come il sito di Banca Generali Private (nero, bianco, rosso; angoli squadrati) ===== */
+:root{--ink:#000;--text:#343434;--line:#d8d8d8;--soft:#f6f6f6;--red:#c21b17;--red-dark:#9e1512}
+html,body{background:#fff;color:var(--ink);font-family:"Helvetica Neue",Helvetica,Arial,ui-sans-serif,system-ui,sans-serif}
+a{color:var(--red)}h1,h2,h3{color:var(--ink);font-weight:900;letter-spacing:-.01em}h2{font-size:24px}
+p{color:var(--text);line-height:1.55}
+.shell{max-width:1180px}
+.topbar{background:#000;border:0;margin:0 calc(50% - 50vw);padding:0 max(28px,calc(50vw - 562px));height:76px}
+.brand{color:#fff;text-decoration:none}.brand b{color:#fff;letter-spacing:.12em}.brand small{color:#bdbdbd}
+.mark{background:var(--red);border-radius:0;width:40px;height:40px}
+.user,.user span{color:#e6e6e6}.topbar .ghost{color:#fff;border:1px solid #fff;border-radius:0;background:transparent;padding:8px 14px}.topbar .ghost:hover{background:#fff;color:#000}
+.topsearch input{border-radius:0;border:0;background:#1f1f1f;color:#fff}
+.nav{margin:0 calc(50% - 50vw);padding:0 max(28px,calc(50vw - 562px));gap:4px;background:#fff;border-bottom:1px solid var(--line)}
+.nav a,.mode-semplice .nav a{border:0;border-radius:0;background:none;color:var(--ink);font-weight:700;padding:18px 12px;border-bottom:3px solid transparent}
+.nav a:hover{background:none;color:var(--red);border-bottom-color:var(--red)}
+.hero{border-radius:0;background:#000;box-shadow:none;padding:44px 40px}.hero.compact{padding:34px 40px}
+.eyebrow{color:var(--red);letter-spacing:.16em}.hero h1{color:#fff;font-weight:900}.hero p:not(.eyebrow){color:#d6d6d6}
+.card,.tile,.tableWrap,.filters,.fact,.kpi,.kpis>div,.cats a,.pcards a,.authCard,.waBox,.option{border-radius:0;box-shadow:none;border-color:var(--line)}
+.pcards a:hover,.cats a:hover{border-color:var(--red);box-shadow:none}.tag{color:var(--red)}
+.cats span,.chips a,.badge,.tileIcon{border-radius:0}.chips a{background:var(--soft);color:var(--ink)}.chips a.on,a.ghost.active{background:var(--red);color:#fff}
+.primary,.danger,.bigsearch .primary{background:var(--red);border-radius:0;font-weight:700;letter-spacing:.02em}.primary:hover{background:var(--red-dark)}
+.ghost{border-radius:0;border-color:var(--ink);color:var(--ink)}
+input,select,textarea,.form input,.bigsearch input,.filters input,.inline input,.grid3 input,.grid3 select,.row.wrap input,.row select{border-radius:0!important}
+.bigsearch input{border:2px solid var(--ink)}.search{border-radius:0}
+.tabs a[aria-current]{color:var(--ink);border-bottom-color:var(--red)}summary{color:var(--red)}.link{color:var(--red)}
+.authShell{background:#000}.form input:focus-visible,.primary:focus-visible,.ghost:focus-visible{outline-color:var(--red)}
+/* Pagine di dettaglio in stile editoriale */
+.page{max-width:860px;padding-top:28px}
+.crumb{font-size:13px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.08em;margin:0 0 18px}.crumb a{color:#6b6b6b;text-decoration:none}.crumb a:hover{color:var(--red)}
+.pageHead{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:8px}.pageHead h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0 0 14px}
+.lead{font-size:18px;margin:0 0 22px}.lead a{color:var(--ink);font-weight:700}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px}.cta:hover{background:var(--red-dark)}
+.block{padding:30px 0;border-bottom:1px solid var(--line)}.block h2{margin:0 0 14px}
+.bullets{margin:0;padding-left:20px;font-size:17px;line-height:1.6;color:var(--text)}
+.change{border-left:3px solid var(--red);padding:2px 0 2px 18px;margin:0 0 22px}.change p{margin:0 0 10px}
+.label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6b6b6b;margin:0 0 4px!important}
+.old{color:#8a8a8a!important;text-decoration:line-through;text-decoration-color:#c9c9c9}
+.pageFoot{padding:26px 0}
+@media(max-width:700px){.topbar{height:auto;padding:12px 16px;margin:0 -14px}.nav{margin:0 -14px;padding:0 8px;overflow-x:auto;flex-wrap:nowrap}.nav a{white-space:nowrap;padding:14px 10px}.hero,.hero.compact{padding:26px 20px}}

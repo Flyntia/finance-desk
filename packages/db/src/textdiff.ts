@@ -71,8 +71,14 @@ function trimEqual(parts: Op[], context: number): Op[] {
 }
 
 /** Decodes the HTML entities left in stored page text, for display only (stored text and hashes stay as they are). */
+const NAMED: Record<string, string> = { amp: "&", quot: '"', apos: "'", nbsp: " ", lt: "<", gt: ">", euro: "€", laquo: "«", raquo: "»",
+  rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", ndash: "–", mdash: "—", hellip: "…" };
 export function decodeEntities(s: string): string {
-  return s.replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
+  return s.replace(/&([A-Za-z]+);/g, (m, n: string) => {
+    if (NAMED[n]) return NAMED[n]!;
+    const acc = /^([AEIOUaeiou])(grave|acute)$/.exec(n);
+    return acc ? `${acc[1]}${acc[2] === "grave" ? "\u0300" : "\u0301"}`.normalize("NFC") : m;
+  }).replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)));
 }
 
