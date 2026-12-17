@@ -12,6 +12,9 @@ export async function register() {
     running = true;
     try { await runSourceSync(); } catch (e) { console.error("[sync fonti]", (e as Error).message); } finally { running = false; }
   };
+  // Market data (ECB) are read in the background at start, so the Mercati page has them ready.
+  const { refreshMarkets } = await import("./lib/markets");
+  setTimeout(() => void refreshMarkets(), 5_000);
   setTimeout(tick, 20_000);
   setInterval(tick, 6 * 60 * 60 * 1000);
 }

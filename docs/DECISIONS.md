@@ -190,3 +190,9 @@ nuovo testo come versione di partenza già vista. Le fonti ufficiali non cambian
 I rendimenti dei fondi si calcolano dal valore della quota pubblicato nelle relazioni annuali e semestrali della società di
 gestione, non da siti di terzi che vietano la copia dei dati. Conseguenza: lo storico parte dagli anni presenti nelle
 relazioni oggi online e cresce di un anno a ogni nuova relazione. Le classi a distribuzione sono escluse dal calcolo.
+
+## D-34 · Mercati: dati BCE, quotazioni solo con link (17/12/2026)
+Tassi, rendimenti dei titoli di Stato, cambi e inflazione vengono dalle statistiche pubbliche della BCE, il cui riutilizzo è
+consentito citando la fonte. Indici, azioni ed ETF restano collegamenti alle pagine di Borsa Italiana e TradingView, che vietano
+la copia automatica; un fornitore di quotazioni con licenza è a pagamento e va attivato dal titolare. Collegamenti al sito del
+titolare, Il Caffè della Finanza.

@@ -281,6 +281,15 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.13.0 — 17/12/2026 · Mercati
+- `packages/engine` 78 test (nuovo `markets.test.ts`: 4,497% − 3,293% = 120 punti; 10.000 € × 2,75% = 275 €),
+  `packages/db` nuovo `markets.test.ts` (lettura CSV BCE; una serie che non risponde manca, le altre restano).
+- Prova reale sul servizio BCE: letti tasso sui depositi (2,75% in vigore dal 23/12/2026), rendimento a 1 anno, Bund 10 anni,
+  inflazione; alcune serie a volte non rispondono entro 45 secondi: per questo la lettura avviene in sottofondo e riprova
+  dopo 15 minuti. Collegamenti esterni verificati (risposta 200).
+- L'inflazione pubblicata dalla BCE in questa serie arriva a dicembre 2025: la pagina mostra sempre il mese del dato.
+- Non visto nel browser: la pagina richiede il tuo accesso con passkey.
+
 ## 1.12.0 — 17/12/2026 · Listino fondi
 - `packages/db` 165 test (nuovo `listino.test.ts`: robots, una sola lettura per relazione, isolamento tra studi, sola
   lettura), `packages/engine` 76 (nuovo `fundreturns.test.ts`, valori calcolati a mano), worker 19 (nuovo `test_navs.py`).

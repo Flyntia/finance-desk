@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.13.0 — 17/12/2026 · Fase 3: Mercati
+
+- **Nuova pagina "Mercati"** (nel menu dopo Listino fondi), in quattro categorie:
+  - **Tassi e BCE**: tasso sui depositi BCE, rendimento dei titoli di Stato area euro a 1 anno (riferimento per i BOT);
+  - **Titoli di Stato**: BTP e Bund a 10 anni e spread in punti, con link alle aste MEF e alle quotazioni di BOT e BTP sul MOT;
+  - **Cambi e inflazione**: euro/dollaro, inflazione Italia e area euro;
+  - **Indici, azioni, ETF e fondi**: collegamenti a Borsa Italiana, TradingView e al nostro Listino fondi.
+- **Il Caffè della Finanza** (www.ilcaffedellafinanza.it): collegamenti alle sezioni In diretta, Dal mondo, Impara,
+  Calcolatori e Archivio.
+- **Un esempio pratico per ogni categoria**, con i numeri del giorno: cosa rendono 10.000 € al tasso BCE, cosa vale lo spread
+  in euro di interessi, cosa fa l'inflazione a 100 €, come funziona un ETF. Calcoli nel motore (`spreadBps`, `yearlyInterest`).
+- **Fonte**: statistiche pubbliche della BCE (data.ecb.europa.eu, riutilizzo consentito citando la fonte), lette in
+  sottofondo all'avvio e ogni 6 ore; la pagina non aspetta mai il servizio BCE e tiene l'ultimo valore buono di ogni serie.
+- Le quotazioni di indici, azioni ed ETF non vengono copiate: i siti che le pubblicano lo vietano. Si apre la loro pagina.
+
 ## 1.12.0 — 17/12/2026 · Fase 2: Listino fondi
 
 - **Nuova pagina "Listino fondi"** (nel menu dopo Prodotti): per ogni comparto LUX IM il rendimento di ogni anno solare,

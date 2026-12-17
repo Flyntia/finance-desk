@@ -58,3 +58,4 @@ export * from "./pension.ts";
 export * from "./simulators.ts";
 export * from "./examples.ts";
 export * from "./fundreturns.ts";
+export * from "./markets.ts";
