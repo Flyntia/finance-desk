@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.17.0 — 17/12/2026 · Spunti di oggi (gratuiti, senza AI)
+
+- In **Home** e in **Opportunità** il riquadro **"Spunti di oggi"**: regole fisse sui tuoi dati, ognuna con la sua fonte e
+  un link per agire:
+  - documento ufficiale cambiato negli ultimi 30 giorni per un prodotto che i tuoi clienti hanno in portafoglio;
+  - titoli in scadenza entro 60 giorni (con importo e numero di clienti);
+  - appuntamenti dei prossimi 7 giorni da preparare con il dossier;
+  - clienti senza contatti registrati da oltre 12 mesi;
+  - attività scadute;
+  - portafogli con almeno il 30% in liquidità o monetario, messi accanto al tasso BCE sui depositi.
+- Contano solo l'ultimo portafoglio di ogni cliente e i clienti che puoi vedere. Nessun costo, nessuna AI; non sono
+  raccomandazioni né valutazioni di adeguatezza e nessun cliente viene contattato.
+- Piano della fase 6 aggiornato con la decisione: per ora solo gratuito, poi un'unica soluzione da 20–50 €/mese.
+
 ## 1.16.0 — 17/12/2026 · Fase 5, parte 2: chat tra consulenti
 
 - **Nuova voce "Chat"** nel menu, con il numero dei messaggi non letti in rosso:

@@ -4,6 +4,15 @@ Nulla di questo piano è attivo: ogni servizio a pagamento, la pubblicazione e l
 con il via libera esplicito del titolare. Prezzi controllati il 17/12/2026 sulle pagine dei fornitori; quelli segnati "da
 confermare" vanno riletti al momento dell'attivazione.
 
+## Decisione del titolare (17/12/2026)
+- **Per ora solo ciò che è gratuito**: nessun servizio a pagamento viene attivato.
+- Più avanti si cerca **un'unica soluzione da 20–50 €/mese che includa tutto** (server, database, file, backup, AI).
+  Le opzioni A e B qui sotto (≈ 50–55 $ più AI) superano il tetto. Da valutare al momento, con prezzi verificati:
+  - un solo server virtuale in UE che ospita app, lettore PDF, PostgreSQL e file, con backup giornalieri su uno spazio
+    separato: indicativamente 5–20 €/mese, lasciando margine per l'AI;
+  - AI con un modello economico (Haiku) e tetto di spesa mensile fissato sulla console, così il totale resta nel budget.
+- Già fatto gratis: spunti a regole fisse in Home e Opportunità (1.17.0).
+
 ## 1. Cosa serve e perché
 Oggi l'app gira sul Mac: database (PGlite) e file in `.data/`, lettore PDF Python accanto, aggiornamenti automatici ogni
 6 ore dentro il server. Per i colleghi servono un indirizzo internet, un database condiviso, i file e i lavori automatici

@@ -1,6 +1,8 @@
-import { catalog, listOpportunities, withTenant } from "@finance-desk/db";
+import { advisorInsights, catalog, listOpportunities, withTenant } from "@finance-desk/db";
 import { requireIdentity } from "@/lib/auth";
 import { withDb } from "@/lib/db";
+import { Insights } from "@/components/Insights";
+import { marketSnapshot } from "@/lib/markets";
 import { matchStatusAction, refreshAction } from "./actions";
 
 const STATUS: Record<string, string> = { suggested: "Da valutare", advisor_review: "In valutazione", contact_planned: "Contatto pianificato", dismissed: "Scartata", converted_to_task: "Attività creata" };
@@ -14,8 +16,9 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
   const id = await requireIdentity();
   const sp = await searchParams;
   const filter = sp.stato && STATUS[sp.stato] ? sp.stato : undefined;
-  const { rows, products } = await withDb((db) => withTenant(db, id, async (d) => ({
-    rows: await listOpportunities(d, { status: filter }), products: await catalog(d),
+  const ecbRate = marketSnapshot().values.dfr?.last.value ?? null;
+  const { rows, products, insights } = await withDb((db) => withTenant(db, id, async (d) => ({
+    rows: await listOpportunities(d, { status: filter }), products: await catalog(d), insights: await advisorInsights(d, { ecbRate }),
   }), { readOnly: true }));
   const writer = id.role === "owner" || id.role === "admin" || id.role === "advisor";
   const msg = sp.r === "refreshed" ? { ok: true, text: `Calcolo aggiornato: ${Number(sp.n) || 0} clienti da approfondire per il prodotto scelto.` } : sp.r ? MSG[sp.r] : undefined;
@@ -26,6 +29,7 @@ export default async function OpportunitiesPage({ searchParams }: { searchParams
         <h1>Clienti da approfondire</h1>
         <p>Regole fisse, non AI: un cliente compare solo se quanto ha dichiarato in una consulenza finalizzata è compatibile con i dati <strong>verificati</strong> del prodotto (per esempio orizzonte e periodo di detenzione). Non è una raccomandazione, né una verifica del mercato di riferimento, né una valutazione di adeguatezza. Ordine alfabetico, nessuna classifica. Nessun cliente viene contattato automaticamente.</p>
       </section>
+      <Insights items={insights} />
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
       {writer ? (
         <section className="card"><h2>Calcola per un prodotto</h2>

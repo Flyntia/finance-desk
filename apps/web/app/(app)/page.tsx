@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { birthdaysOn, listWatch, myAgenda, productCards, withTenant } from "@finance-desk/db";
+import { advisorInsights, birthdaysOn, listWatch, myAgenda, productCards, withTenant } from "@finance-desk/db";
 import { BigSearch } from "@/components/BigSearch";
+import { Insights } from "@/components/Insights";
+import { marketSnapshot } from "@/lib/markets";
 import { getMode } from "@/lib/mode";
 import { requireIdentity } from "@/lib/auth";
 import { withDb } from "@/lib/db";
@@ -18,9 +20,10 @@ export default async function Home() {
   const id = await requireIdentity();
   const t = todayRome();
   const mode = await getMode();
-  const { agenda, birthdays, cards, news } = await withDb((db) => withTenant(db, id, async (d) => ({
+  const ecbRate = marketSnapshot().values.dfr?.last.value ?? null;
+  const { agenda, birthdays, cards, news, insights } = await withDb((db) => withTenant(db, id, async (d) => ({
     agenda: await myAgenda(d, t.end), birthdays: await birthdaysOn(d, t.iso), cards: await productCards(d),
-    news: (await listWatch(d)).filter((w) => w.lastChangedAt).slice(0, 3),
+    news: (await listWatch(d)).filter((w) => w.lastChangedAt).slice(0, 3), insights: await advisorInsights(d, { ecbRate }),
   }), { readOnly: true }));
   const cats = [...cards.reduce((m, c) => m.set(c.category, (m.get(c.category) ?? 0) + 1), new Map<string, number>())];
   return (
@@ -31,6 +34,7 @@ export default async function Home() {
         <p>{agenda.length ? `${agenda.length} attività da fare` : "Nessuna attività in scadenza"}{birthdays.length ? ` · ${birthdays.length} compleanni` : ""} · {cards.length} prodotti in catalogo.</p>
         <BigSearch />
       </section>
+      <Insights items={insights} />
       <ul className="features" aria-label="Strumenti">
         {([["/prodotti", "prodotti", "Prodotti", "Schede in breve, KID ufficiali e confronti"],
           ["/listino", "listino", "Listino fondi", "Rendimenti anno per anno e medie"],

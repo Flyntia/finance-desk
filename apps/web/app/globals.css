@@ -177,3 +177,9 @@ ul.links{list-style:none;padding:0;margin:10px 0}ul.links li{padding:7px 0;borde
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .chatForm>button.primary{align-self:flex-end;min-width:160px}
 .chatMsgs li.mine p,.chatMsgs li.mine small{color:#fff}
+/* ===== 1.17 Spunti ===== */
+.insights ul{list-style:none;margin:0;padding:0}
+.insights li{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.insights li:last-child{border-bottom:0}.insights li p{margin:4px 0}.insights li small{color:var(--text);font-size:12px}
+.insights .tag{font-size:10px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--red);padding:4px 6px;text-align:center}
+@media (max-width:640px){.insights li{grid-template-columns:1fr}.insights .tag{justify-self:start}}

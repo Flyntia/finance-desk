@@ -281,6 +281,12 @@ dell'app di autenticazione); un file di portafoglio esportato da una banca vera;
 - Dati reali nel database locale: 12 dati letti in automatico dai KID, nessuno verificato; per molti prodotti i campi
   ISIN, SRI e costi KID restano vuoti finché la lettura automatica non migliora.
 
+## 1.17.0 — 17/12/2026 · Spunti di oggi
+- `packages/db` nuovo `insights.test.ts`: documento cambiato per un prodotto in portafoglio, scadenze solo dall'ultimo
+  portafoglio, appuntamenti, attività scadute, liquidità con tasso BCE, fonte su ogni spunto, nessun testo di consiglio;
+  un collega e un altro studio non vedono i dati altrui.
+- Typecheck e lint senza errori. Riquadro visibile solo dopo l'accesso con passkey.
+
 ## 1.16.0 — 17/12/2026 · Chat
 - `packages/db` 178 test (nuovo `chat.test.ts`: conversazione a due vista da entrambi e da nessun altro, non letti, allegato
   scaricabile solo dai partecipanti, niente scritture in conversazioni altrui, a nome di altri o con file di un altro studio,
