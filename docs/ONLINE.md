@@ -1,5 +1,8 @@
 # Finance Desk online (gratuito: Vercel + Supabase + GitHub Actions)
 
+Indirizzo: **https://finance-desk-consulenti.vercel.app** (pubblicato il 18/12/2026; progetto Vercel `finance-desk`,
+server a Francoforte). Ogni push su `main` del repository pubblico ripubblica l'app.
+
 Uso attuale: il titolare e 2-3 colleghi invitati. Se il progetto si conferma, si passa a una piattaforma a pagamento
 (obiettivo 20–50 €/mese tutto incluso, vedi `PIANO_FASE_6.md`).
 
