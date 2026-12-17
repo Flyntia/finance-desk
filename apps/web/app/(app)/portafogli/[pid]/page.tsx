@@ -7,7 +7,7 @@ import { deletePortfolioAction } from "./actions";
 import { portfolioPdfAction } from "./pdf";
 
 const eur = (v: number) => v.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
-const COLORS = ["#1f3a8a", "#3b82f6", "#93c5fd", "#0f766e", "#a16207", "#7c3aed", "#be123c", "#475569", "#94a3b8", "#cbd5e1"];
+const COLORS = ["#000000", "#c21b17", "#8a8a8a", "#e0807d", "#343434", "#7a0f0c", "#c4c4c4", "#5c5c5c", "#f2b8b6", "#a8a8a8"];
 
 export default async function PortfolioPage({ params, searchParams }: { params: Promise<{ pid: string }>; searchParams: Promise<{ r?: string }> }) {
   const id = await requireIdentity();

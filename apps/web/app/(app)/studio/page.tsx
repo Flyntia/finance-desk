@@ -26,7 +26,7 @@ export default async function StudioPage({ searchParams }: { searchParams: Promi
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
       <section className="card">
         <h2>Logo per i PDF</h2>
-        {logo ? <p><img src="/studio/logo" alt="Logo attuale dello studio" style={{ maxWidth: 220, maxHeight: 66, border: "1px solid #e3e8f1", padding: 6, borderRadius: 8 }} /></p> : <p className="muted">Nessun logo: i PDF riportano solo il nome dello studio.</p>}
+        {logo ? <p><img src="/studio/logo" alt="Logo attuale dello studio" style={{ maxWidth: 220, maxHeight: 66, border: "1px solid #d8d8d8", padding: 6 }} /></p> : <p className="muted">Nessun logo: i PDF riportano solo il nome dello studio.</p>}
         {admin ? (<>
           <form action={logoAction} className="form narrow">
             <label htmlFor="logo">PNG o JPEG, massimo 300 KB (consigliato: sfondo bianco o trasparente, almeno 400 pixel di larghezza)</label>

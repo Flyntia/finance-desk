@@ -35,7 +35,7 @@ async function TableView({ q }: { q: Q }) {
       <section className="hero compact">
         <p className="eyebrow">CATALOGO · VISTA TABELLA</p>
         <h1>Prodotti</h1>
-        <p>Filtra, ordina e confronta fino a 4 prodotti. Rischio e costi compaiono quando sono stati letti dal documento ufficiale e confermati. <Link href="/prodotti" style={{ color: "#fff" }}>Torna alle schede</Link></p>
+        <p>Filtra, ordina e confronta fino a 4 prodotti. Rischio e costi compaiono quando sono stati letti dal documento ufficiale e confermati. <Link href="/prodotti">Torna alle schede</Link></p>
       </section>
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.10.2 — 17/12/2026
+
+- Completato il nuovo aspetto: tolti gli ultimi colori blu del vecchio stile (chat di "Pianifica", riquadri, etichette,
+  grafico del portafoglio). Chat con messaggi neri e avvisi con bordo rosso; pulsante "Invia" grigio quando non è
+  utilizzabile. Barra in alto ordinata (ricerca larga, pulsanti su una riga) e menu su una riga sola, scorrevole se non c'è spazio.
+
 ## 1.10.1 — 17/12/2026
 
 - **Pagine di giornale: solo il corpo dell'articolo.** Per le fonti di stampa il Radar legge l'articolo e scarta menu,
