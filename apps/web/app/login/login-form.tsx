@@ -23,7 +23,14 @@ export function LoginForm() {
       setError("Email o password non corrette.");
       return;
     }
-    router.push("/mfa");
+    const res = await fetch("/auth/session", { method: "POST" });
+    if (!res.ok) {
+      await createClient().auth.signOut();
+      setError(res.status === 403 ? "Account non abilitato in Finance Desk." : "Accesso non riuscito. Riprova.");
+      return;
+    }
+    router.replace("/");
+    router.refresh();
   }
 
   return (

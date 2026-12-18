@@ -18,7 +18,7 @@ export type AccessDecision =
 /**
  * Single access gate for every protected page and action.
  * Claims MUST come from a verified token (supabase.auth.getClaims()), never from request input.
- * Policy: MFA is mandatory for every operational account (brief §2), sessions must be registered and active.
+ * Policy (owner decision 18/12/2026): email + password only, no second factor; sessions must be registered and active.
  */
 export async function decideAccess(
   db: SqlClient,
@@ -26,7 +26,6 @@ export async function decideAccess(
   requestedOrgId?: string,
 ): Promise<AccessDecision> {
   if (!claims?.sub) return { kind: "login", reason: "Accedi per continuare." };
-  if (claims.aal !== "aal2") return { kind: "mfa", reason: "Completa la verifica in due passaggi." };
   if (!claims.session_id) return { kind: "login", reason: "Sessione non valida." };
   try {
     const identity = await resolveIdentity(db, claims.sub, requestedOrgId, claims.session_id);

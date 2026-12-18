@@ -4,7 +4,7 @@ import { registerSession, userIdForSubject } from "@finance-desk/db";
 import { assertSameOrigin, getVerifiedClaims } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 
-// Called by the MFA page right after a successful second factor.
+// Called by the login page right after email + password.
 export async function POST() {
   try {
     await assertSameOrigin();
@@ -12,8 +12,8 @@ export async function POST() {
     return NextResponse.json({ error: "forbidden" }, { status: 403 });
   }
   const claims = await getVerifiedClaims();
-  if (!claims || claims.aal !== "aal2" || !claims.session_id) {
-    return NextResponse.json({ error: "Verifica in due passaggi richiesta." }, { status: 401 });
+  if (!claims || !claims.session_id) {
+    return NextResponse.json({ error: "Accedi di nuovo." }, { status: 401 });
   }
   const ua = (await headers()).get("user-agent");
   const ok = await withDb(async (db) => {

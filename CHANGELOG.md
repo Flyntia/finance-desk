@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.1 — 18/12/2026
+
+- Accesso solo con email e password (decisione del titolare): tolta la verifica con impronta/Face ID, che Supabase non permette più di attivare sul progetto. Inviti e sessioni registrate restano invariati.
+
 ## 1.18.0 — 17/12/2026 · Pronta per andare online gratis, installabile sul telefono
 
 - **Online senza costi** (guida in `docs/ONLINE.md`): app su Vercel, database e file su Supabase (regione UE),

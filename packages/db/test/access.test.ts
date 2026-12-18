@@ -15,8 +15,8 @@ describe("decideAccess", () => {
   it("no claims → login", async () => {
     expect((await decideAccess(db, null)).kind).toBe("login");
   });
-  it("password only (aal1) → MFA required, whatever the role", async () => {
-    expect((await decideAccess(db, { sub: "demo|owner.alfa", aal: "aal1", session_id: "s-owner" })).kind).toBe("mfa");
+  it("password only (aal1) → no second factor required", async () => {
+    expect((await decideAccess(db, { sub: "demo|owner.alfa", aal: "aal1", session_id: "s-owner" })).kind).not.toBe("mfa");
   });
   it("aal2 + registered session → granted with the role from the database", async () => {
     const d = await decideAccess(db, { sub: "demo|advisor1.alfa", aal: "aal2", session_id: "s-ok" });
