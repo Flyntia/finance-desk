@@ -44,3 +44,34 @@ describe("fund price list", () => {
     await expect(withTenant(db, ownerA, (d) => d.query("DELETE FROM fund_reports"))).rejects.toThrow(/permission denied/);
   });
 });
+
+describe("latest NAV from the official fund pages", () => {
+  it("reads numbers with either decimal separator", async () => {
+    const { parseNavNumber } = await import("../src/index.ts");
+    expect(parseNavNumber("130.896")).toBeCloseTo(130.896, 6);
+    expect(parseNavNumber("148,424")).toBeCloseTo(148.424, 6);
+    expect(parseNavNumber("1.234,567")).toBeCloseTo(1234.567, 6);
+    expect(Number.isNaN(parseNavNumber("abc"))).toBe(true);
+  });
+
+  it("reads ISIN, value and date of each class from the price table", async () => {
+    const { parseFundPage } = await import("../src/index.ts");
+    const html = `<table><tr><th>ISIN</th><th>Classe</th></tr>
+      <tr><td>LU0000000001</td><td>D L</td><td>Accumulation</td><td>Retail</td><td>EUR</td><td>120.500 16/12/2026</td><td>121.000 15/12/2026</td><td>-0.41</td></tr>
+      <tr><td>LU0000000009</td><td>F</td><td>Accumulation</td><td>Restricted</td><td>EUR</td><td></td><td></td><td></td></tr>
+      <tr><td>LU0000000002</td><td>F</td><td>Accumulation</td><td>Restricted</td><td>EUR</td><td>99,250 16/12/2026</td><td>99,400 15/12/2026</td><td>-0.15</td></tr></table>`;
+    expect(parseFundPage(html)).toEqual([
+      { isin: "LU0000000001", date: "2026-12-16", nav: 120.5 },
+      { isin: "LU0000000002", date: "2026-12-16", nav: 99.25 },
+    ]);
+  });
+
+  it("adds the latest value only to classes already known from the reports", async () => {
+    const { saveLatestNavs } = await import("../src/index.ts");
+    const n = await saveLatestNavs(db, ORG_A, "https://gestore.example/fondo.html", [{ isin: "LU0000000001", date: "2026-12-16", nav: 120 }, { isin: "LU9999999999", date: "2026-12-16", nav: 50 }]);
+    expect(n).toBe(1);
+    const list = await withTenant(db, adv, (d) => fundList(d), { readOnly: true });
+    const a = list[0]!.classes.find((c) => c.isin === "LU0000000001")!;
+    expect(a.navs[a.navs.length - 1]).toEqual({ date: "2026-12-16", nav: 120 });
+  });
+});

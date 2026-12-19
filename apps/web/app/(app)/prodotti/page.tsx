@@ -108,7 +108,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <section className="hero compact art art-prodotti">
         <p className="eyebrow">CATALOGO</p>
         <h1>Prodotti</h1>
-        <p>{all.length} prodotti della gamma. Tocca un prodotto per vedere a cosa serve, per chi è, costi, rischi, domande frequenti e documenti.</p>
+        <p>{all.length} prodotti della gamma. Tocca un prodotto: cos'è in parole semplici, per chi è, come si apre, costi, esempi e link alla pagina ufficiale.</p>
       </section>
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
       <form method="get" className="row" role="search">
@@ -130,7 +130,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
               <b>{c.name}</b>
               {c.tag ? <span className="tag">{c.tag}</span> : null}
               {c.serve ? <p>{c.serve.length > 170 ? c.serve.slice(0, 170) + "…" : c.serve}</p> : null}
-              <small className="muted">{c.documents ? `${c.documents} documenti` : "nessun documento caricato"}</small>
+              <small className="more">Apri la scheda →</small>
             </Link></li>))}
           </ul>
         </section>))}

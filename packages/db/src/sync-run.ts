@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { SqlClient, ExtractionResult, ParsedReport, FoundKid } from "./index.ts";
-import { checkSource, dueSources, findFundReports, findOfficialKids, ingestProductDocument, recordCheck, registerOfficialKids, saveFundReport, seedSourceWatch, unreadFundReports, SYNC_UA } from "./index.ts";
+import { checkSource, dueSources, findFundPages, findFundReports, parseFundPage, saveLatestNavs, findOfficialKids, ingestProductDocument, recordCheck, registerOfficialKids, saveFundReport, seedSourceWatch, unreadFundReports, SYNC_UA } from "./index.ts";
 import { withTenant } from "./tenant.ts";
 import { fetchMarkets } from "./markets.ts";
 import { setStatus } from "./cloud.ts";
@@ -57,6 +57,21 @@ export async function runFullSync(deps: SyncDepsFull, opts: { searchKids?: boole
         await deps.withDb((db) => saveFundReport(db, o.organization_id, url, parsed));
         sum.fundReports++;
       } catch (e) { sum.errors++; log(`relazione fondi non letta: ${(e as Error).message}`); }
+    }
+    if (opts.searchFunds !== false) {
+      // latest NAV of each fund from its official page (the reports only have 30/6 and 31/12)
+      const pages = await findFundPages({ fetch });
+      let navs = 0;
+      for (const url of pages.urls) {
+        try {
+          const res = await fetch(url, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30_000) });
+          if (!res.ok) continue;
+          const rows = parseFundPage(await res.text());
+          navs += await deps.withDb((db) => saveLatestNavs(db, o.organization_id, url, rows));
+        } catch { sum.errors++; }
+        await new Promise((ok) => setTimeout(ok, deps.pauseMs ?? 1500));
+      }
+      log(`listino fondi: ${navs} quote aggiornate da ${pages.urls.length} pagine ufficiali`);
     }
     if (kids.length) await deps.withDb((db) => registerOfficialKids(db, o.organization_id, kids));
     const who = { userId: o.user_id, organizationId: o.organization_id, role: "owner" as const };

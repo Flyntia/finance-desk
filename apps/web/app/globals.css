@@ -191,3 +191,38 @@ a,button,input,select,textarea,label{touch-action:manipulation}
 img,svg,table{max-width:100%}
 @media (max-width:760px){.table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 @media (display-mode:standalone){.topbar{padding-top:max(10px,env(safe-area-inset-top))}}
+/* ===== 1.19 Schede prodotto e listino più chiari ===== */
+.heroLinks{margin-top:18px}.hero a.official.big{color:#fff;border-bottom-color:var(--red);font-size:16px}.hero a.official.big:hover{color:#ffd9d6}
+.card.guide h2,.card.summary h2{margin-top:0}
+.card.guide .legacy>div{padding:14px 0;border-bottom:1px solid var(--line)}.card.guide .legacy>div:last-child{border-bottom:0}
+.card.guide dt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--red);margin-bottom:6px}
+.card.guide dd{margin:0;font-size:16px;line-height:1.6;color:var(--text)}
+.card.guide .qa details{border-top:1px solid var(--line);padding:10px 0}.card.guide .qa summary{font-weight:700;color:var(--ink);cursor:pointer}
+.factGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:8px 0 12px}
+.factGrid>div{background:#fff;padding:14px 16px}.factGrid dt{font-size:12px;color:#6b6b6b;text-transform:uppercase;letter-spacing:.06em}.factGrid dd{margin:4px 0 0;font-size:22px;font-weight:700}
+details.admin>summary{font-weight:700;cursor:pointer}
+.pcards small.more{color:var(--red);font-weight:700}
+.fundGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin:18px 0 28px;padding:0;list-style:none}
+.fundCard{border:1px solid var(--line);background:#fff;padding:18px 18px 14px;display:flex;flex-direction:column;gap:10px}
+.fundCard:hover{border-color:var(--ink)}
+.fundCard h3{margin:0;font-size:17px;line-height:1.25}.fundCard .meta{font-size:12px;color:#6b6b6b}
+.fundCard .navLine{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.fundCard .navLine b{font-size:28px;font-weight:300}.fundCard .navLine small{color:#6b6b6b}
+.fundCard .spark{width:100%;height:56px;display:block}
+.fundStats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.fundStats div{background:var(--soft);padding:8px 6px;text-align:center}.fundStats span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:#6b6b6b}
+.fundStats b{font-size:15px}.up{color:#1d6b35}.down{color:var(--red)}
+.fundCard .links{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.viewSwitch{display:flex;gap:8px;margin:10px 0}
+/* simulatori interattivi */
+.simLive{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:24px;align-items:start}
+.simLive .ctrls{border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px;background:#fff;position:sticky;top:12px}
+.simLive label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}
+.simLive label .v{display:flex;justify-content:space-between;align-items:baseline}.simLive label .v output{font-size:18px;color:var(--red)}
+.simLive input[type=range]{width:100%;accent-color:var(--red)}
+.simLive .seg{display:flex;border:1px solid var(--ink)}.simLive .seg button{flex:1;background:#fff;border:0;padding:8px;font-weight:700;cursor:pointer}.simLive .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.scen3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:12px 0}
+.scen3 div{background:#fff;padding:14px;text-align:center}.scen3 div.mid{background:#000;color:#fff}.scen3 div.mid span,.scen3 div.mid small{color:#cfcfcf}
+.scen3 span{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#6b6b6b}.scen3 b{display:block;font-size:24px;font-weight:700;margin:4px 0}.scen3 small{color:#6b6b6b}
+.chartLive{width:100%;height:240px;display:block;border:1px solid var(--line);background:#fff}
+@media (max-width:820px){.simLive{grid-template-columns:1fr}.simLive .ctrls{position:static}.scen3 b{font-size:18px}}

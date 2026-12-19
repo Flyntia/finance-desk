@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { docKind, legacyForProduct, parseUuid, productSheet, withTenant, listRadar, productSummary, compareOptions } from "@finance-desk/db";
+import { legacyForProduct, parseUuid, productSheet, withTenant, listRadar, productSummary, compareOptions } from "@finance-desk/db";
 import { LegacyContent } from "@/components/LegacyContent";
 import { ProductSummaryCard } from "@/components/ProductSummary";
-import { productPdfAction } from "../../consulenze/actions";
 import { requireIdentity } from "@/lib/auth";
 import { withDb } from "@/lib/db";
 import { uploadKidAction } from "../actions";
@@ -19,16 +18,32 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const msg = r ? MESSAGES[r] : undefined;
   const [s, legacy, radar, summary, options] = await withDb((db) => withTenant(db, id, async (d) => [await productSheet(d, pid), await legacyForProduct(d, pid), await listRadar(d, { productId: pid, days: 365, limit: 5 }), await productSummary(d, pid), await compareOptions(d, pid)] as const, { readOnly: true }));
   if (!s) notFound();
+  const officialHref = s.officialPage ?? `https://www.google.com/search?q=${encodeURIComponent(`site:bancageneraliprivate.it OR site:bgvita.it "${s.product.name.replace(/\s*\(.*\)$/, "")}"`)}`;
   return (
     <main>
       <p><Link href="/prodotti">← Prodotti</Link></p>
-      <section className="hero compact">
+      <section className="hero compact prodHero">
         <p className="eyebrow">SCHEDA PRODOTTO · {s.product.category.toUpperCase()}</p>
         <h1>{s.product.name}</h1>
-        <p>{s.product.issuer ?? "Emittente non indicato"}</p>
+        <p>{s.product.issuer ?? "Banca Generali"}</p>
+        <p className="row heroLinks">
+          <a className="official big" href={officialHref} target="_blank" rel="noreferrer noopener">{s.officialPage ? "Pagina ufficiale del prodotto ↗" : "Cerca sul sito ufficiale ↗"}</a>
+        </p>
       </section>
       {msg ? <p className={msg.ok ? "okMsg" : "error"} role="status">{msg.text}</p> : null}
-      {summary ? <ProductSummaryCard s={summary} /> : null}
+      {summary ? <ProductSummaryCard s={summary} officialHref={officialHref} /> : null}
+      {legacy ? (
+        <section className="card guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">Come funziona, come si apre, esempi</h2>
+          <LegacyContent content={legacy.content} hide={["categoria", "cas", "tag", "serve", "chi", "costi", "rischi", "kb"]} />
+        </section>) : null}
+      {s.verifiedFacts.length ? (
+        <section className="card" aria-labelledby="facts-title">
+          <h2 id="facts-title">I numeri del prodotto</h2>
+          <dl className="factGrid">{s.verifiedFacts.map((f) => <div key={f.id}><dt>{f.label}</dt><dd>{fmtValue(f.value, f.unit)}</dd></div>)}</dl>
+          <p className="fine">Dati del documento ufficiale in vigore{s.current?.document_date ? ` (dal ${fmtDate(s.current.document_date)})` : ""}, controllati da un consulente.
+            {" "}<a href={officialHref} target="_blank" rel="noreferrer noopener">Fonte ufficiale ↗</a>. Non è una raccomandazione né una valutazione di adeguatezza.</p>
+        </section>) : null}
       {options.length ? (
         <form method="get" action="/prodotti/confronta" className="card compareWith">
           <input type="hidden" name="id" value={pid} />
@@ -42,73 +57,24 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
             <button className="primary" type="submit">Confronta</button>
           </div>
         </form>) : null}
-      {legacy ? (
-        <details className="card">
-          <summary><b>Approfondimenti: come si colloca, esempi, domande</b></summary>
-          <p className="muted small">Dall’archivio BG PRODOTTI · uso interno · da confrontare con il documento ufficiale in vigore.</p>
-          <LegacyContent content={legacy.content} hide={["categoria", "cas", "tag", "serve", "chi", "costi", "rischi"]} />
-        </details>) : null}
-
-      <section aria-labelledby="facts-title">
-        <div className="sectionHead"><h2 id="facts-title">Dati verificati</h2>
-          <span>{s.current ? `FONTE: ${s.current.original_filename} · ${fmtDate(s.current.document_date)}` : "NESSUN DOCUMENTO"}</span></div>
-        {s.verifiedFacts.length && id.role !== "viewer" ? (
-          <form action={productPdfAction} className="row"><input type="hidden" name="id" value={s.product.id} /><input type="hidden" name="back" value={`/prodotti/${s.product.id}`} />
-            <button className="ghost" name="audience" value="client" type="submit">Scheda PDF per il cliente</button>
-            <button className="ghost" name="audience" value="internal" type="submit">Scheda PDF interna</button>
-          </form>) : null}
-        {s.verifiedFacts.length === 0 ? (
-          <p className="muted">Nessun dato verificato per il documento in vigore{s.pendingCount ? `: ${s.pendingCount} dati attendono la verifica.` : "."}</p>
-        ) : (
-          <div className="tableWrap"><table className="table">
-            <thead><tr><th>Dato</th><th>Valore</th><th>Fonte</th><th>Verificato da</th></tr></thead>
-            <tbody>{s.verifiedFacts.map((f) => (
-              <tr key={f.id}>
-                <td>{f.label}</td>
-                <td><b>{fmtValue(f.value, f.unit)}</b>{f.machineValue !== null ? <><br /><small className="muted">corretto (letto: {fmtValue(f.machineValue, f.unit)})</small></> : null}</td>
-                <td>{s.current!.original_filename}, pag. {f.page}</td>
-                <td>{f.verifiedBy}<br /><small className="muted">{fmtDate(f.verifiedAt)}</small></td>
-              </tr>))}
-            </tbody></table></div>
-        )}
-        {s.pendingCount > 0 && s.current ? <p><Link href={`/documenti/${s.current.id}`}>{s.pendingCount} dati da verificare →</Link></p> : null}
-        {s.disputedCount > 0 ? <p className="muted">{s.disputedCount} dati segnati come non corretti non sono mostrati.</p> : null}
-        <p className="fine">Informazioni tratte dal documento ufficiale del prodotto. Non costituiscono una raccomandazione né una valutazione di adeguatezza.</p>
-      </section>
-
       {radar.length ? (
         <section className="card" aria-labelledby="radar-title">
-          <h2 id="radar-title">Cambiamenti recenti nelle fonti</h2>
+          <h2 id="radar-title">Novità dalle fonti ufficiali</h2>
           <ul className="list">{radar.map((c) => <li key={c.id}><span>{c.title}{c.numbersChanged ? " · cifre cambiate" : ""}<br /><small className="muted">{new Date(c.fetchedAt).toLocaleDateString("it-IT", { timeZone: "Europe/Rome" })}</small></span><Link href={`/novita/${c.id}`}>Vedi →</Link></li>)}</ul>
         </section>
       ) : null}
-
-      <section aria-labelledby="docs-title">
-        <div className="sectionHead"><h2 id="docs-title">Documenti: a cosa servono</h2><span>{s.documents.length}</span></div>
-        {s.documents.length === 0 ? <p className="muted">Nessun documento caricato.</p> : (
-          <ul className="docList">
-            {[...s.documents].sort((a, b) => docKind(a.original_filename, a.first_page).order - docKind(b.original_filename, b.first_page).order).map((doc) => {
-              const k = docKind(doc.original_filename, doc.first_page);
-              return (
-                <li key={doc.id} className={k.official ? "" : "personal"}>
-                  <Link href={`/documenti/${doc.id}`}><b>{k.kind}</b></Link>
-                  <p>{k.purpose}</p>
-                  <small className="muted">{doc.document_date ? `In vigore dal ${fmtDate(doc.document_date)}` : doc.original_filename}{doc.id === s.current?.id ? " · documento di riferimento" : ""}</small>
-                  {doc.official_url ? <p><a className="official" href={doc.official_url} target="_blank" rel="noreferrer noopener">Apri il file ufficiale ↗</a></p> : null}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {isWriter(id.role) ? (
+      {isWriter(id.role) ? (
+        <details className="card admin">
+          <summary>Aggiorna i dati dal KID{s.pendingCount ? ` · ${s.pendingCount} da controllare` : ""}</summary>
+          <p className="muted small">Il KID serve solo a leggere i numeri: non viene mostrato nella scheda.</p>
+          {s.pendingCount > 0 && s.current ? <p><Link href={`/documenti/${s.current.id}`}>Controlla {s.pendingCount} dati letti →</Link></p> : null}
           <form action={uploadKidAction} className="form narrow">
             <input type="hidden" name="product" value={s.product.id} />
-            <label htmlFor="file">Carica il KID (PDF, max 10 MB){s.current ? ": diventerà la nuova versione in vigore" : ""}</label>
+            <label htmlFor="file">Carica il KID (PDF, max 10 MB)</label>
             <input id="file" name="file" type="file" accept="application/pdf,.pdf" required />
             <button className="primary" type="submit">Carica e leggi</button>
           </form>
-        ) : null}
-      </section>
+        </details>) : null}
     </main>
   );
 }

@@ -1,5 +1,4 @@
 import { costExample, parseCostRange } from "@finance-desk/engine";
-import Link from "next/link";
 import type { ArchiveLine, DocFact, ProductSummary } from "@finance-desk/db";
 import { fmtValue } from "@/app/(app)/prodotti/messages";
 
@@ -7,8 +6,7 @@ import { fmtValue } from "@/app/(app)/prodotti/messages";
 export function Origin({ f }: { f: DocFact }) {
   return (
     <small className="muted">
-      {f.origin === "verified" ? <span className="badge">verificato</span> : <span className="badge warn">da verificare</span>}{" "}
-      <Link href={`/documenti/${f.documentId}`}>{f.documentName}</Link>{f.page ? `, pag. ${f.page}` : ""}
+      {f.origin === "verified" ? <span className="badge">dal documento ufficiale</span> : <span className="badge warn">da confermare</span>}
     </small>
   );
 }
@@ -65,12 +63,12 @@ function Example({ s }: { s: ProductSummary }) {
       {text ? <p>{text}</p> : null}
       {ex ? <p><b>Con 10.000 € investiti</b> i costi annui del KID pesano {span(ex.low.perYear, ex.high.perYear)} l&apos;anno, cioè
         {" "}{span(ex.low.total, ex.high.total)} in {years} anni{yrs ? " (periodo consigliato)" : ""}{range && range[0] !== range[1] ? ", secondo l'opzione scelta" : ""}.
-        {" "}<small className="muted">Capitale costante, senza rendimenti: solo per dare l&apos;ordine di grandezza. Dato da verificare sul KID.</small></p> : null}
+        {" "}<small className="muted">Capitale costante, senza rendimenti: solo per dare l&apos;ordine di grandezza.</small></p> : null}
     </div>
   );
 }
 
-export function ProductSummaryCard({ s }: { s: ProductSummary }) {
+export function ProductSummaryCard({ s, officialHref }: { s: ProductSummary; officialHref?: string }) {
   const f = s.facts;
   const docFacts = (["isin", "sri", "recommended_holding_years", "ongoing_costs_pct", "entry_costs_pct", "exit_costs_pct", "transaction_costs_pct", "performance_fees_pct"] as const)
     .filter((k) => f[k]);
@@ -85,12 +83,10 @@ export function ProductSummaryCard({ s }: { s: ProductSummary }) {
         {ROW("Costi", <CostList costs={s.costs} />)}
         {docFacts.map((k) => <div key={k}>{ROW(f[k]!.label, <FactValue f={f[k]} />)}</div>)}
         {ROW("Rischi principali", s.risks.length ? <ul>{s.risks.map((r, i) => <li key={i}>{r}</li>)}</ul> : <small className="muted">—</small>)}
-        {ROW("Documenti ufficiali", s.documents ? <a href="#docs-title">{s.documents} documenti</a> : <small className="muted">nessuno caricato</small>)}
+        {officialHref ? ROW("Fonte ufficiale", <a href={officialHref} target="_blank" rel="noreferrer noopener">Apri la pagina ufficiale ↗</a>) : null}
       </dl>
       <Example s={s} />
-      {s.missing.length ? <p className="notice">Mancano: {s.missing.join(", ")}.</p> : null}
-      <p className="fine">Costi, rischi e descrizione vengono dall&apos;archivio interno (non verificati); i dati con il nome del documento
-        sono letti dai documenti ufficiali. Prima di parlarne con un cliente controlla il documento in vigore.</p>
+      <p className="fine">Prima di parlarne con un cliente controlla le condizioni in vigore sulla pagina ufficiale.</p>
     </section>
   );
 }

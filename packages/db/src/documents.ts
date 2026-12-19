@@ -221,9 +221,15 @@ export async function listProducts(d: SqlClient): Promise<ProductListItem[]> {
  * document, version date and page. Pending facts are counted, never shown as data.
  */
 export async function productSheet(d: SqlClient, productId: string) {
-  const p = (await d.query<{ id: string; name: string; issuer: string | null; category: string }>(
-    "SELECT id, name, issuer, category FROM products WHERE id = $1", [productId])).rows[0];
+  const p = (await d.query<{ id: string; name: string; issuer: string | null; category: string; source_url: string | null }>(
+    "SELECT id, name, issuer, category, source_url FROM products WHERE id = $1", [productId])).rows[0];
   if (!p) return null;
+  // Official public page for the product: the one set on the product, else a watched official web page (not a PDF),
+  // else an official document link. Shown instead of the uploaded files.
+  const watched = (await d.query<{ url: string; title: string }>(
+    `SELECT url, title FROM source_watch WHERE official AND $1 = ANY(product_ids) ORDER BY (url ~* '\\.pdf($|\\?)'), (title ILIKE 'Pagina ufficiale%') DESC, url`, [productId])).rows;
+  const officialPage = p.source_url ?? watched.find((w) => !/\.pdf($|\?)/i.test(w.url))?.url ?? null;
+  const officialDocs = watched.filter((w) => /\.pdf($|\?)/i.test(w.url));
   const docs = (await d.query<{ id: string; original_filename: string; document_date: string | null; created_at: string; supersedes_document_id: string | null; first_page: string | null; official_url: string | null }>(
     `SELECT id, original_filename, document_date::text, created_at::text, supersedes_document_id, (SELECT w.url FROM source_watch w WHERE w.organization_id = documents.organization_id AND (w.last_hash = documents.sha256 OR EXISTS (SELECT 1 FROM source_versions v WHERE v.watch_id = w.id AND v.hash = documents.sha256)) ORDER BY w.url LIMIT 1) AS official_url,
             (SELECT left(e.extracted_content, 1500) FROM document_extractions e WHERE e.document_id = documents.id ORDER BY e.page_number LIMIT 1) AS first_page
@@ -234,6 +240,8 @@ export async function productSheet(d: SqlClient, productId: string) {
   const current = docs.find((x) => x.id === currentId) ?? null;
   return {
     product: p,
+    officialPage,
+    officialDocs,
     current,
     documents: docs,
     verifiedFacts: all.filter((f) => f.status === "human_verified"),

@@ -102,3 +102,22 @@ export function pensionDeduction(x: { yearlyContribution: number; marginalRatePc
     limits: ["Non vale per chi non paga IRPEF (es. molti forfettari)", "In pensione la prestazione è tassata dal 15% fino al 9%"],
   };
 }
+
+/**
+ * Three illustrative yearly rates around a mean, from the yearly swing (standard deviation) of the asset class:
+ * over N years the average yearly return swings by about sd/√N; prudent and favourable sit 1,28 of those swings away,
+ * so about 1 case in 10 does worse than the prudent one and 1 in 10 better than the favourable one. A monthly plan stays
+ * invested on average half the time, so it uses N/2. Method of BG PRODOTTI's simulator.
+ */
+export function scenarioBand(x: { meanPct: number; sdPct: number; years: number; gradual: boolean }): Explained<{ prudentPct: number; meanPct: number; favourablePct: number }> {
+  check("rendimento medio", x.meanPct, -20, 30); check("oscillazione", x.sdPct, 0, 60); check("anni", x.years, 1, 60);
+  const n = Math.max(1, x.gradual ? x.years / 2 : x.years), d = 1.28 * x.sdPct / Math.sqrt(n);
+  const r2 = (v: number) => Math.round(v * 100) / 100;
+  return {
+    value: { prudentPct: r2(x.meanPct - d), meanPct: r2(x.meanPct), favourablePct: r2(x.meanPct + d) },
+    formula: "prudente / favorevole = media ∓ 1,28 × oscillazione ÷ √N (N = anni; metà degli anni per un PAC)",
+    inputs: { media: x.meanPct, oscillazione: x.sdPct, anni: x.years, graduale: x.gradual ? 1 : 0 },
+    assumptions: ["Rendimenti annui indipendenti con media e oscillazione costanti", "1 caso su 10 va peggio del prudente, 1 su 10 meglio del favorevole"],
+    limits: [...LIMITS, "Le oscillazioni passate non garantiscono quelle future"],
+  };
+}

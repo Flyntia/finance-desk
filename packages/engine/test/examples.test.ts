@@ -20,3 +20,14 @@ describe("costExample", () => {
     expect(parseCostRange("nessuno al periodo consigliato")).toBeNull();
   });
 });
+
+// Hand-worked: mean 6,5, swing 15, 16 years. Lump sum: 1,28 × 15 / √16 = 4,8 → 1,70 / 6,50 / 11,30.
+// Monthly plan: N = 8 → 1,28 × 15 / √8 = 19,2 / 2,8284 = 6,788 → −0,29 / 6,50 / 13,29.
+import { scenarioBand } from "../src/index.ts";
+describe("scenarioBand", () => {
+  it("lump sum and monthly plan", () => {
+    expect(scenarioBand({ meanPct: 6.5, sdPct: 15, years: 16, gradual: false }).value).toEqual({ prudentPct: 1.7, meanPct: 6.5, favourablePct: 11.3 });
+    expect(scenarioBand({ meanPct: 6.5, sdPct: 15, years: 16, gradual: true }).value).toEqual({ prudentPct: -0.29, meanPct: 6.5, favourablePct: 13.29 });
+  });
+  it("rejects impossible inputs", () => { expect(() => scenarioBand({ meanPct: 6, sdPct: -1, years: 10, gradual: false })).toThrow(); });
+});

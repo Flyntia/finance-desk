@@ -89,3 +89,62 @@ export function mainClass(f: ListinoFund): ListinoClass {
   return PREFERRED.map((p) => f.classes.find((c) => c.shareClass === p)).find(Boolean)
     ?? f.classes.find((c) => c.accumulating && c.currency === "EUR") ?? f.classes[0]!;
 }
+
+// ---- Latest NAV from the management company's official fund pages (published every business day) ----
+const FUND_PAGE = /\/site\/home\/prodotti\/lux-im\/[a-z0-9_.-]+\.html/gi;
+
+/** Links to the single fund pages on the LUX IM list page. Respects robots.txt. */
+export async function findFundPages(deps: { fetch: typeof fetch }): Promise<{ urls: string[]; errors: string[] }> {
+  const urls: string[] = [], errors: string[] = [];
+  for (const h of FUND_HOUSES) {
+    try {
+      const u = new URL(h.page);
+      const robots = await deps.fetch(`${u.origin}/robots.txt`, { headers: { "user-agent": SYNC_UA }, signal: AbortSignal.timeout(10000) })
+        .then((r) => (r.ok && (r.headers.get("content-type") ?? "").startsWith("text/plain") ? r.text() : "")).catch(() => "");
+      if (disallowed(robots, "/site/home/prodotti/lux-im/")) { errors.push(`${h.name}: pagine escluse da robots.txt`); continue; }
+      const res = await deps.fetch(h.page, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30000) });
+      if (!res.ok) { errors.push(`${h.name}: ${res.status}`); continue; }
+      for (const m of (await res.text()).matchAll(FUND_PAGE)) {
+        const abs = new URL(m[0], u.origin).toString();
+        if (abs !== h.page && !urls.includes(abs)) urls.push(abs);
+      }
+    } catch (e) { errors.push(`${h.name}: ${(e as Error).message}`); }
+  }
+  return { urls, errors };
+}
+
+/** "130.896" or "148,424" or "1.234,567" → number: the last separator is the decimal one. */
+export function parseNavNumber(s: string): number {
+  const t = s.trim().replace(/\s/g, "");
+  if (!/^\d{1,3}([.,]\d{3})*([.,]\d+)?$|^\d+([.,]\d+)?$/.test(t)) return NaN;
+  const last = Math.max(t.lastIndexOf("."), t.lastIndexOf(","));
+  if (last < 0) return Number(t);
+  return Number(`${t.slice(0, last).replace(/[.,]/g, "")}.${t.slice(last + 1)}`);
+}
+
+/** Latest NAV of each share class on an official fund page: ISIN, value and date (dd/mm/yyyy) from the price table. */
+export function parseFundPage(html: string): { isin: string; date: string; nav: number }[] {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/\s+/g, " ");
+  const out: { isin: string; date: string; nav: number }[] = [];
+  const row = /\b(LU\d{10})\b(?:(?!\bLU\d{10}\b).){0,200}?(\d[\d.,]*\d)\s+(\d{2})\/(\d{2})\/(\d{4})/g;
+  for (const m of text.matchAll(row)) {
+    const nav = parseNavNumber(m[2]!), date = `${m[5]}-${m[4]}-${m[3]}`;
+    if (nav > 0 && !out.some((o) => o.isin === m[1]) && /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(date)) out.push({ isin: m[1]!, date, nav });
+  }
+  return out;
+}
+
+/** Stores the latest NAVs of share classes already known from the official reports (matched by ISIN). */
+export async function saveLatestNavs(db: SqlClient, orgId: string, url: string, navs: { isin: string; date: string; nav: number }[]): Promise<number> {
+  let n = 0;
+  for (const p of navs) {
+    const r = await db.query(
+      `INSERT INTO fund_navs (organization_id, fund, share_class, isin, currency, accumulating, nav_date, nav, source_url)
+       SELECT DISTINCT ON (fund, share_class) organization_id, fund, share_class, isin, currency, accumulating, $3::date, $4, $5
+         FROM fund_navs WHERE organization_id = $1 AND isin = $2 ORDER BY fund, share_class, nav_date DESC
+       ON CONFLICT (organization_id, fund, share_class, nav_date) DO UPDATE SET nav = EXCLUDED.nav, source_url = EXCLUDED.source_url
+       RETURNING 1`, [orgId, p.isin, p.date, p.nav, url]);
+    n += r.rows.length;
+  }
+  return n;
+}

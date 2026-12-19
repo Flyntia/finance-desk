@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.19.0 — 19/12/2026 · Schede prodotto con fonti ufficiali, listino aggiornato ogni giorno, simulatori dal vivo
+
+- **Schede prodotto**: in alto il link alla pagina ufficiale del prodotto; sezione «Come funziona, come si apre, esempi»
+  sempre visibile; i numeri del KID in riquadri, con link alla fonte ufficiale. Tolti dalla scheda i file PDF caricati,
+  i nomi dei file e i pulsanti «Scheda PDF»: il KID si carica ancora (menu «Aggiorna i dati dal KID») ma serve solo a
+  leggere i numeri.
+- **Listino fondi**: schede per fondo con ultimo valore della quota e data, rendimento da inizio anno, degli ultimi 3 anni,
+  anno migliore e peggiore, grafico dell'andamento; la tabella per anno resta in «Tabella anni». L'aggiornamento
+  giornaliero legge l'ultima quota dalle pagine ufficiali dei fondi della società di gestione (rispettando robots.txt),
+  non più solo dalle relazioni semestrali.
+- **Simulatori dal vivo**: cursori al posto dei moduli, risultati e grafico che cambiano subito; PAC e versamento unico con
+  tre scenari (prudente, medio, favorevole) con il metodo di BG PRODOTTI (`scenarioBand` nel motore). Aliquote IRPEF 2026: 23/33/43%.
+
 ## 1.18.1 — 18/12/2026
 
 - Accesso solo con email e password (decisione del titolare): tolta la verifica con impronta/Face ID, che Supabase non permette più di attivare sul progetto. Inviti e sessioni registrate restano invariati.
