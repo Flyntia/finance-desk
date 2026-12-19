@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.1
+- Listino fondi: la quota del giorno arriva ogni mattina dalle pagine ufficiali dei comparti LUX IM (link trovati sulla pagina prodotti di BG Fund Management Lux).
+- Rimosso il link a Borsa Italiana che non trovava i fondi: ora punta al sito ufficiale.
+
 ## 1.19.0 — 19/12/2026 · Schede prodotto con fonti ufficiali, listino aggiornato ogni giorno, simulatori dal vivo
 
 - **Schede prodotto**: in alto il link alla pagina ufficiale del prodotto; sezione «Come funziona, come si apre, esempi»

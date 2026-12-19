@@ -21,7 +21,7 @@ export async function findFundReports(deps: { fetch: typeof fetch }): Promise<{ 
       const robots = await deps.fetch(`${u.origin}/robots.txt`, { headers: { "user-agent": SYNC_UA }, signal: AbortSignal.timeout(10000) })
         .then((r) => (r.ok && (r.headers.get("content-type") ?? "").startsWith("text/plain") ? r.text() : "")).catch(() => "");
       if (disallowed(robots, u.pathname)) { errors.push(`${h.name}: pagina esclusa da robots.txt`); continue; }
-      const res = await deps.fetch(h.page, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30000) });
+      const res = await deps.fetch(FUND_LIST, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30000) });
       if (!res.ok) { errors.push(`${h.name}: ${res.status}`); continue; }
       const html = await res.text();
       for (const m of html.matchAll(h.report)) {
@@ -91,7 +91,9 @@ export function mainClass(f: ListinoFund): ListinoClass {
 }
 
 // ---- Latest NAV from the management company's official fund pages (published every business day) ----
-const FUND_PAGE = /\/site\/home\/prodotti\/lux-im\/[a-z0-9_.-]+\.html/gi;
+const FUND_PAGE = /\/site\/home\/prodotti\/lux-im\/[a-z0-9_. -]+\.html/gi;
+/** The fund links are on the products page, not on the LUX IM presentation page. */
+const FUND_LIST = "https://www.bgfml.lu/site/home/prodotti.html?pr=LUXIM";
 
 /** Links to the single fund pages on the LUX IM list page. Respects robots.txt. */
 export async function findFundPages(deps: { fetch: typeof fetch }): Promise<{ urls: string[]; errors: string[] }> {
@@ -102,10 +104,10 @@ export async function findFundPages(deps: { fetch: typeof fetch }): Promise<{ ur
       const robots = await deps.fetch(`${u.origin}/robots.txt`, { headers: { "user-agent": SYNC_UA }, signal: AbortSignal.timeout(10000) })
         .then((r) => (r.ok && (r.headers.get("content-type") ?? "").startsWith("text/plain") ? r.text() : "")).catch(() => "");
       if (disallowed(robots, "/site/home/prodotti/lux-im/")) { errors.push(`${h.name}: pagine escluse da robots.txt`); continue; }
-      const res = await deps.fetch(h.page, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30000) });
+      const res = await deps.fetch(FUND_LIST, { headers: { "user-agent": SYNC_UA }, redirect: "follow", signal: AbortSignal.timeout(30000) });
       if (!res.ok) { errors.push(`${h.name}: ${res.status}`); continue; }
       for (const m of (await res.text()).matchAll(FUND_PAGE)) {
-        const abs = new URL(m[0], u.origin).toString();
+        const abs = new URL(m[0].replace(/ /g, "%20"), u.origin).toString();
         if (abs !== h.page && !urls.includes(abs)) urls.push(abs);
       }
     } catch (e) { errors.push(`${h.name}: ${(e as Error).message}`); }

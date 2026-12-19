@@ -20,7 +20,7 @@ function Row({ c, years, name }: { c: ListinoClass; years: number[]; name?: stri
       <td className={`num ${cls(r.averagePct)}`}><b>{pct(r.averagePct)}</b></td>
       <td className={`num ${cls(r.annualizedPct)}`}>{pct(r.annualizedPct)}</td>
       <td><a className="official" href={c.sourceUrl} target="_blank" rel="noreferrer noopener">{isPage(c.sourceUrl) ? "Pagina ufficiale ↗" : "Relazione ↗"}</a>
-        {c.isin ? <><br /><a href={`https://www.borsaitaliana.it/borsa/searchengine/search.html?q=${c.isin}`} target="_blank" rel="noreferrer noopener"><small>Quotazione ↗</small></a></> : null}</td>
+        {c.isin ? <><br /><a href="https://www.bgfml.lu/site/home/prodotti.html?pr=LUXIM" target="_blank" rel="noreferrer noopener"><small>Quota del giorno (sito ufficiale) ↗</small></a></> : null}</td>
     </tr>
   );
 }
@@ -53,7 +53,7 @@ function FundCard({ f }: { f: ListinoFund }) {
       </div>
       <div className="links">
         <a className="official" href={c.sourceUrl} target="_blank" rel="noreferrer noopener">{isPage(c.sourceUrl) ? "Pagina ufficiale del fondo ↗" : "Relazione ufficiale ↗"}</a>
-        {c.isin ? <a href={`https://www.borsaitaliana.it/borsa/searchengine/search.html?q=${c.isin}`} target="_blank" rel="noreferrer noopener">Quotazione ↗</a> : null}
+        {c.isin ? <a href="https://www.bgfml.lu/site/home/prodotti.html?pr=LUXIM" target="_blank" rel="noreferrer noopener">Quota del giorno (sito ufficiale) ↗</a> : null}
       </div>
     </li>
   );
